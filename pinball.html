@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinball Challenge | Games IMs</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(140deg,#101d46,#263f80);
+ color:white;text-align:center;padding:20px;
+}
+header{max-width:650px;margin:auto}
+h1{color:#ffcf4a;margin-bottom:5px}
+a{color:#ffcf4a;text-decoration:none}
+.panel{
+ max-width:600px;margin:20px auto;padding:18px;
+ background:#fff;color:#24304a;border-radius:18px;
+}
+.question{font-size:25px;font-weight:bold;margin:12px}
+.stats{display:flex;justify-content:space-around;font-weight:bold}
+canvas{
+ display:block;width:100%;max-width:420px;
+ margin:15px auto;background:#101a3c;
+ border:5px solid #ffcf4a;border-radius:15px;
+ touch-action:manipulation;
+}
+button{
+ border:0;border-radius:25px;padding:13px 23px;
+ background:#ffca43;color:#17234a;
+ font-size:16px;font-weight:bold;cursor:pointer;margin:5px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+#message{font-weight:bold;min-height:25px}
+.instructions{font-size:14px;color:#52617a;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎮 PINBALL CHALLENGE</h1>
+<p>Learn Mathematics Through Play!</p>
+<a href="index.html">← Back to Games IMs</a>
+</header>
+
+<div class="panel">
+ <div class="stats">
+  <span>⭐ Score: <span id="score">0</span></span>
+  <span>🎯 Round: <span id="round">1</span></span>
+ </div>
+ <div class="question" id="question">Ready to play?</div>
+ <p id="message">Solve the multiplication question!</p>
+</div>
+
+<canvas id="board" width="420" height="550"></canvas>
+
+<div>
+ <button id="launch" onclick="launchBall()">🚀 LAUNCH BALL</button>
+ <button onclick="newGame()">↻ NEW GAME</button>
+</div>
+
+<div class="panel instructions">
+ <b>HOW TO PLAY</b>
+ <p>1. Read the multiplication question.</p>
+ <p>2. Press LAUNCH BALL to release the pinball.</p>
+ <p>3. Watch the ball bounce through the machine.</p>
+ <p>4. The ball will land in one of the four answer slots.</p>
+ <p>5. Earn 10 points for every correct answer!</p>
+</div>
+
+<script>
+const canvas=document.getElementById("board");
+const ctx=canvas.getContext("2d");
+
+let score=0,round=1;
+let a=2,b=3,options=[],ball=null;
+let running=false,finished=false;
+let pegs=[
+ [80,125],[170,105],[260,125],[340,105],
+ [125,205],[215,190],[305,205],
+ [75,295],[165,280],[255,295],[345,280],
+ [120,375],[215,360],[310,375]
+];
+
+function shuffle(arr){
+ return arr.sort(()=>Math.random()-.5);
+}
+
+function makeQuestion(){
+ a=Math.floor(Math.random()*9)+2;
+ b=Math.floor(Math.random()*9)+2;
+ let correct=a*b;
+ let choices=[correct];
+
+ while(choices.length<4){
+  let distractor=correct+Math.floor(Math.random()*25)-12;
+  if(distractor>0&&!choices.includes(distractor))
+   choices.push(distractor);
+ }
+ options=shuffle(choices);
+ document.getElementById("question").textContent=
+  `${a} × ${b} = ?`;
+ document.getElementById("message").textContent=
+  "Launch the ball and find the correct answer!";
+ finished=false;
+}
+
+function draw(){
+ ctx.clearRect(0,0,420,550);
+
+ // Board background
+ ctx.fillStyle="#101a3c";
+ ctx.fillRect(0,0,420,550);
+
+ // Decorative lights
+ for(let x=20;x<420;x+=40){
+  ctx.fillStyle="#ffcf4a";
+  ctx.beginPath();ctx.arc(x,20,4,0,Math.PI*2);ctx.fill();
+ }
+
+ // Bumpers
+ pegs.forEach(([x,y],i)=>{
+  ctx.beginPath();
+  ctx.arc(x,y,12,0,Math.PI*2);
+  ctx.fillStyle=i%2?"#ff9f43":"#4e9cff";
+  ctx.fill();
+  ctx.strokeStyle="white";ctx.lineWidth=2;ctx.stroke();
+ });
+
+ // Answer pockets
+ const colors=["#327bd8","#e98b35","#327bd8","#e98b35"];
+ for(let i=0;i<4;i++){
+  let x=i*105+4;
+  ctx.fillStyle=colors[i];
+  ctx.fillRect(x,465,100,70);
+  ctx.fillStyle="white";
+  ctx.font="bold 25px Arial";
+  ctx.textAlign="center";
+  ctx.fillText(options[i]??"?",x+50,507);
+ }
+
+ // Ball
+ if(ball){
+  ctx.beginPath();
+  ctx.arc(ball.x,ball.y,11,0,Math.PI*2);
+  ctx.fillStyle="#fff";
+  ctx.fill();
+  ctx.strokeStyle="#ffcf4a";
+  ctx.lineWidth=3;ctx.stroke();
+ }
+}
+
+function launchBall(){
+ if(running||finished)return;
+ running=true;
+ document.getElementById("launch").disabled=true;
+ ball={
+  x:210+Math.random()*20-10,
+  y:45,vx:Math.random()*3-1.5,vy:1
+ };
+ animate();
+}
+
+function animate(){
+ if(!running)return;
+
+ ball.vy+=0.17;
+ ball.x+=ball.vx;
+ ball.y+=ball.vy;
+
+ // Side walls
+ if(ball.x<15||ball.x>405){
+  ball.vx*=-0.85;
+  ball.x=Math.max(15,Math.min(405,ball.x));
+ }
+
+ // Bumper collision
+ pegs.forEach(([x,y])=>{
+  let dx=ball.x-x,dy=ball.y-y;
+  let distance=Math.sqrt(dx*dx+dy*dy);
+  if(distance<22){
+   let angle=Math.atan2(dy,dx);
+   ball.x=x+Math.cos(angle)*22;
+   ball.y=y+Math.sin(angle)*22;
+   ball.vx=Math.cos(angle)*3.5;
+   ball.vy=Math.sin(angle)*3.5;
+  }
+ });
+
+ // Keep ball from getting stuck too long
+ if(ball.y>455){
+  ball.y=455;
+  finishRound();
+  return;
+ }
+
+ draw();
+ requestAnimationFrame(animate);
+}
+
+function finishRound(){
+ running=false;
+ finished=true;
+ let index=Math.min(3,Math.floor(ball.x/105));
+ let selected=options[index];
+ let correct=a*b;
+
+ if(selected===correct){
+  score+=10;
+  document.getElementById("message").textContent=
+   "🎉 CORRECT! Great job! +10 points";
+ }else{
+  document.getElementById("message").textContent=
+   `Not quite! The correct answer is ${correct}. Keep trying!`;
+ }
+
+ document.getElementById("score").textContent=score;
+ document.getElementById("round").textContent=round;
+ document.getElementById("launch").disabled=false;
+
+ draw();
+
+ setTimeout(()=>{
+  if(finished){
+   round++;
+   document.getElementById("round").textContent=round;
+   ball=null;
+   makeQuestion();
+   draw();
+  }
+ },2200);
+}
+
+function newGame(){
+ running=false;finished=false;
+ score=0;round=1;ball=null;
+ document.getElementById("score").textContent=score;
+ document.getElementById("round").textContent=round;
+ document.getElementById("launch").disabled=false;
+ makeQuestion();
+ draw();
+}
+
+makeQuestion();
+draw();
+</script>
+</body>
+</html>
