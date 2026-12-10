@@ -1,250 +1,607 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pinball Challenge | Games IMs</title>
+<title>Multiplication Pinball Challenge | Games IMs</title>
+<meta name="description" content="Drop the ball, watch it bounce, and solve the multiplication card where it lands. For Grade 2 and Grade 3 learners.">
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:linear-gradient(140deg,#101d46,#263f80);
- color:white;text-align:center;padding:20px;
-}
-header{max-width:650px;margin:auto}
-h1{color:#ffcf4a;margin-bottom:5px}
-a{color:#ffcf4a;text-decoration:none}
-.panel{
- max-width:600px;margin:20px auto;padding:18px;
- background:#fff;color:#24304a;border-radius:18px;
-}
-.question{font-size:25px;font-weight:bold;margin:12px}
-.stats{display:flex;justify-content:space-around;font-weight:bold}
-canvas{
- display:block;width:100%;max-width:420px;
- margin:15px auto;background:#101a3c;
- border:5px solid #ffcf4a;border-radius:15px;
- touch-action:manipulation;
-}
-button{
- border:0;border-radius:25px;padding:13px 23px;
- background:#ffca43;color:#17234a;
- font-size:16px;font-weight:bold;cursor:pointer;margin:5px;
-}
-button:disabled{opacity:.5;cursor:not-allowed}
-#message{font-weight:bold;min-height:25px}
-.instructions{font-size:14px;color:#52617a;line-height:1.6}
+  :root{
+    --navy:#1c2c60; --navy2:#2a3f86; --pink:#f8c4d6; --pink2:#e896b6;
+    --blue:#1c6cd6; --orange:#f08018; --yellow:#ffcc33; --green:#28aa5a; --red:#d24b4b;
+    --cream:#fff6de; --ink:#222834; --muted:#5c6478; --bg:#f2f5fc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(90deg,#3557d1,#6a8cf2);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header a{color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.18);padding:7px 14px;border-radius:999px}
+  header a:hover{background:rgba(255,255,255,.3)}
+  header h1{margin:0;font-size:clamp(20px,2.6vw,30px);flex:1}
+  main{max-width:1200px;margin:18px auto;padding:0 16px;display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+  .boardwrap{flex:0 1 430px;min-width:260px;max-width:min(430px,calc(64vh * 50 / 97 + 28px));display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:22px;padding:14px;box-shadow:0 6px 20px rgba(30,40,80,.12);margin:0 auto}
+  #board{width:100%;display:block;border-radius:12px;touch-action:none}
+  .panel{flex:1 1 520px;min-width:300px;display:flex;flex-direction:column;gap:14px}
+  .card{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 6px 20px rgba(30,40,80,.1)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .seg button{border:3px solid transparent;border-radius:999px;padding:9px 16px;font-size:16px;font-weight:700;cursor:pointer;background:#eef1f8;color:var(--ink)}
+  .seg button.on.g2{background:var(--blue);color:#fff}
+  .seg button.on.g3{background:var(--orange);color:#fff}
+  .seg button.on.both{background:var(--navy);color:#fff}
+  .seg button:disabled{opacity:.5;cursor:not-allowed}
+  .scores{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .score{flex:1;min-width:120px;border-radius:16px;padding:8px 12px;color:#fff;font-weight:700}
+  .score b{font-size:28px;display:block}
+  .score.g2{background:var(--blue)} .score.g3{background:var(--orange)} .score.rd{background:var(--navy)}
+  .turn{font-size:18px;font-weight:700;margin-top:10px}
+  .turn span{padding:2px 12px;border-radius:999px;color:#fff}
+  #release{width:100%;font-size:22px;font-weight:800;padding:16px;border:none;border-radius:18px;background:var(--yellow);color:var(--navy);cursor:pointer;box-shadow:0 5px 0 #d9a400}
+  #release:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a400}
+  #release:disabled{opacity:.55;cursor:not-allowed}
+  .qcard{display:none;border-radius:20px;padding:18px;color:#fff;text-align:center}
+  .qcard.show{display:block;animation:pop .35s ease}
+  .qcard.g2{background:var(--blue)} .qcard.g3{background:var(--orange)}
+  @media (max-width:600px){.seg button{font-size:14px;padding:7px 12px}.score b{font-size:22px}header h1{font-size:20px}}
+  @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+  .qtitle{font-size:15px;opacity:.9;font-weight:600}
+  .qline{font-size:clamp(36px,6vw,56px);font-weight:800;margin:6px 0 10px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+  .qline input{width:130px;font-size:inherit;font-weight:800;text-align:center;border:none;border-radius:14px;padding:2px 6px;color:var(--ink)}
+  .qbtns button{font-size:18px;font-weight:700;border:none;border-radius:999px;padding:10px 22px;cursor:pointer;margin:4px}
+  .btn-check{background:#fff;color:var(--ink)}
+  .btn-next{background:var(--navy);color:#fff;display:none}
+  .btn-hint{background:rgba(255,255,255,.25);color:#fff}
+  #feedback{font-size:18px;font-weight:700;min-height:26px;margin-top:8px}
+  .tools .tabs button{border:none;border-radius:12px 12px 0 0;padding:9px 16px;font-weight:700;font-size:15px;cursor:pointer;background:#eef1f8;color:var(--muted)}
+  .tools .tabs button.on{background:var(--cream);color:var(--navy)}
+  .toolbody{background:var(--cream);border-radius:0 16px 16px 16px;padding:12px}
+  canvas.tool{width:100%;display:block;touch-action:none;border-radius:12px}
+  .toolinfo{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:8px;font-weight:700}
+  .toolinfo button{border:none;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .muted{color:var(--muted);font-size:14px;font-weight:500}
+  details summary{cursor:pointer;font-weight:800;font-size:18px;color:var(--navy)}
+  details ol{margin:10px 0 0;padding-left:22px;line-height:1.6}
+  #mute{background:rgba(255,255,255,.18);border:none;color:#fff;font-size:18px;border-radius:999px;padding:6px 12px;cursor:pointer}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+  .burst{position:fixed;pointer-events:none;font-size:28px;animation:fly 1s ease-out forwards;z-index:9}
+  @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>🎮 PINBALL CHALLENGE</h1>
-<p>Learn Mathematics Through Play!</p>
-<a href="index.html">← Back to Games IMs</a>
+  <a href="index.html">← Games IMs</a>
+  <h1>🎯 Multiplication Pinball Challenge</h1>
+  <button id="mute" title="Sound on/off">🔊</button>
 </header>
 
-<div class="panel">
- <div class="stats">
-  <span>⭐ Score: <span id="score">0</span></span>
-  <span>🎯 Round: <span id="round">1</span></span>
- </div>
- <div class="question" id="question">Ready to play?</div>
- <p id="message">Solve the multiplication question!</p>
-</div>
+<main>
+  <div class="boardwrap"><canvas id="board"></canvas><button id="release">▶ Release the ball</button></div>
 
-<canvas id="board" width="420" height="550"></canvas>
+  <div class="panel">
+    <div class="card">
+      <div class="row seg" id="gradeSeg">
+        <button data-g="2" class="g2 on">Grade 2 · Blue</button>
+        <button data-g="3" class="g3">Grade 3 · Orange</button>
+        <button data-g="t" class="both">Take turns</button>
+      </div>
+      <div class="turn">Now playing: <span id="turnTag" style="background:var(--blue)">Grade 2</span></div>
+      <div class="scores">
+        <div class="score g2">Grade 2 points<b id="s2">0</b></div>
+        <div class="score g3">Grade 3 points<b id="s3">0</b></div>
+        <div class="score rd">Turns<b id="sr">0</b></div>
+      </div>
+    </div>
 
-<div>
- <button id="launch" onclick="launchBall()">🚀 LAUNCH BALL</button>
- <button onclick="newGame()">↻ NEW GAME</button>
-</div>
+    <div class="qcard" id="qcard">
+      <div class="qtitle" id="qtitle">The ball landed in pocket 3</div>
+      <div class="qline"><span id="qtext">4 × 3</span><span>=</span><input id="answer" type="number" inputmode="numeric" autocomplete="off" aria-label="Your answer"></div>
+      <div class="qbtns">
+        <button class="btn-check" id="check">Check ✓</button>
+        <button class="btn-hint" id="hint">Hint 💡</button>
+        <button class="btn-next" id="next">Next turn ▶</button>
+      </div>
+      <div id="feedback"></div>
+    </div>
 
-<div class="panel instructions">
- <b>HOW TO PLAY</b>
- <p>1. Read the multiplication question.</p>
- <p>2. Press LAUNCH BALL to release the pinball.</p>
- <p>3. Watch the ball bounce through the machine.</p>
- <p>4. The ball will land in one of the four answer slots.</p>
- <p>5. Earn 10 points for every correct answer!</p>
-</div>
+    <div class="card tools">
+      <div class="tabs"><button id="tabTray" class="on">Counting tray</button><button id="tabArr">Break-apart array</button></div>
+      <div class="toolbody">
+        <div id="trayBox">
+          <canvas class="tool" id="tray"></canvas>
+          <div class="toolinfo">
+            <span>Caps: <span id="capCount">0</span> <span class="muted">· drag caps from the pile, or tap a circle</span></span>
+            <span><button id="showMe">Show me</button> <button id="clearTray">Clear</button></span>
+          </div>
+        </div>
+        <div id="arrBox" style="display:none">
+          <canvas class="tool" id="arr"></canvas>
+          <div class="toolinfo">
+            <span id="arrText">Tap between two columns to break the array apart.</span>
+            <span><button id="showProd">Show products</button> <button id="clearArr">Reset</button></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>How to play</summary>
+        <ol>
+          <li>Choose <b>Grade 2 (blue)</b>, <b>Grade 3 (orange)</b>, or <b>Take turns</b>.</li>
+          <li>Press <b>Release the ball</b> and watch where it lands.</li>
+          <li>Every pocket has a blue card and an orange card. Solve the card in <b>your</b> color.</li>
+          <li>Need help? Grade 2: build equal groups on the <b>counting tray</b> (4 × 3 = 4 circles with 3 caps each). Grade 3: <b>break apart</b> the array into two easier facts.</li>
+          <li>Type your answer and press <b>Check</b>. Each correct answer earns 1 point!</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+</main>
+<footer>Based on the Multiplication Pinball Challenge board game for multigrade Grade 2 and Grade 3 classes · MATATAG Mathematics G2 Q3 LC5 and G3 Q3 LC6</footer>
 
 <script>
-const canvas=document.getElementById("board");
-const ctx=canvas.getContext("2d");
+(() => {
+// ---------------------------------------------------------------- board geometry (cm)
+const BW = 50, WALL = 1.5, POCKET_TOP = 81, PLAY_END = 95, DIV_T = 0.6;
+const IN_W = BW - 2 * WALL, PW = (IN_W - 5 * DIV_T) / 6;
+const BOARD_H = 97;
+const FLOOR = PLAY_END - 3.4, BALL_R = 2, START = [25, 9];
+const STICKS = [[13,20,-20,15],[37,20,20,15],[25,32,10,15],[6.5,32,35,8],[43.5,32,-35,8],
+                [13,44,20,15],[37,44,-20,15],[25,56,-10,15],[6.5,56,35,8],[43.5,56,-35,8],
+                [14,68,12,10],[36,68,-12,10]];
+const STICK_COL = ["#ffcc33","#78c83c","#965ad2","#00aaaa","#e23c96","#ffcc33","#965ad2","#78c83c","#00aaaa","#e23c96","#ffcc33","#00aaaa"];
+const px0 = k => WALL + k * (PW + DIV_T);
+const BLUE = "#1c6cd6", ORANGE = "#f08018", NAVY = "#1c2c60";
 
-let score=0,round=1;
-let a=2,b=3,options=[],ball=null;
-let running=false,finished=false;
-let pegs=[
- [80,125],[170,105],[260,125],[340,105],
- [125,205],[215,190],[305,205],
- [75,295],[165,280],[255,295],[345,280],
- [120,375],[215,360],[310,375]
-];
+const caps = [];
+STICKS.forEach(([x,y,a,L]) => {
+  const hx = Math.cos(a*Math.PI/180)*L/2, hy = Math.sin(a*Math.PI/180)*L/2;
+  caps.push([x-hx, y-hy, x+hx, y+hy, 0.25, "stick"]);
+});
+[20.2, 29.8].forEach(gx => caps.push([gx, 5.5, gx, 12, 0.25, "guide"]));
+for (let k = 0; k < 5; k++) { const x = px0(k) + PW + DIV_T/2; caps.push([x, POCKET_TOP, x, PLAY_END, DIV_T/2, "div"]); }
 
-function shuffle(arr){
- return arr.sort(()=>Math.random()-.5);
-}
-
-function makeQuestion(){
- a=Math.floor(Math.random()*9)+2;
- b=Math.floor(Math.random()*9)+2;
- let correct=a*b;
- let choices=[correct];
-
- while(choices.length<4){
-  let distractor=correct+Math.floor(Math.random()*25)-12;
-  if(distractor>0&&!choices.includes(distractor))
-   choices.push(distractor);
- }
- options=shuffle(choices);
- document.getElementById("question").textContent=
-  `${a} × ${b} = ?`;
- document.getElementById("message").textContent=
-  "Launch the ball and find the correct answer!";
- finished=false;
-}
-
-function draw(){
- ctx.clearRect(0,0,420,550);
-
- // Board background
- ctx.fillStyle="#101a3c";
- ctx.fillRect(0,0,420,550);
-
- // Decorative lights
- for(let x=20;x<420;x+=40){
-  ctx.fillStyle="#ffcf4a";
-  ctx.beginPath();ctx.arc(x,20,4,0,Math.PI*2);ctx.fill();
- }
-
- // Bumpers
- pegs.forEach(([x,y],i)=>{
-  ctx.beginPath();
-  ctx.arc(x,y,12,0,Math.PI*2);
-  ctx.fillStyle=i%2?"#ff9f43":"#4e9cff";
-  ctx.fill();
-  ctx.strokeStyle="white";ctx.lineWidth=2;ctx.stroke();
- });
-
- // Answer pockets
- const colors=["#327bd8","#e98b35","#327bd8","#e98b35"];
- for(let i=0;i<4;i++){
-  let x=i*105+4;
-  ctx.fillStyle=colors[i];
-  ctx.fillRect(x,465,100,70);
-  ctx.fillStyle="white";
-  ctx.font="bold 25px Arial";
-  ctx.textAlign="center";
-  ctx.fillText(options[i]??"?",x+50,507);
- }
-
- // Ball
- if(ball){
-  ctx.beginPath();
-  ctx.arc(ball.x,ball.y,11,0,Math.PI*2);
-  ctx.fillStyle="#fff";
-  ctx.fill();
-  ctx.strokeStyle="#ffcf4a";
-  ctx.lineWidth=3;ctx.stroke();
- }
-}
-
-function launchBall(){
- if(running||finished)return;
- running=true;
- document.getElementById("launch").disabled=true;
- ball={
-  x:210+Math.random()*20-10,
-  y:45,vx:Math.random()*3-1.5,vy:1
- };
- animate();
-}
-
-function animate(){
- if(!running)return;
-
- ball.vy+=0.17;
- ball.x+=ball.vx;
- ball.y+=ball.vy;
-
- // Side walls
- if(ball.x<15||ball.x>405){
-  ball.vx*=-0.85;
-  ball.x=Math.max(15,Math.min(405,ball.x));
- }
-
- // Bumper collision
- pegs.forEach(([x,y])=>{
-  let dx=ball.x-x,dy=ball.y-y;
-  let distance=Math.sqrt(dx*dx+dy*dy);
-  if(distance<22){
-   let angle=Math.atan2(dy,dx);
-   ball.x=x+Math.cos(angle)*22;
-   ball.y=y+Math.sin(angle)*22;
-   ball.vx=Math.cos(angle)*3.5;
-   ball.vy=Math.sin(angle)*3.5;
+// ---------------------------------------------------------------- state
+const G2T = [2,3,4,5,10], G3T = [6,7,8,9];
+let mode = "2", turnGrade = 2, score = {2:0, 3:0}, turns = 0;
+let state = "ready";      // ready | gate | rolling | question | done
+let ball = {x: START[0], y: START[1], vx: 0, vy: 0}, still = 0, rollT = 0, gate = 0;
+let landed = -1, tries = 0, current = null;
+let pockets = [];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function makeQ(grade, avoid) {
+  for (let i = 0; i < 40; i++) {
+    const t = grade === 2 ? G2T : G3T;
+    const a = t[rnd(0, t.length - 1)], b = rnd(2, 10);
+    if (!avoid.some(q => q && q.a === a && q.b === b)) return {a, b, grade};
   }
- });
-
- // Keep ball from getting stuck too long
- if(ball.y>455){
-  ball.y=455;
-  finishRound();
-  return;
- }
-
- draw();
- requestAnimationFrame(animate);
+  return {a: grade === 2 ? 2 : 6, b: rnd(2, 10), grade};
 }
+function fillPockets() {
+  pockets = [];
+  for (let k = 0; k < 6; k++) pockets.push({blue: makeQ(2, pockets.map(p => p.blue)), orange: makeQ(3, pockets.map(p => p.orange))});
+}
+function refreshPocket(k) {
+  pockets[k] = {blue: makeQ(2, pockets.map(p => p.blue)), orange: makeQ(3, pockets.map(p => p.orange))};
+}
+fillPockets();
 
-function finishRound(){
- running=false;
- finished=true;
- let index=Math.min(3,Math.floor(ball.x/105));
- let selected=options[index];
- let correct=a*b;
+// ---------------------------------------------------------------- sound
+let AC = null, muted = false;
+function snd(freq, dur, type = "sine", vol = 0.15, slide = 0) {
+  if (muted) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = freq;
+    if (slide) o.frequency.linearRampToValueAtTime(freq + slide, AC.currentTime + dur);
+    g.gain.setValueAtTime(vol, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + dur);
+    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + dur);
+  } catch (e) {}
+}
+const sfx = {
+  tick: v => snd(1200 + Math.random()*500, 0.06, "triangle", Math.min(0.18, 0.04 + v/300)),
+  wall: v => snd(600, 0.07, "triangle", Math.min(0.15, 0.03 + v/300)),
+  thud: () => snd(160, 0.15, "sine", 0.25),
+  gate: () => snd(300, 0.25, "sawtooth", 0.04, 200),
+  cap: () => snd(2200, 0.05, "square", 0.05),
+  good: () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => snd(f, 0.35, "sine", 0.16), i * 90)),
+  bad: () => snd(220, 0.3, "sawtooth", 0.07, -60)
+};
+document.getElementById("mute").onclick = e => { muted = !muted; e.target.textContent = muted ? "🔇" : "🔊"; };
 
- if(selected===correct){
-  score+=10;
-  document.getElementById("message").textContent=
-   "🎉 CORRECT! Great job! +10 points";
- }else{
-  document.getElementById("message").textContent=
-   `Not quite! The correct answer is ${correct}. Keep trying!`;
- }
-
- document.getElementById("score").textContent=score;
- document.getElementById("round").textContent=round;
- document.getElementById("launch").disabled=false;
-
- draw();
-
- setTimeout(()=>{
-  if(finished){
-   round++;
-   document.getElementById("round").textContent=round;
-   ball=null;
-   makeQuestion();
-   draw();
+// ---------------------------------------------------------------- board canvas
+const cv = document.getElementById("board"), cx = cv.getContext("2d");
+let K = 8, DPR = 1;
+const dots = []; { let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 120; i++) dots.push([2 + r() * 46, 15 + r() * 64, 0.2 + r() * 0.4]); }
+function sizeBoard() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const w = cv.clientWidth || 400;
+  cv.width = Math.round(w * DPR); cv.height = Math.round(w * BOARD_H / BW * DPR);
+  cv.style.height = (w * BOARD_H / BW) + "px";
+  K = cv.width / BW;
+}
+function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect ? cx.roundRect(x, y, w, h, r) : cx.rect(x, y, w, h); }
+function text(s, x, y, size, col, weight = "800", align = "center") {
+  cx.fillStyle = col; cx.font = `${weight} ${size * K}px "Segoe UI",Arial,sans-serif`;
+  cx.textAlign = align; cx.textBaseline = "middle"; cx.fillText(s, x * K, y * K);
+}
+function star(x, y, r, col) {
+  cx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI/2 + i * Math.PI/5, rad = i % 2 ? r * 0.45 : r;
+    cx.lineTo((x + Math.cos(a) * rad) * K, (y + Math.sin(a) * rad) * K); }
+  cx.closePath(); cx.fillStyle = col; cx.fill();
+}
+let glowT = 0;
+function drawBoard() {
+  const W = cv.width, H = cv.height;
+  cx.clearRect(0, 0, W, H);
+  cx.fillStyle = "#f8c4d6"; cx.fillRect(0, 0, W, H);
+  cx.fillStyle = "#ffe2ec";
+  dots.forEach(([x, y, r]) => { cx.beginPath(); cx.arc(x*K, y*K, r*K, 0, 7); cx.fill(); });
+  star(7, 16, 1.1, "#ffcc33"); star(43, 16, 1, "#ffcc33"); star(25, 62, 1.1, "#ffcc33"); star(45, 62, .7, "#fff"); star(5, 27, .7, "#fff");
+  text("×", 25, 39, 2.4, NAVY); text("+", 5, 45, 2.2, "#28aa5a"); text("=", 45, 45, 2.2, BLUE);
+  text("5", 18, 50, 2.4, "#965ad2"); text("7", 32, 50, 2.4, ORANGE); text("3", 5, 62, 2.2, "#00aaaa");
+  text("8", 25, 26, 2.2, "#e23c96"); text("÷", 7, 74, 2.2, "#965ad2"); text("×", 43, 75, 2.2, "#e23c96");
+  // legend + start pad
+  rr(1.9*K, 4.3*K, 14.4*K, 5.2*K, 1*K); cx.fillStyle = BLUE; cx.fill();
+  text("BLUE = GRADE 2", 9.1, 6.9, 1.3, "#fff");
+  rr(33.7*K, 4.3*K, 14.4*K, 5.2*K, 1*K); cx.fillStyle = ORANGE; cx.fill();
+  text("ORANGE = GRADE 3", 40.9, 6.9, 1.2, "#fff");
+  rr(18.5*K, 2.4*K, 13*K, 10.8*K, 1*K); cx.fillStyle = "#ffcc33"; cx.fill();
+  cx.lineWidth = 0.35*K; cx.strokeStyle = NAVY; cx.stroke();
+  text("START", 25, 4.2, 1.4, NAVY);
+  // guides + gate
+  cx.lineCap = "round"; cx.strokeStyle = NAVY; cx.lineWidth = 0.55*K;
+  [20.2, 29.8].forEach(g => { cx.beginPath(); cx.moveTo(g*K, 5.5*K); cx.lineTo(g*K, 12*K); cx.stroke(); });
+  const gx = 20 + gate * 11;
+  cx.lineWidth = 0.7*K; cx.beginPath(); cx.moveTo(gx*K, 13.6*K); cx.lineTo((gx+10)*K, 13.6*K); cx.stroke();
+  // bumpers
+  STICKS.forEach(([x,y,a,L], i) => {
+    const hx = Math.cos(a*Math.PI/180)*L/2, hy = Math.sin(a*Math.PI/180)*L/2;
+    cx.strokeStyle = "rgba(60,20,40,.18)"; cx.lineWidth = 0.9*K;
+    cx.beginPath(); cx.moveTo((x-hx+.15)*K, (y-hy+.25)*K); cx.lineTo((x+hx+.15)*K, (y+hy+.25)*K); cx.stroke();
+    cx.strokeStyle = STICK_COL[i]; cx.lineWidth = 0.75*K;
+    cx.beginPath(); cx.moveTo((x-hx)*K, (y-hy)*K); cx.lineTo((x+hx)*K, (y+hy)*K); cx.stroke();
+  });
+  // pockets
+  for (let k = 0; k < 6; k++) {
+    const x0 = px0(k);
+    cx.fillStyle = "#fffafc"; cx.fillRect(x0*K, POCKET_TOP*K, PW*K, (PLAY_END-POCKET_TOP)*K);
+    text(String(k+1), x0 + PW/2, POCKET_TOP + 1.2, 1.1, NAVY);
+    const p = pockets[k], g = curGrade();
+    const card = (q, col, y, faded, glow) => {
+      cx.globalAlpha = faded ? 0.38 : 1;
+      rr((x0+.35)*K, y*K, (PW-.7)*K, 5.6*K, .6*K); cx.fillStyle = col; cx.fill();
+      if (glow) { cx.lineWidth = .5*K; cx.strokeStyle = "#ffe14d"; cx.stroke(); }
+      text(`${q.a} × ${q.b}`, x0 + PW/2, y + 2.3, q.a >= 10 ? 1.45 : 1.65, "#fff");
+      cx.fillStyle = "#fff"; cx.fillRect((x0+1.6)*K, (y+4.4)*K, (PW-3.2)*K, .18*K);
+      cx.globalAlpha = 1;
+    };
+    const hit = (state === "question" || state === "done") && landed === k;
+    card(p.orange, ORANGE, POCKET_TOP + 2.3, g !== 3, hit && g === 3);
+    card(p.blue, BLUE, POCKET_TOP + 7.9, g !== 2, hit && g === 2);
+    if (hit) {
+      const a = 0.5 + 0.5 * Math.sin(glowT * 6);
+      cx.lineWidth = .45*K; cx.strokeStyle = `rgba(255,214,40,${0.5 + 0.5*a})`;
+      cx.strokeRect((x0+.2)*K, (POCKET_TOP+.2)*K, (PW-.4)*K, (PLAY_END-POCKET_TOP-.4)*K);
+    }
   }
- },2200);
+  for (let k = 0; k < 5; k++) { const x = px0(k) + PW; cx.fillStyle = "#fff"; cx.fillRect(x*K, POCKET_TOP*K, DIV_T*K, (PLAY_END-POCKET_TOP)*K);
+    cx.fillStyle = "rgba(0,0,0,.08)"; cx.fillRect((x+DIV_T)*K, POCKET_TOP*K, .15*K, (PLAY_END-POCKET_TOP)*K); }
+  cx.fillStyle = "#fff"; cx.fillRect(WALL*K, PLAY_END*K, IN_W*K, 1*K);
+  // walls
+  cx.fillStyle = NAVY;
+  cx.fillRect(0, 0, WALL*K, cv.height); cx.fillRect((BW-WALL)*K, 0, WALL*K, cv.height);
+  cx.fillRect(0, 0, cv.width, WALL*K); cx.fillRect(0, (PLAY_END+1)*K, cv.width, cv.height);
+  // ball
+  const bx = ball.x*K, by = ball.y*K, r = BALL_R*K;
+  cx.fillStyle = "rgba(60,20,40,.22)"; cx.beginPath(); cx.ellipse(bx + .5*K, by + .7*K, r*.95, r*.8, 0, 0, 7); cx.fill();
+  const gr = cx.createRadialGradient(bx - r*.35, by - r*.4, r*.1, bx, by, r);
+  gr.addColorStop(0, "#ffffff"); gr.addColorStop(.7, "#eceff3"); gr.addColorStop(1, "#b9bfc9");
+  cx.fillStyle = gr; cx.beginPath(); cx.arc(bx, by, r, 0, 7); cx.fill();
 }
 
-function newGame(){
- running=false;finished=false;
- score=0;round=1;ball=null;
- document.getElementById("score").textContent=score;
- document.getElementById("round").textContent=round;
- document.getElementById("launch").disabled=false;
- makeQuestion();
- draw();
+// ---------------------------------------------------------------- physics
+const last = {};
+function step(dt) {
+  const g = 95, e = 0.55;
+  ball.vy += g * dt; ball.vx *= 0.9997; ball.vy *= 0.9997;
+  ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+  if (ball.x < WALL + BALL_R) { ball.x = WALL + BALL_R; if (ball.vx < 0) { if (-ball.vx > 6) hit("wl", -ball.vx, "wall"); ball.vx = -ball.vx * e; } }
+  if (ball.x > BW - WALL - BALL_R) { ball.x = BW - WALL - BALL_R; if (ball.vx > 0) { if (ball.vx > 6) hit("wr", ball.vx, "wall"); ball.vx = -ball.vx * e; } }
+  if (ball.y > FLOOR - BALL_R) { ball.y = FLOOR - BALL_R; if (ball.vy > 0) { if (ball.vy > 6) hit("fl", ball.vy, "floor"); ball.vy = -ball.vy * 0.3; } }
+  caps.forEach(([ax, ay, bx, by, rad, kind], i) => {
+    const abx = bx - ax, aby = by - ay, L2 = abx*abx + aby*aby;
+    const u = Math.max(0, Math.min(1, ((ball.x-ax)*abx + (ball.y-ay)*aby) / L2));
+    const qx = ax + abx*u, qy = ay + aby*u, dx = ball.x - qx, dy = ball.y - qy, d2 = dx*dx + dy*dy, R = rad + BALL_R;
+    if (d2 < R*R) {
+      const d = Math.sqrt(d2) || 1e-6, nx = dx/d, ny = dy/d;
+      ball.x = qx + nx*R; ball.y = qy + ny*R;
+      const vn = ball.vx*nx + ball.vy*ny;
+      if (vn < 0) { ball.vx -= (1+e)*vn*nx; ball.vy -= (1+e)*vn*ny; if (-vn > 8) hit(i, -vn, kind); }
+    }
+  });
+}
+function hit(key, v, kind) {
+  if (rollT - (last[key] ?? -1) < 0.08) return;
+  last[key] = rollT;
+  if (kind === "floor") sfx.thud(); else if (kind === "wall") sfx.wall(v); else sfx.tick(v);
 }
 
-makeQuestion();
-draw();
+// ---------------------------------------------------------------- UI
+const $ = id => document.getElementById(id);
+const relBtn = $("release"), qcard = $("qcard"), ans = $("answer"), fb = $("feedback");
+function curGrade() { return mode === "t" ? turnGrade : Number(mode); }
+function updateTurnTag() {
+  const g = curGrade(), t = $("turnTag");
+  t.textContent = "Grade " + g; t.style.background = g === 2 ? "var(--blue)" : "var(--orange)";
+}
+$("gradeSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
+  if (state !== "ready") return;
+  mode = b.dataset.g;
+  $("gradeSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  updateTurnTag(); setTab(curGrade() === 2 ? "tray" : "arr");
+});
+function setSegLock(lock) { $("gradeSeg").querySelectorAll("button").forEach(b => b.disabled = lock); }
+
+relBtn.onclick = () => {
+  if (state !== "ready") return;
+  state = "gate"; relBtn.disabled = true; setSegLock(true);
+  sfx.gate(); gate = 0;
+};
+function land(k) {
+  landed = k; state = "question"; tries = 0;
+  const g = curGrade(), p = pockets[k];
+  current = g === 2 ? p.blue : p.orange;
+  qcard.className = "qcard show g" + g;
+  $("qtitle").textContent = `Pocket ${k + 1} · take the ${g === 2 ? "BLUE" : "ORANGE"} card · Grade ${g}`;
+  $("qtext").textContent = `${current.a} × ${current.b}`;
+  ans.value = ""; fb.textContent = ""; ans.disabled = false;
+  $("check").style.display = ""; $("hint").style.display = ""; $("next").style.display = "none";
+  clearTray(); arrSplit = 0; showProducts = false; drawArr();
+  setTab(g === 2 ? "tray" : "arr");
+  setTimeout(() => ans.focus({preventScroll: true}), 350);
+  qcard.scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+function check() {
+  if (state !== "question") return;
+  const v = parseInt(ans.value, 10);
+  if (isNaN(v)) { fb.textContent = "Type your answer first."; return; }
+  const {a, b} = current, prod = a * b;
+  if (v === prod) {
+    score[curGrade()]++; $("s" + curGrade()).textContent = score[curGrade()];
+    fb.textContent = `✅ Tama! ${a} × ${b} = ${prod}. +1 point!`;
+    sfx.good(); burst(); finish();
+  } else {
+    tries++; sfx.bad();
+    if (tries < 2) { fb.textContent = "❌ Not yet. Try again! " + hintText(); openHelp(); ans.select(); }
+    else { fb.textContent = `The answer is ${prod}. ${explain()}`; finish(); }
+  }
+}
+function hintText() {
+  const {a, b} = current;
+  if (current.grade === 2) return `${a} × ${b} means ${a} groups of ${b}. Use the counting tray.`;
+  const s = b > 5 ? 5 : Math.ceil(b / 2);
+  return `Break apart ${b} into ${s} + ${b - s}: (${a} × ${s}) + (${a} × ${b - s}).`;
+}
+function explain() {
+  const {a, b} = current;
+  if (current.grade === 2) return `${a} groups of ${b}: ${Array(a).fill(b).join(" + ")} = ${a*b}.`;
+  const s = b > 5 ? 5 : Math.ceil(b / 2);
+  return `(${a} × ${s}) + (${a} × ${b - s}) = ${a*s} + ${a*(b-s)} = ${a*b}.`;
+}
+function openHelp() {
+  if (current.grade === 2) setTab("tray");
+  else { setTab("arr"); if (!arrSplit) { arrSplit = current.b > 5 ? 5 : Math.ceil(current.b / 2); drawArr(); } }
+}
+function finish() {
+  state = "done"; turns++; $("sr").textContent = turns; ans.disabled = true;
+  $("check").style.display = "none"; $("hint").style.display = "none"; $("next").style.display = "inline-block";
+  $("next").focus({preventScroll: true});
+}
+$("check").onclick = check;
+ans.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+$("hint").onclick = () => { fb.textContent = "💡 " + hintText(); openHelp(); };
+$("next").onclick = () => {
+  refreshPocket(landed);
+  landed = -1; current = null; state = "ready";
+  ball = {x: START[0], y: START[1], vx: 0, vy: 0}; gate = 0;
+  qcard.className = "qcard"; relBtn.disabled = false; setSegLock(false);
+  if (mode === "t") turnGrade = turnGrade === 2 ? 3 : 2;
+  updateTurnTag(); setTab(curGrade() === 2 ? "tray" : "arr"); clearTray(); arrSplit = 0; showProducts = false; drawArr();
+  relBtn.focus({preventScroll: true});
+};
+function burst() {
+  const r = qcard.getBoundingClientRect();
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement("div"); s.className = "burst";
+    s.textContent = ["⭐", "✨", "🎉"][i % 3];
+    s.style.left = (r.left + r.width / 2) + "px"; s.style.top = (r.top + 40) + "px";
+    s.style.setProperty("--dx", (Math.random() * 300 - 150) + "px");
+    s.style.setProperty("--dy", (Math.random() * -200 - 40) + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+
+// ---------------------------------------------------------------- tabs
+function setTab(t) {
+  $("tabTray").classList.toggle("on", t === "tray"); $("tabArr").classList.toggle("on", t === "arr");
+  $("trayBox").style.display = t === "tray" ? "" : "none"; $("arrBox").style.display = t === "arr" ? "" : "none";
+  requestAnimationFrame(() => { sizeTools(); drawTray(); drawArr(); });
+}
+$("tabTray").onclick = () => setTab("tray"); $("tabArr").onclick = () => setTab("arr");
+
+// ---------------------------------------------------------------- counting tray (10 circles)
+const tc = $("tray"), tx = tc.getContext("2d");
+let trayCaps = new Array(10).fill(0), drag = null, TS = 1;
+const TW = 1000, TH = 560;
+function circ(i) { const r = Math.floor(i / 5), c = i % 5; return {x: 100 + c * 200, y: 110 + r * 210, R: 88}; }
+const PILE = {x: 500, y: 500};
+function sizeTools() {
+  const w = tc.clientWidth || (ac.clientWidth) || 500, d = Math.min(window.devicePixelRatio || 1, 2);
+  if (w > 0) { tc.width = TW * d * w / TW; tc.height = TH * d * w / TW; tc.style.height = (w * TH / TW) + "px"; TS = tc.width / TW; }
+  const w2 = ac.clientWidth;
+  if (w2 > 0) { ac.width = w2 * d; ac.height = w2 * 0.6 * d; ac.style.height = (w2 * 0.6) + "px"; }
+}
+function capAt(x, y, r) {
+  tx.fillStyle = "rgba(0,0,0,.18)"; tx.beginPath(); tx.arc((x+2)*TS, (y+3)*TS, r*TS, 0, 7); tx.fill();
+  tx.fillStyle = "#cd1e23"; tx.beginPath(); tx.arc(x*TS, y*TS, r*TS, 0, 7); tx.fill();
+  tx.strokeStyle = "#8e1014"; tx.lineWidth = Math.max(1, r*.18*TS); tx.beginPath(); tx.arc(x*TS, y*TS, r*.72*TS, 0, 7); tx.stroke();
+  tx.fillStyle = "rgba(255,255,255,.35)"; tx.beginPath(); tx.arc((x - r*.3)*TS, (y - r*.3)*TS, r*.25*TS, 0, 7); tx.fill();
+}
+function capSlots(n, c) {
+  const cols = n <= 1 ? 1 : n <= 4 ? 2 : n <= 9 ? 3 : 4, rows = Math.ceil(n / cols);
+  const r = Math.min(26, (c.R * 1.5) / (Math.max(cols, rows) * 2.1));
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const rw = Math.floor(i / cols), inRow = Math.min(cols, n - rw * cols), cl = i - rw * cols;
+    out.push([c.x + (cl - (inRow - 1) / 2) * r * 2.25, c.y + (rw - (rows - 1) / 2) * r * 2.25, r]);
+  }
+  return out;
+}
+function drawTray() {
+  if (!tc.width) return;
+  tx.clearRect(0, 0, tc.width, tc.height);
+  tx.fillStyle = "#fff6de"; tx.fillRect(0, 0, tc.width, tc.height);
+  const need = current && current.grade === 2 && (state === "question" || state === "done") ? current.a : 0;
+  for (let i = 0; i < 10; i++) {
+    const c = circ(i), col = i % 2 ? ORANGE : BLUE;
+    tx.fillStyle = "#fff"; tx.beginPath(); tx.arc(c.x*TS, c.y*TS, c.R*TS, 0, 7); tx.fill();
+    tx.lineWidth = 9*TS; tx.strokeStyle = col; tx.stroke();
+    if (i < need) { tx.lineWidth = 4*TS; tx.setLineDash([10*TS, 8*TS]); tx.strokeStyle = "#ffbf00"; tx.beginPath(); tx.arc(c.x*TS, c.y*TS, (c.R+12)*TS, 0, 7); tx.stroke(); tx.setLineDash([]); }
+    tx.fillStyle = col; tx.font = `800 ${24*TS}px "Segoe UI",Arial`; tx.textAlign = "center"; tx.textBaseline = "middle";
+    tx.fillText(i + 1, c.x*TS, (c.y - c.R + 20)*TS);
+    capSlots(trayCaps[i], c).forEach(([x, y, r]) => capAt(x, y, r));
+    if (trayCaps[i]) {
+      const bx = c.x + c.R * 0.78, by = c.y + c.R * 0.78;
+      tx.fillStyle = NAVY; tx.beginPath(); tx.arc(bx*TS, by*TS, 20*TS, 0, 7); tx.fill();
+      tx.fillStyle = "#fff"; tx.font = `800 ${22*TS}px "Segoe UI",Arial`; tx.fillText(trayCaps[i], bx*TS, by*TS);
+    }
+  }
+  // pile
+  tx.fillStyle = "#f1e3c0"; rrT(PILE.x - 150, PILE.y - 38, 300, 76, 38); tx.fill();
+  for (let i = 0; i < 6; i++) capAt(PILE.x - 95 + i * 22 + (i % 2) * 6, PILE.y + (i % 2 ? 6 : -6), 22);
+  tx.fillStyle = NAVY; tx.font = `800 ${24*TS}px "Segoe UI",Arial`; tx.textAlign = "left";
+  tx.fillText("caps", (PILE.x + 52)*TS, PILE.y*TS);
+  if (drag && drag.moved) capAt(drag.x, drag.y, 26);
+  $("capCount").textContent = trayCaps.reduce((a, b) => a + b, 0);
+}
+function rrT(x, y, w, h, r) { tx.beginPath(); tx.roundRect ? tx.roundRect(x*TS, y*TS, w*TS, h*TS, r*TS) : tx.rect(x*TS, y*TS, w*TS, h*TS); }
+function trayPos(e) { const b = tc.getBoundingClientRect(); return {x: (e.clientX - b.left) / b.width * TW, y: (e.clientY - b.top) / b.height * TH}; }
+function whichCircle(p) { for (let i = 0; i < 10; i++) { const c = circ(i); if (Math.hypot(p.x - c.x, p.y - c.y) < c.R + 8) return i; } return -1; }
+tc.addEventListener("pointerdown", e => {
+  const p = trayPos(e); tc.setPointerCapture(e.pointerId);
+  const onPile = Math.abs(p.x - PILE.x) < 150 && Math.abs(p.y - PILE.y) < 40;
+  const ci = whichCircle(p);
+  if (onPile) drag = {from: "pile", x: p.x, y: p.y, sx: p.x, sy: p.y, moved: true};
+  else if (ci >= 0) drag = {from: ci, x: p.x, y: p.y, sx: p.x, sy: p.y, moved: false};
+  drawTray();
+});
+tc.addEventListener("pointermove", e => {
+  if (!drag) return; const p = trayPos(e); drag.x = p.x; drag.y = p.y;
+  if (!drag.moved && Math.hypot(p.x - drag.sx, p.y - drag.sy) > 14) {
+    if (typeof drag.from === "number" && trayCaps[drag.from] > 0) { trayCaps[drag.from]--; drag.moved = true; } else if (typeof drag.from === "number") drag.from = "none";
+  }
+  drawTray();
+});
+tc.addEventListener("pointerup", e => {
+  if (!drag) return; const p = trayPos(e), ci = whichCircle(p);
+  if (!drag.moved && typeof drag.from === "number") { if (trayCaps[drag.from] < 10) { trayCaps[drag.from]++; sfx.cap(); } }
+  else if (drag.moved && ci >= 0 && trayCaps[ci] < 10) { trayCaps[ci]++; sfx.cap(); }
+  drag = null; drawTray();
+});
+function clearTray() { trayCaps = new Array(10).fill(0); drawTray(); }
+$("clearTray").onclick = clearTray;
+$("showMe").onclick = () => {
+  if (!current) { fb.textContent = ""; return; }
+  clearTray();
+  const {a, b} = current, n = Math.min(a, 10);
+  let i = 0;
+  const t = setInterval(() => {
+    const k = Math.floor(i / b); if (k >= n) { clearInterval(t); return; }
+    trayCaps[k]++; sfx.cap(); drawTray(); i++;
+  }, 110);
+};
+
+// ---------------------------------------------------------------- break-apart array
+const ac = $("arr"), ax = ac.getContext("2d");
+let arrSplit = 0, showProducts = false;
+function arrGeom() {
+  const q = current || {a: 7, b: 8}, W = ac.width, H = ac.height;
+  const top = H * 0.16, left = W * 0.12, gap = W * 0.05;
+  const cell = Math.min((W - left - W * 0.05 - gap) / q.b, (H - top - H * 0.08) / q.a);
+  return {q, top, left, gap, cell};
+}
+function drawArr() {
+  if (!ac.width) return;
+  const W = ac.width, H = ac.height, {q, top, left, gap, cell} = arrGeom();
+  ax.clearRect(0, 0, W, H); ax.fillStyle = "#fff6de"; ax.fillRect(0, 0, W, H);
+  const s = arrSplit;
+  for (let r = 0; r < q.a; r++) for (let c = 0; c < q.b; c++) {
+    const xx = left + c * cell + (s && c >= s ? gap : 0) + cell / 2, yy = top + r * cell + cell / 2;
+    ax.fillStyle = !s ? NAVY : c < s ? BLUE : ORANGE;
+    ax.beginPath(); ax.arc(xx, yy, cell * 0.33, 0, 7); ax.fill();
+  }
+  ax.textAlign = "center"; ax.textBaseline = "middle";
+  const f = Math.max(13, W * 0.035);
+  ax.font = `800 ${f}px "Segoe UI",Arial`;
+  ax.fillStyle = NAVY; ax.save(); ax.translate(left * 0.45, top + q.a * cell / 2); ax.rotate(-Math.PI / 2);
+  ax.fillText(`${q.a} rows`, 0, 0); ax.restore();
+  if (!s) { ax.fillText(`${q.a} × ${q.b}`, left + q.b * cell / 2, top * 0.5); $("arrText").textContent = "Tap between two columns to break the array apart."; return; }
+  const lw = s * cell, rx = left + lw + gap;
+  ax.fillStyle = BLUE; ax.fillText(`${q.a} × ${s}` + (showProducts ? ` = ${q.a * s}` : ""), left + lw / 2, top * 0.5);
+  ax.fillStyle = ORANGE; ax.fillText(`${q.a} × ${q.b - s}` + (showProducts ? ` = ${q.a * (q.b - s)}` : ""), rx + (q.b - s) * cell / 2, top * 0.5);
+  ax.strokeStyle = "#e23c96"; ax.lineWidth = 3; ax.setLineDash([8, 6]);
+  ax.beginPath(); ax.moveTo(left + lw + gap / 2, top - 6); ax.lineTo(left + lw + gap / 2, top + q.a * cell + 6); ax.stroke(); ax.setLineDash([]);
+  $("arrText").textContent = showProducts
+    ? `${q.a} × ${q.b} = ${q.a * s} + ${q.a * (q.b - s)} = ?  Add the two parts!`
+    : `${q.a} × ${q.b} = (${q.a} × ${s}) + (${q.a} × ${q.b - s})`;
+}
+ac.addEventListener("pointerdown", e => {
+  const b = ac.getBoundingClientRect(), d = ac.width / b.width;
+  const x = (e.clientX - b.left) * d, {q, left, cell} = arrGeom();
+  let c = Math.round((x - left) / cell);
+  if (arrSplit && x > left + arrSplit * cell) c = Math.round((x - left - arrGeom().gap) / cell);
+  c = Math.max(1, Math.min(q.b - 1, c));
+  if (q.b < 2) return;
+  arrSplit = c; showProducts = false; drawArr(); sfx.cap();
+});
+$("showProd").onclick = () => { if (!arrSplit) { const q = arrGeom().q; arrSplit = q.b > 5 ? 5 : Math.ceil(q.b / 2); } showProducts = true; drawArr(); };
+$("clearArr").onclick = () => { arrSplit = 0; showProducts = false; drawArr(); };
+
+// ---------------------------------------------------------------- main loop
+let lastT = performance.now();
+function frame(now) {
+  let dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; glowT += dt;
+  if (state === "gate") {
+    gate = Math.min(1, gate + dt / 0.35);
+    if (gate >= 1) {
+      state = "rolling"; rollT = 0; still = 0;
+      ball.x = START[0] + (Math.random() * 2.4 - 1.2); ball.vx = Math.random() * 24 - 12; ball.vy = 6;
+    }
+  } else if (state === "rolling") {
+    const n = Math.ceil(dt * 900);
+    for (let i = 0; i < n; i++) {
+      step(dt / n); rollT += dt / n;
+      if (ball.y > FLOOR - BALL_R - 0.5 && Math.hypot(ball.vx, ball.vy) < 3) still += dt / n; else still = 0;
+    }
+    if (still > 0.35 || rollT > 14) {
+      let k = -1;
+      for (let j = 0; j < 6; j++) if (ball.x >= px0(j) - .3 && ball.x <= px0(j) + PW + .3) k = j;
+      if (ball.y < POCKET_TOP || k < 0) { ball.vx += (Math.random() - .5) * 20; ball.vy = -10; still = 0; rollT = Math.min(rollT, 10); }
+      else land(k);
+    }
+  }
+  drawBoard();
+  requestAnimationFrame(frame);
+}
+function resize() { sizeBoard(); sizeTools(); drawTray(); drawArr(); }
+window.addEventListener("resize", resize);
+resize(); updateTurnTag(); setTab("tray");
+requestAnimationFrame(frame);
+window.__pinball = {get state(){return state}, get landed(){return landed}, get current(){return current}};
+})();
 </script>
 </body>
 </html>
