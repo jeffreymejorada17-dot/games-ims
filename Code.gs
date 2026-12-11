@@ -11,7 +11,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const book = SpreadsheetApp.openById("1SYQTlIl0yUtoyEelQRQRvBup_381IyjZ-3LUekJ0JUU");
+    const book = SpreadsheetApp.openById("185xDS2DYu89s08eLsn3bS8Sek6yc4J22AdulDR4nGIM");
     const sheet = book.getSheetByName("Game Results") || book.insertSheet("Game Results");
     const headers = ["Date and time","Student","Section","Game","Score","Possible","Percentage","Remark","Attempt ID"];
     if (!sheet.getLastRow()) sheet.appendRow(headers);
