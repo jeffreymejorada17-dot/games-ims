@@ -71,6 +71,7 @@
   .burst{position:fixed;pointer-events:none;font-size:28px;animation:fly 1s ease-out forwards;z-index:9}
   @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
 </style>
+<link rel="stylesheet" href="classroom.css">
 </head>
 <body>
 <header>
@@ -79,6 +80,7 @@
   <button id="mute" title="Sound on/off">🔊</button>
 </header>
 
+<div class="player-strip" id="playerStrip"></div>
 <main>
   <div class="boardwrap"><canvas id="board"></canvas><button id="release">▶ Release the ball</button></div>
 
@@ -95,6 +97,7 @@
         <div class="score g3">Grade 3 points<b id="s3">0</b></div>
         <div class="score rd">Turns<b id="sr">0</b></div>
       </div>
+      <button class="lesson-action" id="finishGame" disabled>Finish game</button>
     </div>
 
     <div class="qcard" id="qcard">
@@ -142,8 +145,13 @@
     </div>
   </div>
 </main>
+<section id="pinResult" class="lesson-card" hidden>
+  <h2>Pinball results</h2><div id="pinScores"></div>
+  <button onclick="location.reload()">Play again</button>
+</section>
 <footer>Based on the Multiplication Pinball Challenge board game for multigrade Grade 2 and Grade 3 classes · MATATAG Mathematics G2 Q3 LC5 and G3 Q3 LC6</footer>
 
+<script src="classroom.js"></script>
 <script>
 (() => {
 // ---------------------------------------------------------------- board geometry (cm)
@@ -169,6 +177,7 @@ for (let k = 0; k < 5; k++) { const x = px0(k) + PW + DIV_T/2; caps.push([x, POC
 // ---------------------------------------------------------------- state
 const G2T = [2,3,4,5,10], G3T = [6,7,8,9];
 let mode = "2", turnGrade = 2, score = {2:0, 3:0}, turns = 0;
+const completed = {2:0, 3:0};
 let state = "ready";      // ready | gate | rolling | question | done
 let ball = {x: START[0], y: START[1], vx: 0, vy: 0}, still = 0, rollT = 0, gate = 0;
 let landed = -1, tries = 0, current = null;
@@ -342,7 +351,8 @@ const relBtn = $("release"), qcard = $("qcard"), ans = $("answer"), fb = $("feed
 function curGrade() { return mode === "t" ? turnGrade : Number(mode); }
 function updateTurnTag() {
   const g = curGrade(), t = $("turnTag");
-  t.textContent = "Grade " + g; t.style.background = g === 2 ? "var(--blue)" : "var(--orange)";
+  const player = players.length === 2 ? players[g - 2] : players[0];
+  t.textContent = (player ? player.name + " · " : "") + "Grade " + g; t.style.background = g === 2 ? "var(--blue)" : "var(--orange)";
 }
 $("gradeSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
   if (state !== "ready") return;
@@ -355,6 +365,7 @@ function setSegLock(lock) { $("gradeSeg").querySelectorAll("button").forEach(b =
 relBtn.onclick = () => {
   if (state !== "ready") return;
   state = "gate"; relBtn.disabled = true; setSegLock(true);
+  $("finishGame").disabled = true;
   sfx.gate(); gate = 0;
 };
 function land(k) {
@@ -403,11 +414,27 @@ function openHelp() {
   else { setTab("arr"); if (!arrSplit) { arrSplit = current.b > 5 ? 5 : Math.ceil(current.b / 2); drawArr(); } }
 }
 function finish() {
+  completed[curGrade()]++;
+  $("finishGame").disabled = false;
   state = "done"; turns++; $("sr").textContent = turns; ans.disabled = true;
   $("check").style.display = "none"; $("hint").style.display = "none"; $("next").style.display = "inline-block";
   $("next").focus({preventScroll: true});
 }
 $("check").onclick = check;
+$("finishGame").onclick = () => {
+  if (!turns || (state !== "ready" && state !== "done")) return;
+  state = "finished";
+  document.querySelector("main").hidden = true;
+  $("pinResult").hidden = false;
+  if (players.length === 2) {
+    [2,3].forEach(g => {
+      if (completed[g]) recordResult($("pinScores"), players[g - 2], score[g], completed[g]);
+    });
+  } else {
+    recordResult($("pinScores"), players[0], score[2] + score[3], turns);
+  }
+  window.scrollTo(0, 0);
+};
 ans.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
 $("hint").onclick = () => { fb.textContent = "💡 " + hintText(); openHelp(); };
 $("next").onclick = () => {
@@ -606,6 +633,13 @@ function frame(now) {
 function resize() { sizeBoard(); sizeTools(); drawTray(); drawArr(); }
 window.addEventListener("resize", resize);
 resize(); updateTurnTag(); setTab("tray");
+if (!practiceMode) {
+  const pair = players.length === 2;
+  $("gradeSeg").querySelectorAll("button").forEach(button => {
+    button.hidden = pair !== (button.dataset.g === "t");
+    if (pair && !button.hidden) button.click();
+  });
+}
 requestAnimationFrame(frame);
 window.__pinball = {get state(){return state}, get landed(){return landed}, get current(){return current}};
 })();

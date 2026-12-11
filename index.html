@@ -12,6 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Games IMs | Learn and Play</title>
+<link rel="stylesheet" href="classroom.css">
 
 <style>
 * {
@@ -146,6 +147,7 @@ footer {
     <nav>
         <a href="#home">Home</a>
         <a href="#games">Games</a>
+        <a href="practice.html">Practice</a>
     </nav>
 </header>
 
@@ -172,7 +174,7 @@ footer {
     <div class="game-icon">🎯</div>
     <h3>Pinball Challenge</h3>
     <p>Drop the ball, watch it bounce, and solve the multiplication problem where it lands!</p>
-    <button onclick="window.location.href='pinball.html'">
+    <button data-game="pinball">
         Play Game
     </button>
 </div>
@@ -182,7 +184,7 @@ footer {
             <div class="game-icon">🔢</div>
             <h3>Math Challenge</h3>
             <p>Choose a subject and test your skills in number sense, operations, and algebra!</p>
-            <button onclick="window.location.href='math.html'">
+            <button data-game="math">
                 Play Game
             </button>
         </div>
@@ -206,6 +208,22 @@ footer {
         </div>
 
     </div>
+    <form id="entry" class="lesson-card" hidden autocomplete="off">
+        <h2>Who’s playing?</h2>
+        <p id="selectedGame"></p>
+        <label id="modeLabel">Players
+            <select id="players"><option value="one">One player</option><option value="two">Take turns · Grades 2 and 3</option></select>
+        </label>
+        <p id="firstGrade" hidden>Grade 2 player</p>
+        <label>Your name <input id="student" required maxlength="80" pattern=".*\S.*"></label>
+        <label>Your section <input id="sectionName" required maxlength="80" pattern=".*\S.*"></label>
+        <fieldset id="partner" hidden disabled><legend>Grade 3 player</legend>
+            <label>Your name <input id="second" required maxlength="80" pattern=".*\S.*"></label>
+            <label>Your section <input id="secondSection" required maxlength="80" pattern=".*\S.*"></label>
+        </fieldset>
+        <button class="lesson-action" id="launch">Start game</button>
+        <button type="button" id="cancelEntry">Choose another game</button>
+    </form>
 </section>
 
 <footer>
@@ -213,5 +231,46 @@ footer {
     <p>Learn Through Play. Explore Through Discovery.</p>
 </footer>
 
+<script>
+const byId = id => document.getElementById(id);
+const gameNames = {math: "Math Challenge", pinball: "Pinball Challenge"};
+let selected;
+function updatePlayers() {
+    const pair = selected === "pinball" && byId("players").value === "two";
+    byId("partner").disabled = byId("partner").hidden = !pair;
+    byId("firstGrade").hidden = !pair;
+}
+function chooseGame(game) {
+    selected = game;
+    byId("selectedGame").textContent = gameNames[game];
+    byId("launch").textContent = "Start " + gameNames[game];
+    byId("modeLabel").hidden = game !== "pinball";
+    updatePlayers();
+    byId("entry").hidden = false;
+    byId("entry").scrollIntoView({block:"center"});
+    byId("student").focus({preventScroll:true});
+}
+document.querySelectorAll("[data-game]").forEach(button => button.onclick = () => chooseGame(button.dataset.game));
+byId("players").onchange = updatePlayers;
+byId("cancelEntry").onclick = () => {
+    byId("entry").hidden = true;
+    document.querySelector('[data-game="' + selected + '"]').focus();
+};
+byId("entry").onsubmit = event => {
+    event.preventDefault();
+    const player = (name, section) => ({name: byId(name).value.trim(), section: byId(section).value.trim()});
+    const roster = [player("student", "sectionName")];
+    if (!byId("partner").disabled) roster.push(player("second", "secondSection"));
+    sessionStorage.setItem("classroom.players", JSON.stringify({game:selected, roster}));
+    location.assign(selected + ".html");
+};
+window.addEventListener("pageshow", () => {
+    sessionStorage.removeItem("classroom.players");
+    byId("entry").reset();
+    byId("entry").hidden = true;
+    const game = new URLSearchParams(location.search).get("game");
+    if (Object.hasOwn(gameNames, game)) chooseGame(game);
+});
+</script>
 </body>
 </html>

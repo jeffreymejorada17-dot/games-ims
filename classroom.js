@@ -1,0 +1,55 @@
+const resultsEndpoint = "https://script.google.com/macros/s/AKfycbytMdZa0wP40QhjPJYP-NZK1PuYaNemz7EjI0fg92kguVKa69qae2fP3ATdXvT88WWo7A/exec";
+const practiceMode = new URLSearchParams(location.search).get("practice") === "1";
+const gameKey = location.pathname.split("/").pop().split(".")[0];
+const session = practiceMode ? null : JSON.parse(sessionStorage.getItem("classroom.players") || "null");
+const players = session?.game === gameKey ? session.roster : [];
+if (!practiceMode && !players.length) location.replace("index.html?game=" + gameKey);
+window.addEventListener("pageshow", event => {
+    if (event.persisted && !practiceMode &&
+        sessionStorage.getItem("classroom.players") !== JSON.stringify(session)) {
+        location.replace("index.html?game=" + gameKey);
+    }
+});
+
+const strip = document.getElementById("playerStrip");
+strip.append(practiceMode ? "Practice round · Scores stay on this screen" :
+    players.map(p => p.name + " · " + p.section).join(" / "));
+const exitLink = document.createElement("a");
+exitLink.href = practiceMode ? "practice.html" : "index.html";
+exitLink.textContent = practiceMode ? "Practice instructions" : "Next player";
+strip.append(exitLink);
+
+function recordResult(container, player, score, total) {
+    const ratio = score / total;
+    const remark = ratio >= .9 ? "Outstanding!" : ratio >= .7 ? "Great job!" : ratio >= .5 ? "Good effort!" : "Keep practicing!";
+    const summary = document.createElement("p");
+    summary.textContent = (player ? player.name + " · " : "") + score + " / " + total +
+        " (" + Math.round(ratio * 100) + "%) · " + remark;
+    container.append(summary);
+    if (practiceMode || !player) return;
+    const status = document.createElement("p");
+    status.setAttribute("role", "status");
+    container.append(status);
+    if (!resultsEndpoint) {
+        status.textContent = "Score appears here only. The class sheet still needs to be connected.";
+        return;
+    }
+    const id = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8,"0")).join("");
+    const result = {id, game:gameKey, ...player, score, total};
+    async function save() {
+        status.textContent = "Saving score…";
+        try {
+            const response = await fetch(resultsEndpoint, {method:"POST", body:JSON.stringify(result), credentials:"omit"});
+            const receipt = await response.json();
+            if (!response.ok || receipt.saved !== id) throw Error("Missing receipt");
+            status.textContent = "Score saved for your teacher.";
+        } catch {
+            status.textContent = "Save could not be confirmed. ";
+            const retry = document.createElement("button");
+            retry.textContent = "Try saving again";
+            retry.onclick = save;
+            status.append(retry);
+        }
+    }
+    save();
+}

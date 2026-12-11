@@ -78,6 +78,7 @@
   .burst{position:fixed;pointer-events:none;font-size:26px;animation:fly 1s ease-out forwards;z-index:9}
   @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
 </style>
+<link rel="stylesheet" href="classroom.css">
 </head>
 <body>
 <header>
@@ -86,6 +87,7 @@
   <button id="mute" title="Sound on/off">🔊</button>
 </header>
 
+<div class="player-strip" id="playerStrip"></div>
 <main>
   <!-- START -->
   <section id="start">
@@ -127,6 +129,7 @@
       <div class="stars" id="rStars"></div>
       <div class="score" id="rScore">0 / 10</div>
       <div class="muted" id="rMsg"></div>
+      <div id="savedResult"></div>
       <div class="actions" style="justify-content:center">
         <button class="ghost" id="again">Play again</button>
         <button class="big" id="choose">Choose another subject</button>
@@ -137,6 +140,7 @@
 </main>
 <footer>Topics follow the TC – MSE01 course: Number Sense and Operations and Elementary Algebra · Games IMs</footer>
 
+<script src="classroom.js"></script>
 <script>
 (() => {
 // ================================================================ helpers
@@ -517,6 +521,7 @@ seg("nSeg", "n", v => N = v); seg("tSeg", "t", v => T = v);
 function show(id) { ["start", "quiz", "result"].forEach(s => $(s).classList.toggle("hide", s !== id)); window.scrollTo({top: 0, behavior: "smooth"}); }
 
 function start() {
+  if (practiceMode) N = 3;
   qs = []; const seen = new Set();
   while (qs.length < N) { const q = makeQuestion(subject); if (!seen.has(q.q) || seen.size > 200) { seen.add(q.q); qs.push(q); } }
   idx = 0; pts = 0; streak = 0; best = 0; log = [];
@@ -568,6 +573,8 @@ function finish() {
   $("rScore").textContent = `${pts} / ${qs.length}`;
   $("rTitle").textContent = st === 3 ? "Outstanding! 🎉" : st === 2 ? "Great job! 👏" : st === 1 ? "Good effort! 💪" : "Keep practicing! 📚";
   $("rMsg").textContent = `${SUBJECTS.find(s => s.id === subject).name} · best streak: ${best}`;
+  $("savedResult").replaceChildren();
+  recordResult($("savedResult"), players[0], pts, qs.length);
   const rv = $("review"); rv.innerHTML = "<h3>Review</h3>";
   log.forEach((l, i) => {
     const d = document.createElement("div"); d.className = l.ok ? "ok" : "no";
@@ -577,6 +584,9 @@ function finish() {
   show("result"); if (st >= 2) { good(); burst($("rScore")); }
 }
 $("again").onclick = start; $("choose").onclick = () => show("start"); $("go").onclick = start;
+if (practiceMode) {
+  $("nSeg").parentElement.textContent = "Practice · 3 questions";
+}
 function burst(el) {
   if (!el) return; const r = el.getBoundingClientRect();
   for (let i = 0; i < 12; i++) {

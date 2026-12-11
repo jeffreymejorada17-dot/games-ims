@@ -1,0 +1,12 @@
+.lesson-card, .practice-wrap {box-sizing:border-box;margin:2rem auto;max-width:42rem;text-align:left}
+.lesson-card {background:white;color:#24304a;padding:clamp(1rem,4vw,2rem);border-radius:18px;box-shadow:0 5px 18px #20335015}
+.lesson-card label {display:grid;gap:.35rem;margin:1rem 0;font-weight:bold}
+.lesson-card input,.lesson-card select {box-sizing:border-box;width:100%;font:inherit;padding:.65rem;border:1px solid #8995ae;border-radius:.5rem}
+.lesson-card fieldset {padding:1rem;border:1px solid #8995ae;border-radius:.5rem}
+.lesson-action,.lesson-card button {display:inline-block;font:inherit;font-weight:650;padding:.75rem 1rem;border:0;border-radius:.7rem;cursor:pointer;margin:.4rem .3rem .2rem 0}
+.lesson-action {color:white;background:#3155c9;text-decoration:none}
+.lesson-card li {margin:.65rem 0}
+.practice-body {background:#f2f6ff;color:#24304a;font:1rem/1.5 system-ui,sans-serif;padding:0 1rem}
+.player-strip {background:#fff5cc;color:#283556;text-align:center;padding:.7rem;font-weight:600}
+.player-strip a {margin-left:1rem;color:#2445a2}
+[hidden] {display:none!important}
