@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M8WX59DB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventors Challenge | Games IMs</title>
+<meta name="description" content="A quiz on 23 great scientists and their inventions, discoveries and contributions, with Easy, Average and Difficult levels and a rationale for every choice.">
+<style>
+  :root{--navy:#1c2c60;--teal:#0f8f8a;--teal2:#2bb8a8;--yellow:#ffcc33;--green:#28aa5a;--red:#d24b4b;--ink:#222834;--muted:#5c6478;--bg:#f0f7f6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(90deg,var(--teal),var(--teal2));color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header a{color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.18);padding:7px 14px;border-radius:999px}
+  header a:hover{background:rgba(255,255,255,.3)}
+  header h1{margin:0;font-size:clamp(20px,2.6vw,30px);flex:1}
+  #mute{background:rgba(255,255,255,.18);border:none;color:#fff;font-size:18px;border-radius:999px;padding:6px 12px;cursor:pointer}
+  main{max-width:1050px;margin:20px auto;padding:0 16px}
+  .card{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 6px 20px rgba(20,60,60,.1);margin-bottom:16px}
+  h2{margin:0 0 6px;color:var(--navy)}
+  .muted{color:var(--muted)}
+  .cover{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px;margin-top:14px}
+  .cov{border:3px solid #dfe9e8;border-radius:18px;padding:14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .12s,border-color .12s}
+  .cov:hover{transform:translateY(-3px);border-color:var(--teal2)}
+  .cov.on{border-color:var(--teal);background:#e9f7f5}
+  .cov .ic{font-size:30px}
+  .cov b{display:block;font-size:17px;margin:6px 0 2px;color:var(--navy)}
+  .cov small{color:var(--muted);line-height:1.4;display:block}
+  .settings{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin-top:18px}
+  .seg{display:inline-flex;background:#eef3f3;border-radius:999px;padding:4px}
+  .seg button{border:none;background:none;padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--muted);font-size:15px}
+  .seg button.on{background:var(--teal);color:#fff}
+  .big{font-size:20px;font-weight:800;padding:14px 30px;border:none;border-radius:16px;background:var(--yellow);color:var(--navy);cursor:pointer;box-shadow:0 5px 0 #d9a400}
+  .big:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a400}
+  .big:disabled{opacity:.5;cursor:not-allowed}
+  .ghost{font-size:16px;font-weight:700;padding:12px 22px;border:none;border-radius:14px;background:#eef3f3;color:var(--navy);cursor:pointer;text-decoration:none;display:inline-block}
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:10px}
+  .lv{border:3px solid #dfe9e8;border-radius:18px;padding:12px 14px;background:#fff;cursor:pointer;font:inherit;text-align:left;color:inherit}
+  .lv b{display:block;font-size:19px;color:var(--navy)}
+  .lv small{color:var(--muted)}
+  .lv:hover{transform:translateY(-2px)}
+  .lv.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+  .lvtag{font-weight:700;padding:5px 12px;border-radius:999px;font-size:14px;color:#fff}
+  .notes{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .tag{background:#e9f7f5;color:var(--teal);font-weight:700;padding:5px 12px;border-radius:999px;font-size:14px}
+  .stats{display:flex;gap:10px;font-weight:700}
+  .stats span{background:#f3f6f6;padding:5px 12px;border-radius:999px}
+  .stats span:empty{display:none}
+  .bar{height:12px;background:#e2ecea;border-radius:999px;overflow:hidden;margin:6px 0 16px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal2));transition:width .3s}
+  .qnum{color:var(--muted);font-weight:700}
+  .question{font-size:clamp(19px,2.4vw,25px);font-weight:700;line-height:1.45;margin:8px 0 18px}
+  .opts{display:grid;grid-template-columns:1fr;gap:10px}
+  .opt{display:flex;gap:12px;align-items:center;text-align:left;border:3px solid #dfe9e8;background:#fff;border-radius:16px;padding:12px 14px;font:inherit;font-size:18px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .opt:hover:not(:disabled){border-color:var(--teal2);background:#f5fbfa}
+  .opt .l{flex:0 0 34px;height:34px;border-radius:50%;background:#eef3f3;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy)}
+  .opt.right{border-color:var(--green);background:#eafaf0}
+  .opt.right .l{background:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:#fdeeee}
+  .opt.wrong .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  .rat{display:none;margin-top:16px;border-radius:16px;padding:14px 16px;background:#f4f8f8;line-height:1.5}
+  .rat.show{display:block;animation:pop .3s ease}
+  .rat h3{margin:0 0 8px;font-size:20px}
+  .rat ul{list-style:none;padding:0;margin:0}
+  .rat li{padding:8px 10px;border-radius:10px;margin:6px 0;background:#fff;border-left:6px solid #cfd8d8}
+  .rat li.c{border-left-color:var(--green)}
+  .rat li.w{border-left-color:var(--red)}
+  .rat li b{margin-right:4px}
+  @keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+  .actions{display:flex;justify-content:flex-end;margin-top:14px;gap:10px;flex-wrap:wrap}
+  .timer.low{color:var(--red)}
+  .result{text-align:center}
+  .stars{font-size:48px;letter-spacing:6px;color:#ffb800}
+  .score{font-size:56px;font-weight:900;color:var(--navy);margin:6px 0}
+  table.br{width:100%;border-collapse:collapse;margin-top:14px;text-align:left;font-size:15px}
+  table.br td,table.br th{padding:7px 8px;border-bottom:1px solid #e3ecea}
+  table.br .meter{height:10px;background:#e2ecea;border-radius:999px;overflow:hidden;min-width:90px}
+  table.br .meter i{display:block;height:100%}
+  .review{text-align:left;margin-top:16px}
+  .review details{border-radius:12px;margin-bottom:8px;background:#f7faf9;padding:10px 12px;line-height:1.45}
+  .review details.ok{border-left:6px solid var(--green)}
+  .review details.no{border-left:6px solid var(--red)}
+  .review summary{cursor:pointer;font-weight:600}
+  .review p{margin:6px 0}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+  .hide{display:none}
+  .burst{position:fixed;pointer-events:none;font-size:26px;animation:fly 1s ease-out forwards;z-index:9}
+  @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+</style>
+<link rel="stylesheet" href="classroom.css">
+</head>
+<body>
+<header>
+  <a href="index.html">← Games IMs</a>
+  <h1>🧑‍🔬 Inventors Challenge</h1>
+  <button id="mute" title="Sound on/off">🔊</button>
+</header>
+
+<div class="player-strip" id="playerStrip"></div>
+<main>
+  <section id="start">
+    <div class="card">
+      <h2>1. Choose your level</h2>
+      <div class="levels" id="levels"></div>
+      <div id="coverBox"><h2 style="margin-top:20px">2. Choose what to review</h2>
+      <div class="cover" id="cover"></div></div>
+      <div class="muted" style="margin-top:12px">129 items based on the reviewer “Great Scientists and Their Inventions”: Tesla, Hawking, Feynman, Fermi, Rutherford, Copernicus, Kepler, Hubble, Darwin, Pasteur, Mendel, Mendeleev, Lavoisier, Rosalind Franklin, Fleming, Koch, Jenner, Linnaeus, Harvey, Leeuwenhoek, Boyle, Turing and Ada Lovelace. Every answer comes with a rationale.</div>
+      <div class="settings">
+        <div><b>Number of items</b><br><div class="seg" id="nSeg"><button data-n="10" class="on">10</button><button data-n="20">20</button><button data-n="40">40</button><button data-n="999">All</button></div></div>
+        <div><b>Timer per item</b><br><div class="seg" id="tSeg"><button data-t="0" class="on">Off</button><button data-t="60">60 s</button><button data-t="40">40 s</button></div></div>
+        <div style="margin-left:auto"><button class="big" id="go" disabled>Start ▶</button></div>
+      </div>
+      <div class="muted" id="poolNote" style="margin-top:8px"></div>
+      <div class="notes"><a class="ghost" href="Great-Scientists-Reviewer.pdf" target="_blank" rel="noopener">📘 Reviewer: Great Scientists (PDF)</a><a class="ghost" href="science.html">🔬 Science Challenge</a></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="card">
+      <div class="topbar">
+        <span><span class="lvtag" id="lvtag"></span> <span class="tag" id="qtag">Topic</span></span>
+        <div class="stats"><span>✅ <b id="pts">0</b></span><span>🔥 <b id="streak">0</b></span><span class="timer" id="timer"></span></div>
+      </div>
+      <div class="qnum" id="qnum"></div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="question" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="rat" id="rat"></div>
+      <div class="actions">
+        <button class="ghost" id="quit">Quit</button>
+        <button class="big hide" id="next">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card result">
+      <h2 id="rTitle"></h2>
+      <div class="stars" id="rStars"></div>
+      <div class="score" id="rScore"></div>
+      <div class="muted" id="rMsg"></div>
+      <div id="savedResult"></div>
+      <div class="actions" style="justify-content:center">
+        <button class="ghost" id="retake">Retake my mistakes</button>
+        <button class="ghost" id="again">New quiz, same settings</button>
+        <button class="big" id="choose">Change coverage</button>
+      </div>
+      <table class="br" id="breakdown"></table>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>Based on the reviewer “Great Scientists and Their Inventions” · Games IMs</footer>
+
+<script src="classroom.js"></script>
+<script>
+const BANK = [];
+const P = {
+  "Nikola Tesla": "the AC induction motor, the alternating current power system and the Tesla coil",
+  "Stephen Hawking": "predicting Hawking radiation from black holes and writing A Brief History of Time",
+  "Richard Feynman": "Feynman diagrams, quantum electrodynamics and the early idea of nanotechnology",
+  "Enrico Fermi": "building the first nuclear reactor, Chicago Pile-1 (1942)",
+  "Ernest Rutherford": "the gold foil experiment, which revealed the atomic nucleus",
+  "Nicolaus Copernicus": "the heliocentric (Sun-centered) model of the solar system",
+  "Johannes Kepler": "the three laws of planetary motion and an improved telescope design",
+  "Edwin Hubble": "proving that other galaxies exist and that the universe is expanding",
+  "Charles Darwin": "the theory of evolution by natural selection",
+  "Louis Pasteur": "pasteurization and the rabies vaccine",
+  "Gregor Mendel": "the laws of heredity discovered with pea plants",
+  "Dmitri Mendeleev": "the periodic table of elements",
+  "Antoine Lavoisier": "the law of conservation of mass and naming oxygen and hydrogen",
+  "Rosalind Franklin": "X-ray images of DNA, especially Photo 51",
+  "Alexander Fleming": "discovering penicillin, the first widely used antibiotic",
+  "Robert Koch": "identifying the tuberculosis bacterium and Koch's postulates",
+  "Edward Jenner": "the first vaccine, against smallpox",
+  "Carl Linnaeus": "binomial nomenclature, the two-part scientific naming system",
+  "William Harvey": "showing that the heart pumps blood in a circulating loop",
+  "Antonie van Leeuwenhoek": "powerful single-lens microscopes and the first view of microorganisms",
+  "Robert Boyle": "Boyle's law and an improved air pump",
+  "Alan Turing": "the Turing machine, the Enigma-breaking Bombe and the Turing test",
+  "Ada Lovelace": "writing the first published computer algorithm",
+};
+// W: options are people. why = explanation for the correct answer.
+function W(lv, q, ans, wrong, why) {
+  const o = [ans, ...wrong];
+  BANK.push({lv, q, o, a: 0, r: o.map((n, i) => i === 0 ? "Correct. " + why : n + " is known for " + P[n] + ".")});
+}
+// I: options are inventions/contributions, each with its owner and a short note.
+function I(lv, q, opts) {
+  BANK.push({lv, q, o: opts.map(x => x[0]), a: 0, r: opts.map((x, i) => (i === 0 ? "Correct. " : "") + x[1])});
+}
+
+// ================================================================= EASY
+W("e","Who invented the alternating current (AC) induction motor?","Nikola Tesla",["Alan Turing","Robert Boyle","Enrico Fermi"],"Tesla's AC motor (patented 1888) became the heart of AC power systems.");
+W("e","Who discovered penicillin, the first widely used antibiotic?","Alexander Fleming",["Louis Pasteur","Edward Jenner","Robert Koch"],"In 1928 Fleming noticed mold killing bacteria in a dish and named the substance penicillin.");
+W("e","Who created the first periodic table of elements?","Dmitri Mendeleev",["Antoine Lavoisier","Robert Boyle","Ernest Rutherford"],"Mendeleev arranged the elements in 1869 and left gaps for undiscovered ones.");
+W("e","Who developed the first vaccine, against smallpox?","Edward Jenner",["Louis Pasteur","Alexander Fleming","William Harvey"],"In 1796 Jenner used cowpox material to protect against smallpox.");
+W("e","Milk is made safe by heating it to kill germs. Who developed this process, named after him?","Louis Pasteur",["Robert Koch","Alexander Fleming","Edward Jenner"],"Pasteurization heats liquids enough to kill harmful microbes without boiling them.");
+W("e","Who is famous for the theory of evolution by natural selection?","Charles Darwin",["Gregor Mendel","Carl Linnaeus","Louis Pasteur"],"Darwin published On the Origin of Species in 1859.");
+W("e","Who discovered the basic laws of heredity using pea plants?","Gregor Mendel",["Charles Darwin","Rosalind Franklin","Carl Linnaeus"],"Mendel is called the father of genetics.");
+W("e","Who proposed that the Sun, not Earth, is at the center of the solar system?","Nicolaus Copernicus",["Johannes Kepler","Edwin Hubble","Stephen Hawking"],"Copernicus's heliocentric model was published in 1543.");
+W("e","The famous space telescope launched in 1990 is named after which astronomer?","Edwin Hubble",["Nicolaus Copernicus","Johannes Kepler","Stephen Hawking"],"The Hubble Space Telescope honors the astronomer who showed the universe is expanding.");
+W("e","Who discovered the atomic nucleus with the gold foil experiment?","Ernest Rutherford",["Dmitri Mendeleev","Robert Boyle","Enrico Fermi"],"Rutherford's 1911 model put a tiny, dense nucleus at the center of the atom.");
+W("e","Who first saw bacteria and other tiny living things using handmade microscopes?","Antonie van Leeuwenhoek",["Robert Koch","Louis Pasteur","Carl Linnaeus"],"Leeuwenhoek called them “animalcules” and is called the father of microbiology.");
+W("e","Who created the two-part naming system for living things, like Homo sapiens?","Carl Linnaeus",["Charles Darwin","Gregor Mendel","William Harvey"],"Linnaeus's binomial nomenclature uses genus + species.");
+W("e","Who is often called the first computer programmer?","Ada Lovelace",["Alan Turing","Nikola Tesla","Rosalind Franklin"],"She wrote an algorithm for Charles Babbage's Analytical Engine in 1843.");
+W("e","Who is called the father of computer science and helped break the German Enigma code?","Alan Turing",["Ada Lovelace","Richard Feynman","Nikola Tesla"],"Turing described the Turing machine and designed the codebreaking Bombe.");
+W("e","Who built the first nuclear reactor?","Enrico Fermi",["Ernest Rutherford","Stephen Hawking","Nikola Tesla"],"Fermi's team achieved the first controlled nuclear chain reaction in 1942.");
+W("e","Who showed that blood circulates around the body, pumped by the heart?","William Harvey",["Edward Jenner","Robert Koch","Antonie van Leeuwenhoek"],"Harvey published his findings in 1628.");
+W("e","Who wrote the best-selling book A Brief History of Time?","Stephen Hawking",["Richard Feynman","Edwin Hubble","Enrico Fermi"],"Hawking explained black holes and the universe for general readers.");
+W("e","Whose X-ray image of DNA, Photo 51, revealed its helix shape?","Rosalind Franklin",["Gregor Mendel","Alexander Fleming","Ada Lovelace"],"Franklin's X-ray crystallography helped show DNA's double-helix structure.");
+W("e","Who discovered the three laws of planetary motion?","Johannes Kepler",["Nicolaus Copernicus","Edwin Hubble","Robert Boyle"],"Kepler showed that planets move in ellipses.");
+W("e","Who identified the bacterium that causes tuberculosis?","Robert Koch",["Louis Pasteur","Alexander Fleming","Edward Jenner"],"Koch announced the discovery in 1882.");
+W("e","Who invented simple drawings that show how subatomic particles interact?","Richard Feynman",["Stephen Hawking","Enrico Fermi","Ernest Rutherford"],"These are called Feynman diagrams.");
+W("e","Who showed that mass is not created or destroyed in a chemical reaction?","Antoine Lavoisier",["Robert Boyle","Dmitri Mendeleev","Louis Pasteur"],"Lavoisier's law of conservation of mass earned him the title father of modern chemistry.");
+W("e","Which scientist's law says that gas pressure goes up when gas volume goes down?","Robert Boyle",["Antoine Lavoisier","Enrico Fermi","Dmitri Mendeleev"],"Boyle's law: at constant temperature, pressure × volume stays constant.");
+I("e","What is Nikola Tesla best known for inventing?",[
+ ["The alternating current (AC) power system","Tesla's AC system is how most homes still get electricity."],
+ ["The periodic table","That was created by Dmitri Mendeleev."],
+ ["The smallpox vaccine","That was developed by Edward Jenner."],
+ ["The first nuclear reactor","That was built by Enrico Fermi's team."]]);
+I("e","What did Alexander Fleming discover?",[
+ ["Penicillin","Fleming found it in 1928 from Penicillium mold."],
+ ["Pasteurization","That was developed by Louis Pasteur."],
+ ["The atomic nucleus","That was discovered by Ernest Rutherford."],
+ ["The laws of heredity","These were discovered by Gregor Mendel."]]);
+I("e","What did Antonie van Leeuwenhoek build that let him see microorganisms?",[
+ ["Powerful single-lens microscopes","His handmade lenses magnified about 200–300 times."],
+ ["The telescope","Telescopes look at distant objects; Kepler improved one design."],
+ ["The air pump","Robert Boyle improved the air pump."],
+ ["The Tesla coil","Nikola Tesla invented the Tesla coil."]]);
+I("e","Which of these is Ada Lovelace's contribution?",[
+ ["The first published computer algorithm","She wrote it for the Analytical Engine in 1843."],
+ ["The Turing test","Alan Turing proposed the Turing test."],
+ ["Alternating current","Nikola Tesla developed the AC system."],
+ ["Photo 51","Rosalind Franklin produced Photo 51."]]);
+I("e","Which invention is linked with Enrico Fermi?",[
+ ["The first nuclear reactor (Chicago Pile-1)","Built under a stadium in Chicago in 1942."],
+ ["Penicillin","Penicillin was discovered by Alexander Fleming."],
+ ["The induction motor","The AC induction motor was invented by Nikola Tesla."],
+ ["The microscope used to see bacteria","Leeuwenhoek built that microscope."]]);
+I("e","What did Edward Jenner use to make the first vaccine against smallpox?",[
+ ["Material from cowpox, a milder related disease","People infected with cowpox became protected against smallpox."],
+ ["Penicillin mold","Penicillin is an antibiotic, discovered later by Fleming."],
+ ["Boiled milk","Heating milk relates to Pasteur's pasteurization."],
+ ["Pea plants","Pea plants were used by Mendel to study heredity."]]);
+
+I("e","What did Gregor Mendel use in his famous experiments on heredity?",[
+ ["Pea plants","He bred thousands of pea plants and counted their traits."],
+ ["Gold foil","Gold foil was used by Ernest Rutherford."],
+ ["Cowpox","Cowpox was used by Edward Jenner."],
+ ["Penicillium mold","This mold was studied by Alexander Fleming."]]);
+
+// ================================================================= AVERAGE
+I("a","The word VACCINE comes from the Latin “vacca”. What does it mean, and why?",[
+ ["Cow, because Jenner's first vaccine came from cowpox","Pasteur later suggested the term to honor Jenner."],
+ ["Virus, because vaccines are made of viruses","The Latin root means cow, not virus."],
+ ["Needle, because vaccines are injected","The root does not refer to needles."],
+ ["Germ, because Koch studied germs","The term honors Jenner's cowpox work."]]);
+I("a","Which invention did Johannes Kepler contribute to?",[
+ ["An improved refracting telescope using a convex eyepiece (the Keplerian telescope)","It gave a wider field of view than Galileo's design."],
+ ["The microscope that first saw bacteria","That was Leeuwenhoek's single-lens microscope."],
+ ["The induction motor","That is Tesla's invention."],
+ ["The air pump","That was improved by Robert Boyle."]]);
+I("a","With his assistant Robert Hooke, Robert Boyle improved which device to study gases?",[
+ ["The air pump (vacuum pump)","It let him remove air from a container and study pressure."],
+ ["The Tesla coil","That was invented by Nikola Tesla."],
+ ["The X-ray camera for DNA","That was Rosalind Franklin's research method."],
+ ["The steam engine","Boyle did not invent the steam engine."]]);
+I("a","What device did Alan Turing help design to break the German Enigma code in World War II?",[
+ ["The Bombe, an electromechanical codebreaking machine","It sped up the search for Enigma settings at Bletchley Park."],
+ ["The Analytical Engine","That was designed by Charles Babbage; Ada Lovelace programmed it."],
+ ["The Tesla coil","That is a high-voltage device by Nikola Tesla."],
+ ["The first nuclear reactor","That was built by Enrico Fermi's team."]]);
+I("a","What is the Turing test?",[
+ ["A test of whether a machine's conversation can be told apart from a human's","Turing proposed it in 1950 to ask whether machines can think."],
+ ["A test for tuberculosis","Tuberculosis tests relate to Koch's work."],
+ ["A test of a nuclear reactor","Reactor testing relates to Fermi's work."],
+ ["A test of whether milk is pasteurized","That relates to Pasteur's process."]]);
+I("a","What is the Tesla coil?",[
+ ["A transformer that produces very high voltages and spectacular electric sparks","Tesla invented it around 1891; ideas from it were used in early radio."],
+ ["A coil of DNA","DNA structure relates to Rosalind Franklin."],
+ ["A type of telescope","Telescopes relate to Kepler and Hubble."],
+ ["A nuclear fuel rod","Reactor fuel relates to Fermi."]]);
+I("a","What did Louis Pasteur prove with his swan-neck flask experiment?",[
+ ["Microbes come from other microbes, not from spontaneous generation","Broth in the curved-neck flask stayed clear until dust and microbes could reach it."],
+ ["Blood circulates through the body","That was shown by William Harvey."],
+ ["Mass is conserved in reactions","That was shown by Antoine Lavoisier."],
+ ["Planets move in ellipses","That was shown by Johannes Kepler."]]);
+I("a","Besides rabies, Louis Pasteur is known for which contribution to medicine?",[
+ ["Supporting the germ theory of disease","He showed that microbes cause fermentation, spoilage and many diseases."],
+ ["Discovering penicillin","That was Alexander Fleming."],
+ ["Discovering blood circulation","That was William Harvey."],
+ ["The binomial naming system","That was Carl Linnaeus."]]);
+I("a","Which of these did Rosalind Franklin also study with X-ray crystallography?",[
+ ["The structure of viruses, such as tobacco mosaic virus","Her later work revealed how virus RNA and proteins fit together."],
+ ["The structure of the Sun","Solar structure is not her work."],
+ ["Planetary orbits","Orbits relate to Kepler."],
+ ["The rotation of Venus","Planetary rotation is astronomy, not her field."]]);
+I("a","Antoine Lavoisier gave names to which two elements?",[
+ ["Oxygen and hydrogen","He showed that water is made of hydrogen and oxygen."],
+ ["Uranium and plutonium","These are linked to nuclear science."],
+ ["Gallium and germanium","Mendeleev predicted these elements."],
+ ["Fermium and einsteinium","Fermium is named after Fermi."]]);
+I("a","Which element is named in honor of Enrico Fermi?",[
+ ["Fermium (element 100)","It was discovered in the debris of the first hydrogen bomb test in 1952."],
+ ["Mendelevium","Mendelevium honors Dmitri Mendeleev."],
+ ["Rutherfordium","Rutherfordium honors Ernest Rutherford."],
+ ["Oxygen","Oxygen was named by Lavoisier."]]);
+I("a","Which element is named in honor of Dmitri Mendeleev?",[
+ ["Mendelevium (element 101)","It honors the creator of the periodic table."],
+ ["Fermium","Fermium honors Enrico Fermi."],
+ ["Germanium","Germanium was PREDICTED by Mendeleev but is named after Germany."],
+ ["Hydrogen","Hydrogen was named by Lavoisier."]]);
+I("a","Robert Koch improved laboratory methods. Which is linked to his lab?",[
+ ["Growing bacteria on solid media, using agar plates and the Petri dish (named after his assistant Julius Petri)","Pure cultures let scientists study one type of microbe at a time."],
+ ["Pasteurization","That was Louis Pasteur's method."],
+ ["Photo 51","That was Rosalind Franklin's X-ray image."],
+ ["The single-lens microscope","That was Antonie van Leeuwenhoek's tool."]]);
+I("a","What are Koch's postulates used for?",[
+ ["Proving that a specific microbe causes a specific disease","The microbe must be found in sick hosts, grown in pure culture, cause the disease again, and be recovered."],
+ ["Naming species","That is binomial nomenclature by Linnaeus."],
+ ["Predicting undiscovered elements","That was done by Mendeleev."],
+ ["Describing planetary orbits","That is Kepler's laws."]]);
+I("a","Edwin Hubble created a way to classify galaxies. What shape is it often drawn as?",[
+ ["A tuning fork","It sorts galaxies into ellipticals, spirals and barred spirals."],
+ ["A double helix","That is the shape of DNA."],
+ ["A periodic table","That is Mendeleev's table of elements."],
+ ["A pea pod","Pea plants relate to Mendel."]]);
+I("a","What did Charles Darwin observe on the Galápagos Islands that supported natural selection?",[
+ ["Finches with different beak shapes suited to different foods","Each island's birds seemed adapted to its food sources."],
+ ["Bacteria under a microscope","That was Leeuwenhoek's discovery."],
+ ["Pea plants with different flower colors","That was Mendel's experiment."],
+ ["Mold killing bacteria","That was Fleming's discovery."]]);
+I("a","Stephen Hawking predicted that black holes:",[
+ ["Slowly give off radiation and can eventually evaporate","This is called Hawking radiation (1974)."],
+ ["Are only found in our solar system","Black holes are found throughout the universe."],
+ ["Move in perfect circles around the Sun","Orbits relate to Kepler, and black holes do not orbit our Sun."],
+ ["Are made of DNA","DNA relates to Rosalind Franklin."]]);
+I("a","In 1959 Richard Feynman gave a famous talk, “There's Plenty of Room at the Bottom.” What idea did it introduce?",[
+ ["Building machines and devices at the scale of atoms (nanotechnology)","He imagined writing entire encyclopedias on the head of a pin."],
+ ["The first computer program","That was Ada Lovelace's work."],
+ ["The first vaccine","That was Edward Jenner's work."],
+ ["Pasteurization","That was Louis Pasteur's work."]]);
+I("a","What did William Harvey show about the valves in veins?",[
+ ["They let blood flow only toward the heart","This one-way flow was strong evidence for circulation."],
+ ["They make blood flow away from the heart","Veins carry blood TOWARD the heart."],
+ ["They stop blood flow completely","Valves direct flow; they do not stop it."],
+ ["They produce red blood cells","Bone marrow produces red blood cells."]]);
+I("a","Ernest Rutherford named two types of radiation from radioactive materials. What were they?",[
+ ["Alpha and beta rays","He found that they penetrate materials differently."],
+ ["X-rays and microwaves","X-rays were discovered by Röntgen."],
+ ["Radio and TV waves","These are not radioactive emissions."],
+ ["Infrared and ultraviolet","These are kinds of light."]]);
+I("a","Carl Linnaeus organized living things in which famous book?",[
+ ["Systema Naturae","It grouped organisms into kingdoms, classes, orders, genera and species."],
+ ["On the Origin of Species","That was written by Charles Darwin."],
+ ["A Brief History of Time","That was written by Stephen Hawking."],
+ ["De revolutionibus","That was written by Copernicus."]]);
+I("a","Gregor Mendel's work introduced the idea that traits are passed on by:",[
+ ["Discrete “factors” (now called genes), with dominant and recessive forms","His ratios, like 3:1, showed traits do not simply blend."],
+ ["Blood mixing from both parents","Mendel showed traits do NOT simply blend."],
+ ["Bacteria","Bacteria do not pass traits from parents to offspring."],
+ ["The positions of stars","Astronomy has nothing to do with heredity."]]);
+I("a","What did Nicolaus Copernicus's book De revolutionibus (1543) propose?",[
+ ["The Earth and planets revolve around the Sun","It started the Copernican Revolution in astronomy."],
+ ["The universe is expanding","That was shown by Edwin Hubble."],
+ ["Planets move in ellipses","That was Kepler's later discovery."],
+ ["Black holes emit radiation","That was predicted by Stephen Hawking."]]);
+W("a","Before Alexander Fleming discovered penicillin, he discovered lysozyme, an antibacterial enzyme found in tears. Who was he?","Alexander Fleming",["Robert Koch","Louis Pasteur","Edward Jenner"],"Fleming found lysozyme in 1921 and penicillin in 1928.");
+W("a","Which scientist developed a vaccine against rabies in 1885?","Louis Pasteur",["Edward Jenner","Robert Koch","Alexander Fleming"],"Pasteur first tested it on a boy, Joseph Meister, who survived.");
+W("a","Which scientist predicted the properties of germanium (“eka-silicon”) before it was discovered?","Dmitri Mendeleev",["Antoine Lavoisier","Robert Boyle","Ernest Rutherford"],"Mendeleev used gaps in his table to predict missing elements.");
+W("a","Which scientist designed the Bombe at Bletchley Park?","Alan Turing",["Ada Lovelace","Nikola Tesla","Richard Feynman"],"The Bombe helped the Allies read German messages.");
+W("a","Which scientist showed in 1929 that galaxies move away faster the farther they are?","Edwin Hubble",["Johannes Kepler","Nicolaus Copernicus","Stephen Hawking"],"This is Hubble's law, evidence of an expanding universe.");
+W("a","In 1917–1919, who first changed one element into another in the lab, turning nitrogen into oxygen?","Ernest Rutherford",["Enrico Fermi","Dmitri Mendeleev","Antoine Lavoisier"],"He bombarded nitrogen with alpha particles, the first artificial nuclear reaction.");
+W("a","Whose notes included the idea that computers could one day compose music, not just do arithmetic?","Ada Lovelace",["Alan Turing","Nikola Tesla","Richard Feynman"],"She saw that the Analytical Engine could work with any symbols, not only numbers.");
+
+// ================================================================= DIFFICULT
+I("d","Ada Lovelace's famous 1843 algorithm (Note G) was designed to calculate what?",[
+ ["Bernoulli numbers","It is regarded as the first published algorithm meant for a machine."],
+ ["The speed of light","Her program was mathematical, not about light."],
+ ["The distances of galaxies","Galaxy distances relate to Hubble."],
+ ["Prime numbers for codebreaking","Codebreaking relates to Turing's later work."]]);
+I("d","Ada Lovelace wrote her algorithm for a machine she did NOT invent. Which machine, and who designed it?",[
+ ["The Analytical Engine, designed by Charles Babbage","It was a planned mechanical general-purpose computer that was never completed."],
+ ["The Bombe, designed by Alan Turing","The Bombe came about a century later."],
+ ["The Turing machine, by Alan Turing","The Turing machine was a 1936 idea."],
+ ["The Tesla coil, by Nikola Tesla","The Tesla coil is an electrical device, not a computer."]]);
+I("d","Which 1936 idea of Alan Turing became the theoretical model of every modern computer?",[
+ ["The Turing machine, which reads and writes symbols on a tape following rules","It defines what can be computed."],
+ ["The Turing test","The Turing test (1950) is about machine intelligence."],
+ ["The Bombe","The Bombe was a real machine built for codebreaking."],
+ ["The Analytical Engine","That was designed by Charles Babbage."]]);
+I("d","Why did Tesla's alternating current win over direct current (DC) for long-distance power lines?",[
+ ["AC voltage can be raised and lowered easily with transformers, reducing energy loss in long wires","High-voltage transmission wastes much less energy as heat."],
+ ["AC needs no wires at all","AC power still uses wires."],
+ ["DC cannot light bulbs","DC lights bulbs well; the issue was long-distance transmission."],
+ ["AC travels faster than light","Electrical energy does not travel faster than light."]]);
+I("d","In 1898 Nikola Tesla demonstrated a boat that he controlled without touching it. What technology did it use?",[
+ ["Radio remote control","Tesla's “teleautomaton” was an early radio-controlled vessel."],
+ ["Nuclear power","Nuclear reactors came in 1942."],
+ ["Solar panels","Practical solar cells came much later."],
+ ["A steam-powered robot","The boat was controlled by radio signals."]]);
+I("d","Chicago Pile-1 (1942) reached the first self-sustaining nuclear chain reaction. What controlled the reaction?",[
+ ["Cadmium control rods that absorbed neutrons","Pulling the rods out let the reaction grow; pushing them in slowed it."],
+ ["Ice water poured on the pile","Cooling was not the control method."],
+ ["Magnets that pulled atoms apart","Magnets were not used to control the chain reaction."],
+ ["Penicillin mold","Penicillin has nothing to do with reactors."]]);
+I("d","Rutherford fired alpha particles at thin gold foil. Which result led to the discovery of the nucleus?",[
+ ["A very small number of particles bounced back at large angles","Only a tiny, dense, positive center could reflect them."],
+ ["All particles passed straight through","If all had passed through, there would be no evidence of a nucleus."],
+ ["The foil melted","The foil did not melt."],
+ ["All particles bounced back","Most particles passed straight through, showing atoms are mostly empty space."]]);
+I("d","Photo 51 was made using which technique?",[
+ ["X-ray crystallography (X-ray diffraction)","X-rays scattered by DNA fibers formed an X-shaped pattern revealing a helix."],
+ ["A light microscope","Light microscopes cannot resolve DNA's structure."],
+ ["A telescope","Telescopes observe distant objects."],
+ ["Radio waves","Radio waves are far too long to reveal molecular structure."]]);
+I("d","When Feynman investigated the 1986 Challenger shuttle disaster, what simple demonstration did he use?",[
+ ["Dipping an O-ring material into ice water to show it lost its springiness in the cold","Cold O-rings failed to seal the booster joints on the cold launch day."],
+ ["Dropping a ball to show gravity","The demonstration was about cold seals."],
+ ["Shining a laser at the shuttle","No laser was used."],
+ ["Growing bacteria on agar","That relates to Koch's lab methods."]]);
+I("d","Feynman shared the 1965 Nobel Prize in Physics for work on which theory?",[
+ ["Quantum electrodynamics (QED), how light and matter interact","Feynman diagrams are a tool from this work."],
+ ["Evolution by natural selection","That was Darwin's theory."],
+ ["The periodic law","That was Mendeleev's work."],
+ ["Hawking radiation","That was Hawking's prediction."]]);
+I("d","Hawking radiation suggests that small black holes:",[
+ ["Lose mass over time and can eventually evaporate","Quantum effects near the event horizon let energy escape."],
+ ["Grow forever without losing anything","Before Hawking, black holes were thought to only grow."],
+ ["Turn into planets","Black holes do not become planets."],
+ ["Are made of light only","Black holes are regions of extreme gravity."]]);
+I("d","Which of Kepler's laws states that a planet sweeps out equal areas in equal times?",[
+ ["The second law","So planets move fastest near perihelion and slowest near aphelion."],
+ ["The first law","The first law says orbits are ellipses with the Sun at one focus."],
+ ["The third law","The third law relates orbital period to distance (T² ∝ a³)."],
+ ["Newton's first law","Newton's laws are about motion and forces, not Kepler's areas."]]);
+I("d","Kepler's third law relates a planet's orbital period (T) to its average distance (a). What is the relationship?",[
+ ["T² is proportional to a³","Planets farther from the Sun take much longer to orbit."],
+ ["T is proportional to a","Doubling the distance does not simply double the period."],
+ ["T is the same for all planets","Outer planets take far longer to orbit."],
+ ["T² is proportional to a","The distance must be cubed."]]);
+I("d","Before Hubble's 1920s work, many astronomers thought the Milky Way was the whole universe. What did Hubble show?",[
+ ["The Andromeda “nebula” is a separate galaxy far outside the Milky Way","He measured Cepheid variable stars in Andromeda to find its huge distance."],
+ ["The Sun is the center of the universe","No; the Sun is one star among many in the Milky Way."],
+ ["The universe is shrinking","His later work showed it is EXPANDING."],
+ ["Andromeda is part of our solar system","Andromeda is about 2.5 million light-years away."]]);
+I("d","Lavoisier's experiments with a closed container showed that during burning, metals:",[
+ ["Gain mass by combining with oxygen from the air","This disproved the phlogiston theory, which said burning released a substance."],
+ ["Lose all their mass","Total mass in a closed system is conserved."],
+ ["Turn into gold","Burning does not change one element into another."],
+ ["Create new mass from fire","Mass is neither created nor destroyed."]]);
+I("d","When crossing purebred tall and short pea plants, Mendel found that the second generation (F2) showed tall to short in what ratio?",[
+ ["3 : 1","One-quarter of the plants showed the recessive (short) trait again."],
+ ["1 : 1","1 : 1 comes from a test cross, not an F1 × F1 cross."],
+ ["All tall","All tall is the FIRST generation (F1)."],
+ ["9 : 3 : 3 : 1","That ratio is for two traits at once."]]);
+I("d","Mendeleev's table differed from earlier lists of elements mainly because he:",[
+ ["Left gaps and predicted the properties of undiscovered elements, which were later confirmed","Gallium (1875) and germanium (1886) matched his predictions."],
+ ["Arranged elements alphabetically","He arranged them by atomic mass and properties."],
+ ["Used only gases","He included all known elements."],
+ ["Named all the elements himself","Many elements were named by others."]]);
+I("d","Leeuwenhoek's microscopes were remarkable because they used:",[
+ ["A single tiny, high-quality lens that magnified about 200–300 times","Better than the compound microscopes of his time."],
+ ["Two mirrors and no lens","His microscopes used a lens."],
+ ["Electrons instead of light","Electron microscopes were invented in the 1930s."],
+ ["X-rays","X-rays were discovered in 1895."]]);
+I("d","William Harvey's 1628 book on the circulation of blood is called:",[
+ ["De Motu Cordis (On the Motion of the Heart and Blood)","He calculated that the heart pumps far more blood than the body could make, so blood must circulate."],
+ ["Systema Naturae","That book is by Carl Linnaeus."],
+ ["The Sceptical Chymist","That book is by Robert Boyle."],
+ ["On the Origin of Species","That book is by Charles Darwin."]]);
+I("d","Robert Boyle's 1661 book that questioned the ancient idea of four elements (earth, air, fire, water) is:",[
+ ["The Sceptical Chymist","It argued for experiments to identify the real elements."],
+ ["De Motu Cordis","That book is by William Harvey."],
+ ["Systema Naturae","That book is by Carl Linnaeus."],
+ ["A Brief History of Time","That book is by Stephen Hawking."]]);
+I("d","A gas at 100 kPa fills 6 L. At constant temperature it is squeezed to 2 L. By Boyle's law, what is the new pressure?",[
+ ["300 kPa","P₁V₁ = P₂V₂ → 100 × 6 = P₂ × 2 → P₂ = 300 kPa."],
+ ["33 kPa","Pressure INCREASES when volume decreases."],
+ ["100 kPa","Pressure must change when volume changes."],
+ ["1,200 kPa","This multiplies instead of dividing."]]);
+I("d","Jenner's first vaccination in 1796 was given to which person?",[
+ ["James Phipps, an 8-year-old boy","Jenner used cowpox from the milkmaid Sarah Nelmes."],
+ ["Joseph Meister","Meister was Pasteur's first rabies vaccine patient in 1885."],
+ ["Alexander Fleming","Fleming lived more than a century later."],
+ ["Queen Victoria","She was not Jenner's first patient."]]);
+I("d","Which disease did Robert Koch also identify the cause of, in 1876, as the first to link a specific bacterium to a disease?",[
+ ["Anthrax","He traced the life cycle of Bacillus anthracis."],
+ ["Smallpox","Smallpox is caused by a virus; Jenner made its vaccine."],
+ ["Rabies","Rabies is a virus; Pasteur made its vaccine."],
+ ["Malaria","Malaria is caused by a parasite, not described by Koch first."]]);
+I("d","Why was penicillin not widely used until the 1940s, more than ten years after Fleming's discovery?",[
+ ["It was hard to purify and mass-produce until Howard Florey and Ernst Chain developed methods","They shared the 1945 Nobel Prize with Fleming."],
+ ["Fleming kept it secret","He published his findings in 1929."],
+ ["It did not kill bacteria","It was very effective once purified."],
+ ["It was only used for plants","It was developed to treat human infections."]]);
+I("d","In Linnaeus's system, the scientific name Homo sapiens is written how?",[
+ ["Genus capitalized, species lowercase, both in italics","For example, Homo sapiens, Felis catus."],
+ ["Both words capitalized","Only the genus is capitalized."],
+ ["Species first, then genus","The genus comes first."],
+ ["All capital letters","Scientific names are not written in all caps."]]);
+I("d","Darwin's theory and Mendel's genetics were later combined into the modern understanding of evolution. What did Mendel's work add?",[
+ ["A mechanism for how traits are passed on, which Darwin lacked","Natural selection acts on inherited variation explained by genes."],
+ ["Proof that the Earth orbits the Sun","That was Copernicus's model."],
+ ["The idea of vaccines","That was Jenner's work."],
+ ["The periodic table","That was Mendeleev's work."]]);
+W("d","Which scientist first described the “imitation game” in a 1950 paper asking “Can machines think?”","Alan Turing",["Ada Lovelace","Richard Feynman","Nikola Tesla"],"The imitation game is now called the Turing test.");
+W("d","Which scientist's model put the Sun at the center but still used perfect circles, an error later fixed by someone else?","Nicolaus Copernicus",["Johannes Kepler","Edwin Hubble","Stephen Hawking"],"Copernicus kept circular orbits; Kepler later showed orbits are ellipses.");
+W("d","Which scientist estimated the strength of the first atomic bomb test by dropping scraps of paper and watching how far the blast pushed them?","Enrico Fermi",["Ernest Rutherford","Richard Feynman","Stephen Hawking"],"This is a famous example of a quick “Fermi estimate.”");
+
+// Items added to match "Great Scientists and Their Inventions"
+// ---- EASY
+W("e","The SI unit of magnetic flux density, the tesla (T), is named after which inventor?","Nikola Tesla",["Enrico Fermi","Robert Boyle","Alan Turing"],"The unit honors the inventor of the AC induction motor.");
+W("e","Which scientist sailed around the world on HMS Beagle (1831–1836)?","Charles Darwin",["Carl Linnaeus","Gregor Mendel","Edwin Hubble"],"He studied plants, animals and fossils, including the Galápagos finches and tortoises.");
+W("e","Who is called the “Father of modern taxonomy”?","Carl Linnaeus",["Charles Darwin","Gregor Mendel","Antonie van Leeuwenhoek"],"Linnaeus created binomial nomenclature and the classification hierarchy.");
+W("e","Who is called the “Father of immunology”?","Edward Jenner",["Louis Pasteur","Robert Koch","William Harvey"],"Jenner made the first vaccine, against smallpox, in 1796.");
+W("e","Who is called the “Father of microbiology”?","Antonie van Leeuwenhoek",["Robert Koch","Louis Pasteur","Alexander Fleming"],"He was the first to observe bacteria and protists with his microscopes.");
+W("e","Who is called the “Father of nuclear physics”?","Ernest Rutherford",["Enrico Fermi","Richard Feynman","Stephen Hawking"],"Rutherford discovered the nucleus and the proton.");
+W("e","The programming language “Ada” is named after which scientist?","Ada Lovelace",["Alan Turing","Rosalind Franklin","Nikola Tesla"],"It honors the woman who wrote the first published computer algorithm.");
+W("e","Which scientist did groundbreaking physics while living with ALS and spoke through a computer speech system?","Stephen Hawking",["Richard Feynman","Enrico Fermi","Edwin Hubble"],"Hawking studied black holes and the origin of the universe.");
+W("e","The “Turing Award,” often called the Nobel Prize of computing, honors which scientist?","Alan Turing",["Ada Lovelace","Richard Feynman","Nikola Tesla"],"Turing is called the father of computer science.");
+W("e","Which scientist is called the “Architect of the nuclear age”?","Enrico Fermi",["Ernest Rutherford","Stephen Hawking","Nikola Tesla"],"Fermi built Chicago Pile-1, the first nuclear reactor.");
+// ---- AVERAGE
+I("a","Which device did Alan Turing design in 1945–46 as one of the first detailed plans for a stored-program computer?",[
+ ["The Automatic Computing Engine (ACE)","It was among the first detailed stored-program computer designs."],
+ ["The Analytical Engine","That was Charles Babbage's mechanical computer."],
+ ["Chicago Pile-1","That was Enrico Fermi's nuclear reactor."],
+ ["The Tesla coil","That is Nikola Tesla's high-voltage transformer."]]);
+I("a","Robert Boyle used his improved air pump to show that:",[
+ ["Sound cannot travel in a vacuum, and air is needed for burning and breathing","This matches the lesson idea that sound needs a medium."],
+ ["Blood circulates through the body","That was William Harvey's discovery."],
+ ["The universe is expanding","That was Edwin Hubble's discovery."],
+ ["Mass is conserved in reactions","That was Antoine Lavoisier's law."]]);
+I("a","Besides rabies, which vaccine did Louis Pasteur develop in 1881 using weakened bacteria to protect livestock?",[
+ ["Anthrax vaccine","He used attenuated (weakened) bacteria."],
+ ["Smallpox vaccine","That was Edward Jenner's vaccine (1796)."],
+ ["Penicillin","Penicillin is an antibiotic discovered by Fleming."],
+ ["Tuberculosis vaccine","Koch discovered the TB bacterium; the vaccine is not Pasteur's."]]);
+I("a","Which disease-causing bacterium did Robert Koch discover in 1883–84, in addition to anthrax and tuberculosis?",[
+ ["Vibrio cholerae, the cause of cholera","Koch identified three major disease-causing bacteria."],
+ ["Penicillium","Penicillium is a mold studied by Fleming."],
+ ["The rabies virus","Pasteur developed the rabies vaccine; rabies is a virus."],
+ ["Smallpox","Smallpox is a virus; Jenner made its vaccine."]]);
+I("a","Rosalind Franklin studied the structure of which viruses?",[
+ ["The tobacco mosaic virus and the polio virus","Her X-ray work revealed how virus parts fit together."],
+ ["Smallpox and cowpox","These relate to Jenner's vaccine."],
+ ["Cholera and anthrax","These are bacteria studied by Koch."],
+ ["Rabies only","Rabies relates to Pasteur."]]);
+I("a","Which of Mendel's laws says that different traits are inherited independently of one another?",[
+ ["Law of independent assortment","For example, pea color does not depend on pea shape."],
+ ["Law of segregation","Segregation says the two factors for ONE trait separate when sex cells form."],
+ ["Law of conservation of mass","That is Lavoisier's law."],
+ ["Boyle's law","Boyle's law is about gas pressure and volume."]]);
+I("a","Which statement about Ernest Rutherford's work on radioactivity is correct?",[
+ ["He showed that radioactive elements decay at a fixed rate (half-life) and won the 1908 Nobel Prize in Chemistry","He also named alpha and beta radiation."],
+ ["He built the first nuclear reactor","That was Enrico Fermi."],
+ ["He discovered penicillin","That was Alexander Fleming."],
+ ["He invented the Tesla coil","That was Nikola Tesla."]]);
+I("a","Who used Tesla's polyphase AC system for the 1893 Chicago World's Fair and the Niagara Falls power plant?",[
+ ["George Westinghouse","Westinghouse used Tesla's AC system for long-distance power."],
+ ["Enrico Fermi","Fermi worked on nuclear energy decades later."],
+ ["Charles Babbage","Babbage designed the Analytical Engine."],
+ ["Edwin Hubble","Hubble was an astronomer."]]);
+I("a","What did Stephen Hawking's black hole area theorem (1971) state?",[
+ ["The surface area of a black hole's event horizon never decreases","This linked black holes to thermodynamics."],
+ ["Black holes are made of light","Black holes are regions of extreme gravity."],
+ ["Planets move in ellipses","That is Kepler's first law."],
+ ["Galaxies are moving away from us","That is Hubble's law."]]);
+I("a","Who reached the idea of natural selection independently of Darwin, with their papers presented together in 1858?",[
+ ["Alfred Russel Wallace","Wallace and Darwin's ideas were presented together before On the Origin of Species."],
+ ["Gregor Mendel","Mendel studied heredity in peas."],
+ ["Carl Linnaeus","Linnaeus created the naming system a century earlier."],
+ ["Louis Pasteur","Pasteur studied microbes."]]);
+// ---- DIFFICULT
+I("d","With Roger Penrose (1965–70), Stephen Hawking proved singularity theorems. What did they suggest?",[
+ ["General relativity implies the universe began from a singularity, supporting the Big Bang","This was some of Hawking's early major work."],
+ ["Black holes do not exist","Their work is about black holes and the beginning of the universe."],
+ ["Planets orbit in circles","That is the old pre-Kepler idea."],
+ ["The universe has always looked the same","The theorems point to a beginning."]]);
+I("d","What is the no-boundary proposal of Hawking and James Hartle (1983)?",[
+ ["A model of how the universe could have begun without a sharp “edge” in time","It is a cosmology idea about the universe's beginning."],
+ ["A rule that black holes never lose mass","Hawking radiation shows they CAN lose mass."],
+ ["A law about gas pressure","That is Boyle's law."],
+ ["A border between galaxies","It is about time, not galaxy borders."]]);
+I("d","What is Feynman's path integral formulation (1948)?",[
+ ["A new mathematical way of doing quantum mechanics","It is one of his major contributions besides Feynman diagrams and QED."],
+ ["A map of planetary paths","Planetary paths relate to Kepler."],
+ ["A method for breaking codes","That relates to Turing's work."],
+ ["A way to classify galaxies","That is Hubble's tuning fork."]]);
+I("d","In 1981, what did Richard Feynman propose that later inspired a whole field?",[
+ ["Using quantum computers to simulate nature","This idea inspired quantum computing."],
+ ["The first nuclear reactor","That was Fermi's 1942 achievement."],
+ ["The first vaccine","That was Jenner's work."],
+ ["The periodic table","That was Mendeleev's 1869 work."]]);
+I("d","Enrico Fermi won the 1938 Nobel Prize in Physics for which work?",[
+ ["Induced radioactivity: bombarding elements with slow neutrons to create new radioactive elements","He did this research in 1934."],
+ ["Discovering penicillin","That was Fleming's 1945 Nobel Prize."],
+ ["The gold foil experiment","That was Rutherford's work."],
+ ["Hawking radiation","That was Hawking's prediction."]]);
+I("d","Particles such as electrons are called “fermions.” Which work of Enrico Fermi does this name come from?",[
+ ["Fermi–Dirac statistics (1926), which describe how such particles behave","Particles that follow these statistics are named after Fermi."],
+ ["Chicago Pile-1","The reactor is not where the name comes from."],
+ ["The Manhattan Project","The name comes from the statistics, not the project."],
+ ["Fermium","Fermium is element 100, also named after him, but fermions come from the statistics."]]);
+I("d","Ernest Rutherford predicted the neutron in 1920. Who later discovered it, and when?",[
+ ["His student James Chadwick, in 1932","Rutherford's prediction was confirmed 12 years later."],
+ ["Enrico Fermi, in 1942","1942 was Fermi's nuclear reactor."],
+ ["Rosalind Franklin, in 1952","1952 was Photo 51 of DNA."],
+ ["Dmitri Mendeleev, in 1869","1869 was the periodic table."]]);
+I("d","Rutherford changed nitrogen into oxygen (1917–1919). Which particle did this experiment identify?",[
+ ["The proton","The first artificial transmutation identified the proton."],
+ ["The neutron","The neutron was discovered later by Chadwick (1932)."],
+ ["The electron","The electron was discovered earlier, by J. J. Thomson."],
+ ["The photon","Photons are particles of light."]]);
+I("d","What are Kepler's Rudolphine Tables (1627)?",[
+ ["Very accurate tables of star and planet positions","They were based on his laws of planetary motion."],
+ ["A list of chemical elements","That is Mendeleev's periodic table."],
+ ["A classification of living things","That is Linnaeus's Systema Naturae."],
+ ["A set of codebreaking tables","That relates to Turing."]]);
+I("d","Kepler described his improved telescope with two convex lenses in which 1611 work?",[
+ ["Dioptrice","It described the Keplerian (astronomical) telescope."],
+ ["De revolutionibus","That is Copernicus's 1543 book."],
+ ["Systema Naturae","That is Linnaeus's book."],
+ ["The Sceptical Chymist","That is Boyle's book."]]);
+I("d","What did Darwin's 1871 book The Descent of Man do?",[
+ ["Applied evolution to humans and introduced sexual selection","It followed On the Origin of Species (1859)."],
+ ["Described the periodic table","That was Mendeleev's work."],
+ ["Introduced pasteurization","That was Pasteur's work."],
+ ["Proved blood circulates","That was Harvey's work."]]);
+I("d","In 1848 Louis Pasteur discovered molecular chirality. What is it?",[
+ ["Molecules can exist in “left-handed” and “right-handed” forms","This was one of his early chemistry discoveries."],
+ ["Bacteria cause disease","That is germ theory."],
+ ["Blood flows in a loop","That was Harvey's discovery."],
+ ["Mass is conserved","That was Lavoisier's law."]]);
+I("d","About how many pea plants did Gregor Mendel breed (1856–1863), and what happened to his work?",[
+ ["About 28,000; it was ignored until it was rediscovered in 1900","His laws became the basis of genetics after rediscovery."],
+ ["About 100; it was famous immediately","He bred thousands, and his work was ignored at first."],
+ ["About 1 million; it was lost forever","It was rediscovered in 1900."],
+ ["About 28; it was rejected","He bred about 28,000 plants."]]);
+I("d","Mendeleev's predicted elements were later found. Which list gives them with their discovery years?",[
+ ["Gallium (1875), scandium (1879), germanium (1886)","These confirmed the power of his periodic table."],
+ ["Oxygen (1777), hydrogen (1783)","These were named by Lavoisier."],
+ ["Fermium (1952), mendelevium (1955)","These are named after scientists, not predicted by Mendeleev."],
+ ["Gold, silver, iron","These were known since ancient times."]]);
+I("d","Lavoisier's 1789 book Traité élémentaire de chimie is often called:",[
+ ["The first modern chemistry textbook","It listed elements and showed water is a compound."],
+ ["The first biology textbook","It is a chemistry book."],
+ ["The first computer program","That was Ada Lovelace's Note G."],
+ ["The first star catalog","Star tables relate to Kepler."]]);
+I("d","Which Lavoisier contribution, created with other chemists in 1787, is still the basis of how we name chemicals?",[
+ ["A system of chemical nomenclature (naming)","It replaced confusing older names."],
+ ["Binomial nomenclature","That is Linnaeus's two-part naming of species."],
+ ["The periodic table","That was Mendeleev's work."],
+ ["Boyle's law","That is a gas law."]]);
+I("d","Why did Rosalind Franklin NOT share the 1962 Nobel Prize for the structure of DNA?",[
+ ["She died in 1958 at 37, and Nobel Prizes are not given after death","Watson, Crick and Wilkins received the prize."],
+ ["She did not study DNA","Her Photo 51 was key evidence."],
+ ["She refused the prize","She had already died."],
+ ["She was a physicist, not a chemist","She was a chemist and X-ray crystallographer."]]);
+I("d","When did the WHO declare smallpox eradicated, a result traced back to Jenner's vaccine?",[
+ ["1980","Smallpox was the first human disease eradicated."],
+ ["1796","1796 was Jenner's first vaccination."],
+ ["1885","1885 was Pasteur's rabies vaccine."],
+ ["1928","1928 was Fleming's penicillin discovery."]]);
+I("d","In which 1753 work did Linnaeus introduce binomial nomenclature?",[
+ ["Species Plantarum","Systema Naturae (1735) set up his classification hierarchy."],
+ ["On the Origin of Species","That is Darwin's 1859 book."],
+ ["De Motu Cordis","That is Harvey's 1628 book."],
+ ["Dioptrice","That is Kepler's 1611 book on telescopes."]]);
+I("d","Before William Harvey, many believed another organ drove blood flow. What did Harvey prove instead?",[
+ ["The heart, not the liver, drives blood flow, and valves keep it moving in one direction","He showed the heart acts as a pump."],
+ ["The lungs pump blood","The lungs exchange gases."],
+ ["The brain pumps blood","The heart pumps blood."],
+ ["Blood does not move","Blood circulates in a closed loop."]]);
+
+BANK.forEach(b => b.t = b.lv);
+
+(() => {
+const LEVELS = [
+  {id: "e", name: "🟢 Easy", short: "Easy", c: "#28aa5a", sub: "Who invented or discovered it?"},
+  {id: "a", name: "🟡 Average", short: "Average", c: "#e0a000", sub: "What the invention is and what it does"},
+  {id: "d", name: "🔴 Difficult", short: "Difficult", c: "#d24b4b", sub: "How it works, key details and history"},
+  {id: "all", name: "🌈 Mixed", short: "Mixed", c: "#6a5acd", sub: "All levels together"},
+];
+const TOPICS = {e: ["🧑‍🔬", "Inventors & Inventions"], a: ["🧑‍🔬", "Inventors & Inventions"], d: ["🧑‍🔬", "Inventors & Inventions"]};
+const COVERS = [{id: "inv", ic: "🧑‍🔬", name: "Inventors & Inventions", sub: "", f: () => true}];
+const SIZES = [10, 20, 40, 999];
+const GROUP = q => q.lv, GROUP_LABEL = "Level", GROUP_NAME = k => ({e: "🟢 Easy", a: "🟡 Average", d: "🔴 Difficult"})[k];
+
+
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const $ = id => document.getElementById(id);
+
+// sound
+let AC = null, muted = false;
+function snd(f, d, type = "sine", v = .15, slide = 0) {
+  if (muted) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f;
+    if (slide) o.frequency.linearRampToValueAtTime(f + slide, AC.currentTime + d);
+    g.gain.setValueAtTime(v, AC.currentTime); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d);
+    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + d);
+  } catch (e) {}
+}
+const good = () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => snd(f, .3, "sine", .15), i * 80));
+const bad = () => snd(220, .3, "sawtooth", .07, -60);
+$("mute").onclick = e => { muted = !muted; e.target.textContent = muted ? "🔇" : "🔊"; };
+
+// sampling: round-robin across topics so every topic is represented
+function sample(pool, n) {
+  const groups = {};
+  shuffle(pool).forEach(b => (groups[b.t] = groups[b.t] || []).push(b));
+  const keys = shuffle(Object.keys(groups)), out = [];
+  while (out.length < Math.min(n, pool.length)) {
+    for (const k of keys) { if (groups[k].length && out.length < n) out.push(groups[k].pop()); }
+  }
+  return shuffle(out);
+}
+function prepare(b) {                    // shuffle options, keep rationale pairing
+  const order = shuffle([0, 1, 2, 3]);
+  return {t: b.t, lv: b.lv, q: b.q, o: order.map(i => b.o[i]), r: order.map(i => b.r[i]), a: order.indexOf(b.a), src: b};
+}
+
+let cover = COVERS.length === 1 ? COVERS[0] : null, level = null, N = SIZES[0], T = 0, qs = [], idx = 0, pts = 0, streak = 0, best = 0, log = [], timer = null, left = 0, answered = false, retakeMode = false;
+const pool = () => BANK.filter(b => cover && cover.f(b) && (level.id === "all" || b.lv === level.id));
+LEVELS.forEach(L => {
+  const b = document.createElement("button"); b.className = "lv"; b.style.setProperty("--c", L.c);
+  b.innerHTML = `<b></b><small></small>`; b.children[0].textContent = L.name; b.children[1].textContent = L.sub;
+  b.onclick = () => { level = L; $("levels").querySelectorAll(".lv").forEach(x => x.classList.toggle("on", x === b)); refresh(); };
+  $("levels").appendChild(b);
+});
+const covBtns = [];
+COVERS.forEach(c => {
+  const b = document.createElement("button"); b.className = "cov";
+  b.innerHTML = `<span class="ic">${c.ic}</span><b></b><small></small><small class="cnt" style="color:var(--teal);font-weight:700"></small>`;
+  b.children[1].textContent = c.name; b.children[2].textContent = c.sub;
+  b.onclick = () => { cover = c; $("cover").querySelectorAll(".cov").forEach(x => x.classList.toggle("on", x === b)); refresh(); };
+  covBtns.push([b, c]); $("cover").appendChild(b);
+});
+if (COVERS.length === 1) $("coverBox").style.display = "none";
+function refresh() {
+  covBtns.forEach(([b, c]) => { const n = BANK.filter(x => c.f(x) && (!level || level.id === "all" || x.lv === level.id)).length; b.querySelector(".cnt").textContent = `${n} items${level ? " at this level" : " in the bank"}`; });
+  $("go").disabled = !(cover && level); note();
+}
+function note() {
+  if (!cover || !level) { $("poolNote").textContent = !level ? "Pick a level first." : "Now pick what to review."; return; }
+  const n = pool().length;
+  $("poolNote").textContent = n <= N ? `${level.name} · ${cover.name}: ${n} items, so this try will use all ${n}.` : `${level.name} · ${cover.name}: ${N} of ${n} items will be drawn, spread across the levels.`;
+}
+refresh();
+function seg(id, key, set) {
+  $(id).querySelectorAll("button").forEach(b => b.onclick = () => { $(id).querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); set(+b.dataset[key]); note(); });
+}
+seg("nSeg", "n", v => N = v); seg("tSeg", "t", v => T = v);
+function show(id) { ["start", "quiz", "result"].forEach(s => $(s).classList.toggle("hide", s !== id)); window.scrollTo({top: 0, behavior: "smooth"}); }
+
+function begin(items, retake) {
+  retakeMode = retake;
+  qs = items.map(prepare); idx = 0; pts = 0; streak = 0; best = 0; log = [];
+  $("pts").textContent = 0; $("streak").textContent = 0;
+  show("quiz"); render();
+}
+function render() {
+  const q = qs[idx], tp = TOPICS[q.t];
+  answered = false;
+  $("qtag").textContent = `${tp[0]} ${tp[1]}`;
+  const LL = LEVELS.find(x => x.id === q.lv) || level; $("lvtag").textContent = LL.short; $("lvtag").style.background = LL.c;
+  $("qnum").textContent = `Item ${idx + 1} of ${qs.length}` + (retakeMode ? " · retake (not recorded)" : "");
+  $("prog").style.width = (idx / qs.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  const o = $("opts"); o.innerHTML = "";
+  q.o.forEach((t, i) => {
+    const b = document.createElement("button"); b.className = "opt";
+    b.innerHTML = `<span class="l">${"ABCD"[i]}</span><span></span>`; b.lastChild.textContent = t;
+    b.onclick = () => choose(i); o.appendChild(b);
+  });
+  $("rat").className = "rat"; $("next").classList.add("hide");
+  clearInterval(timer); $("timer").textContent = "";
+  if (T) {
+    left = T; $("timer").textContent = `⏱ ${left}s`; $("timer").classList.remove("low");
+    timer = setInterval(() => { left--; $("timer").textContent = `⏱ ${left}s`; $("timer").classList.toggle("low", left <= 10); if (left <= 0) { clearInterval(timer); choose(-1); } }, 1000);
+  }
+}
+function ratList(q, chosen) {
+  const ul = document.createElement("ul");
+  q.o.forEach((t, i) => {
+    const li = document.createElement("li"); li.className = i === q.a ? "c" : (i === chosen ? "w" : "");
+    const b = document.createElement("b"); b.textContent = `${i === q.a ? "✓" : "✗"} ${"ABCD"[i]}. ${t}${i === chosen ? " (your answer)" : ""}`;
+    li.append(b, document.createElement("br"), document.createTextNode(q.r[i].replace(/^Correct\.\s*/, "")));
+    ul.appendChild(li);
+  });
+  return ul;
+}
+function choose(i) {
+  if (answered) return; answered = true; clearInterval(timer);
+  const q = qs[idx], ok = i === q.a, btns = $("opts").querySelectorAll(".opt");
+  btns.forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add("right"); });
+  if (i >= 0 && !ok) btns[i].classList.add("wrong");
+  if (ok) { pts++; streak++; best = Math.max(best, streak); good(); burst(btns[i]); } else { streak = 0; bad(); }
+  $("pts").textContent = pts; $("streak").textContent = streak;
+  const r = $("rat"); r.innerHTML = "";
+  const h = document.createElement("h3");
+  h.textContent = ok ? "✅ Correct!" : i < 0 ? "⏰ Time's up!" : "❌ Not quite.";
+  r.append(h, ratList(q, i)); r.className = "rat show";
+  log.push({q, chosen: i, ok});
+  $("next").textContent = idx === qs.length - 1 ? "See results ▶" : "Next ▶";
+  $("next").classList.remove("hide"); $("next").focus({preventScroll: true});
+}
+$("next").onclick = () => { idx++; if (idx >= qs.length) finish(); else render(); };
+$("quit").onclick = () => { clearInterval(timer); show("start"); };
+
+function finish() {
+  $("prog").style.width = "100%";
+  const total = qs.length, r = pts / total, st = r >= .9 ? 3 : r >= .75 ? 2 : r >= .5 ? 1 : 0;
+  $("rStars").textContent = "★".repeat(st) + "☆".repeat(3 - st);
+  $("rScore").textContent = `${pts} / ${total}`;
+  $("rTitle").textContent = st === 3 ? "Exam-ready! 🎉" : st === 2 ? "Great job! 👏" : st === 1 ? "Getting there! 💪" : "Review and try again! 📚";
+  $("rMsg").textContent = `${retakeMode ? "Retake of mistakes" : level.name + " · " + cover.name} · ${Math.round(r * 100)}% · best streak: ${best}`;
+  $("savedResult").replaceChildren();
+  if (!retakeMode && typeof recordResult === "function" && typeof players !== "undefined") recordResult($("savedResult"), players[0], pts, total);
+  // breakdown by topic
+  const by = {};
+  log.forEach(l => { const k = GROUP(l.q); by[k] = by[k] || [0, 0]; by[k][1]++; if (l.ok) by[k][0]++; });
+  const tb = $("breakdown"); tb.innerHTML = `<tr><th>${GROUP_LABEL}</th><th>Score</th><th></th></tr>`;
+  Object.entries(by).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).forEach(([k, [c, n]]) => {
+    const tr = document.createElement("tr"), pc = c / n;
+    tr.innerHTML = `<td></td><td>${c} / ${n}</td><td><div class="meter"><i style="width:${pc * 100}%;background:${pc >= .75 ? "var(--green)" : pc >= .5 ? "#e0a800" : "var(--red)"}"></i></div></td>`;
+    tr.firstChild.textContent = GROUP_NAME(k);
+    tb.appendChild(tr);
+  });
+  // review
+  const rv = $("review"); rv.innerHTML = "<h3>Review (tap an item to see the rationale)</h3>";
+  log.forEach((l, i) => {
+    const d = document.createElement("details"); d.className = l.ok ? "ok" : "no"; if (!l.ok) d.open = false;
+    const s = document.createElement("summary");
+    s.textContent = `${i + 1}. ${l.ok ? "✓" : "✗"} ${l.q.q}`;
+    const p = document.createElement("p");
+    p.textContent = `Correct answer: ${l.q.o[l.q.a]}` + (l.ok ? "" : ` · Your answer: ${l.chosen >= 0 ? l.q.o[l.chosen] : "no answer"}`);
+    d.append(s, p, ratList(l.q, l.chosen)); rv.appendChild(d);
+  });
+  const wrong = log.filter(l => !l.ok).map(l => l.q.src);
+  $("retake").style.display = wrong.length ? "" : "none";
+  $("retake").onclick = () => begin(shuffle(wrong), true);
+  show("result"); if (st >= 2) { good(); burst($("rScore")); }
+}
+$("go").onclick = () => begin(sample(pool(), N), false);
+$("again").onclick = () => begin(sample(pool(), N), false);
+$("choose").onclick = () => show("start");
+function burst(el) {
+  if (!el) return; const r = el.getBoundingClientRect();
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement("div"); s.className = "burst"; s.textContent = ["⭐", "✨", "🎉"][i % 3];
+    s.style.left = (r.left + r.width / 2) + "px"; s.style.top = (r.top + r.height / 2) + "px";
+    s.style.setProperty("--dx", (Math.random() * 260 - 130) + "px"); s.style.setProperty("--dy", (Math.random() * -180 - 30) + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+window.__sci = {BANK, sample, pool};
+})();
+</script>
+</body>
+</html>
