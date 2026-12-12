@@ -146,14 +146,147 @@ table.t tr:hover td{background:#f8faff}
 <footer><p>© 2026 Games IMs | Interactive Learning Materials</p><p>Learn Through Play. Explore Through Discovery.</p></footer>
 <div class="ov" id="ov" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 <div id="toasts" aria-live="polite"></div>
+<script type="text/plain" id="gsCode">
+/**
+ * Games IMs – Quiz System · Google Sheet connector
+ * Paste this into Extensions → Apps Script of YOUR Google Sheet, then
+ * Deploy → New deployment → Web app (Execute as: Me · Who has access: Anyone).
+ * Tabs "Quizzes" and "Results" are created automatically.
+ */
+const TEACHER_PASSWORD = __TEACHER_PASSWORD__;   // the password you chose on the Teacher page
+
+const CHUNK = 45000;   // a cell holds max 50,000 characters, so long data is split across cells
+const QUIZ_HEAD = ['Title', 'Subject', 'Grade', 'Published', 'Questions', 'Last updated', 'id', 'data →'];
+const RES_HEAD = ['Date & time', 'Name', 'Section', 'Quiz', 'Subject', 'Grade', 'Mode', 'Score', 'Total points', 'Percent', 'Correct', 'Partly correct', 'Wrong', 'Unanswered', 'Time used', 'Status', 'Answers (✅ ❌ 🟠 ⬜ 📝)', 'id', 'data →'];
+
+function doGet() { return out({ ok: true, service: 'Games IMs quiz sheet' }); }
+
+function doPost(e) {
+  let p;
+  try { p = JSON.parse(e.postData.contents); } catch (err) { return out({ error: 'Bad request.' }); }
+  const lock = LockService.getScriptLock();
+  try { lock.waitLock(20000); return out(route(p)); }
+  catch (err) { return out({ error: String(err && err.message || err) }); }
+  finally { try { lock.releaseLock(); } catch (e2) {} }
+}
+
+function route(p) {
+  switch (p.action) {
+    case 'quizzes': return { quizzes: readAll('Quizzes', QUIZ_HEAD).filter(q => q.published) };
+    case 'quiz': { const q = readAll('Quizzes', QUIZ_HEAD).find(x => x.id === p.id && x.published); if (!q) throw Error('This quiz is not available. It may be unpublished or deleted.'); return { quiz: q }; }
+    case 'allQuizzes': teacher(p); return { quizzes: readAll('Quizzes', QUIZ_HEAD) };
+    case 'login': teacher(p); return { ok: true };
+    case 'saveQuiz': {
+      teacher(p); const q = p.quiz;
+      if (!q || !q.id || !q.title || !Array.isArray(q.questions)) throw Error('Invalid quiz.');
+      q.updatedAt = Date.now();
+      upsert('Quizzes', QUIZ_HEAD, q.id, [q.title, q.subject, q.grade, q.published ? 'YES' : 'draft', q.questions.length, new Date()], q);
+      return { saved: q.id };
+    }
+    case 'deleteQuiz': teacher(p); remove('Quizzes', QUIZ_HEAD, p.id); return { deleted: p.id };
+    case 'saveAttempt': {
+      const a = p.attempt;
+      if (!a || !a.id || !a.quizId || !str(a.name) || !str(a.section) || !Array.isArray(a.details)) throw Error('Invalid result.');
+      if (String(a.name).length > 80 || String(a.section).length > 80) throw Error('Name or section is too long.');
+      if (findRow(sheet('Results', RES_HEAD), RES_HEAD, a.id) > 0) return { saved: a.id };   // already saved: no duplicates
+      a.receivedAt = Date.now();
+      upsert('Results', RES_HEAD, a.id, resRow(a), a);
+      return { saved: a.id };
+    }
+    case 'attempts': teacher(p); return { attempts: readAll('Results', RES_HEAD) };
+    case 'myAttempts': {
+      if (!str(p.name) || !str(p.section)) throw Error('Type your name and section.');
+      return { attempts: readAll('Results', RES_HEAD).filter(a => norm(a.name) === norm(p.name) && norm(a.section) === norm(p.section)) };
+    }
+    case 'leaderboard': {
+      const rows = readAll('Results', RES_HEAD).filter(a => a.quizId === p.quizId && a.mode === 'challenge' && !a.preview)
+        .sort((x, y) => y.earned - x.earned || x.seconds - y.seconds).slice(0, 10)
+        .map(a => ({ name: a.name, section: a.section, earned: a.earned, seconds: a.seconds }));
+      return { rows };
+    }
+    case 'gradeAttempt': {
+      teacher(p);
+      const a = readAll('Results', RES_HEAD).find(x => x.id === p.id);
+      if (!a) throw Error('Result not found.');
+      const grades = p.grades || {};
+      Object.keys(grades).forEach(k => {
+        const d = (a.details || []).find(x => x.qid === k), v = Number(grades[k]);
+        if (!d || (a.pendingIds || []).indexOf(k) < 0) throw Error('Unknown question.');
+        if (!(v >= 0 && v <= d.max)) throw Error('Points must be between 0 and ' + d.max + '.');
+      });
+      applyGrades(a, grades);
+      upsert('Results', RES_HEAD, a.id, resRow(a), a);
+      return { attempt: a };
+    }
+    case 'deleteAttempt': teacher(p); remove('Results', RES_HEAD, p.id); return { deleted: p.id };
+  }
+  throw Error('Unknown action.');
+}
+
+/* ---------- helpers ---------- */
+function teacher(p) {
+  const pw = PropertiesService.getScriptProperties().getProperty('TEACHER_PASSWORD') || TEACHER_PASSWORD;
+  if (!pw) throw Error('No teacher password is set in the Apps Script code.');
+  if (!p.password || p.password !== pw) { Utilities.sleep(800); throw Error('Wrong teacher password.'); }
+}
+function applyGrades(a, grades) {   // same logic as quiz.html
+  a.manual = Object.assign({}, a.manual || {}, grades);
+  let manualTotal = 0; Object.keys(a.manual).forEach(k => manualTotal += Number(a.manual[k] || 0));
+  a.earned = r2(a.autoEarned + a.bonus + manualTotal);
+  a.pending = (a.pendingIds || []).filter(id => !(id in a.manual)).length;
+  a.status = a.pending ? 'Pending review' : 'Completed';
+  a.percent = a.totalPoints ? r2(Math.min(100, (a.earned - a.bonus) / a.totalPoints * 100)) : 0;
+  return a;
+}
+function resRow(a) {
+  const icon = { correct: '✅', wrong: '❌', partial: '🟠', unanswered: '⬜', pending: '📝' };
+  const answers = (a.details || []).map((d, i) => (i + 1) + (d.status === 'pending' && a.manual && d.qid in a.manual ? '✅' : (icon[d.status] || '?'))).join(' ');
+  const mins = Math.floor((a.seconds || 0) / 60), secs = (a.seconds || 0) % 60;
+  return [new Date(a.finishedAt || Date.now()), a.name, a.section, a.quizTitle, a.subject, a.grade, ({ practice: 'Practice', exam: 'Exam', challenge: 'Challenge' })[a.mode] || a.mode, a.earned, a.totalPoints, a.percent / 100,
+    a.correct, a.partial, a.incorrect, a.unanswered, mins + ' min ' + secs + ' s', a.status, answers];
+}
+function r2(n) { return Math.round(n * 100) / 100; }
+function str(s) { return String(s == null ? '' : s).trim(); }
+function norm(s) { return str(s).toLowerCase().replace(/\s+/g, ' '); }
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function sheet(name, head) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name); sh.appendRow(head); sh.setFrozenRows(1);
+    try { sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#3155c9').setFontColor('#ffffff'); if (name === 'Results') sh.getRange('J:J').setNumberFormat('0.0%'); } catch (e) {}
+  }
+  return sh;
+}
+function idCol(head) { return head.indexOf('id') + 1; }
+function findRow(sh, head, id) {
+  const n = sh.getLastRow(); if (n < 2) return -1;
+  const ids = sh.getRange(2, idCol(head), n - 1, 1).getValues();
+  for (let i = 0; i < ids.length; i++) if (String(ids[i][0]) === String(id)) return i + 2;
+  return -1;
+}
+function upsert(name, head, id, cols, obj) {
+  const sh = sheet(name, head), json = JSON.stringify(obj), chunks = [];
+  for (let i = 0; i < json.length; i += CHUNK) chunks.push('j' + json.slice(i, i + CHUNK));   // 'j' keeps Sheets from turning text into numbers/dates
+  const row = cols.concat([id]).concat(chunks);
+  const r = findRow(sh, head, id);
+  if (r < 0) { sh.appendRow(row); return; }
+  const old = sh.getLastColumn();
+  sh.getRange(r, 1, 1, Math.max(old, row.length)).setValues([row.concat(Array(Math.max(0, old - row.length)).fill(''))]);
+}
+function remove(name, head, id) { const sh = sheet(name, head), r = findRow(sh, head, id); if (r > 0) sh.deleteRow(r); }
+function readAll(name, head) {
+  const sh = sheet(name, head), n = sh.getLastRow(), w = sh.getLastColumn(), jc = head.length;   // data starts at the last header column
+  if (n < 2) return [];
+  return sh.getRange(2, 1, n - 1, w).getValues().map(row => {
+    try { return JSON.parse(row.slice(jc - 1).filter(c => c !== '').map(c => String(c).slice(1)).join('')); } catch (e) { return null; }
+  }).filter(Boolean);
+}
+</script>
 <script>
 /* ================= SETTINGS ================= */
-// Leave QUIZ_API empty to run in LOCAL MODE (everything saved in this browser).
-// Paste your deployed quiz-backend Apps Script URL here to turn on CLOUD MODE (shared quizzes & records for all devices).
-const QUIZ_API = "";
-// Your existing class sheet (same one the games use). In local mode, every finished quiz is also sent here.
-const CLASS_SHEET = "https://script.google.com/macros/s/AKfycbzt-cYXLZXT58w4WRrmtx7Ffca5sC1oBm2AXTsBTcQiLJrHXeT9Ux0mpAIXzj7XipEdcg/exec";
-const SHOW_SAMPLES = true;   // show the built-in sample quizzes
+// Quizzes and results live in each TEACHER'S OWN Google Sheet (connected from the Teacher page).
+// Students open the quiz link the teacher shares; the link tells this page which Sheet to use.
 const PASS_MARK = 75;        // percent needed to "pass"
 
 /* ================= UTILITIES ================= */
@@ -264,130 +397,44 @@ function applyGrades(a, grades) {
   return a;
 }
 
-/* ================= DATA LAYER (local or cloud) ================= */
-const CLOUD = !!QUIZ_API;
-let bundledCache = null;
-async function bundled() {
-  if (bundledCache) return bundledCache;
-  let fromFile = [];
-  if (!CLOUD) try { const r = await fetch('quizzes.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); fromFile = (Array.isArray(j) ? j : j.quizzes || []).map(q => ({ ...q, source: 'file', published: q.published !== false })); } } catch (e) {}
-  bundledCache = [...fromFile, ...(SHOW_SAMPLES ? SAMPLES.map(q => ({ ...q, source: 'sample', published: true })) : [])];
-  return bundledCache;
-}
-async function cloud(action, data = {}, teacher = false) {
+/* ================= DATA LAYER: the teacher's Google Sheet (Apps Script web app) ================= */
+const sheetIdFrom = u => { const m = String(u || '').trim().match(/script\.google\.com\/macros\/s\/([\w-]{20,})\//) || String(u || '').trim().match(/^([\w-]{20,})$/); return m ? m[1] : ''; };
+const apiUrl = id => `https://script.google.com/macros/s/${id}/exec`;
+(() => { const s = new URLSearchParams(location.search).get('s'); if (s && /^[\w-]{20,}$/.test(s)) { sess.set('api', s); local.set('lastApi', s); } })();
+// teacher (logged in on this device) → their sheet; student → sheet from the quiz link
+const currentApi = () => (isTeacher() && local.get('teacherApi', '')) || sess.get('api', '') || local.get('lastApi', '') || local.get('teacherApi', '');
+const studentLink = quizId => `${location.origin}${location.pathname}?s=${encodeURIComponent(local.get('teacherApi', ''))}#/quiz/${encodeURIComponent(quizId)}`;
+async function cloud(action, data = {}, teacher = false, apiId = currentApi()) {
+  if (!apiId) throw Error('No quiz sheet is connected. Open the quiz link from your teacher.');
   const body = { action, ...data }; if (teacher) body.password = sess.get('tpw', '');
   let res;
-  try { res = await fetch(QUIZ_API, { method: 'POST', body: JSON.stringify(body), credentials: 'omit' }); }
-  catch (e) { throw Error('Cannot reach the quiz server. Check your internet connection.'); }
+  try { res = await fetch(apiUrl(apiId), { method: 'POST', body: JSON.stringify(body), credentials: 'omit' }); }
+  catch (e) { throw Error('Cannot reach the Google Sheet. Check your internet connection.'); }
   const raw = await res.text(); let j;
-  try { j = JSON.parse(raw); } catch (e) { throw Error('The quiz server did not answer properly. Check the Apps Script deployment.'); }
+  try { j = JSON.parse(raw); } catch (e) { throw Error('The Google Sheet did not answer properly. Check the Apps Script deployment (access must be “Anyone”).'); }
   if (j.error) throw Error(j.error);
   return j;
 }
 const DB = {
-  async quizzes(all = false) {
-    const extra = await bundled();
-    if (CLOUD) { const j = await cloud(all ? 'allQuizzes' : 'quizzes', {}, all); return [...j.quizzes.map(q => ({ ...q, source: 'cloud' })), ...extra]; }
-    const mine = local.get('quizzes', []).map(q => ({ ...q, source: 'local' }));
-    const ids = new Set(mine.map(q => q.id));
-    const list = [...mine, ...extra.filter(q => !ids.has(q.id))];
-    return all ? list : list.filter(q => q.published);
-  },
-  async quiz(id) { return (await this.quizzes(isTeacher())).find(q => q.id === id) || null; },
-  async saveQuiz(q) {
-    q = { ...q, updatedAt: Date.now() }; delete q.source;
-    if (CLOUD) { await cloud('saveQuiz', { quiz: q }, true); return q; }
-    const list = local.get('quizzes', []); const i = list.findIndex(x => x.id === q.id); i >= 0 ? list[i] = q : list.unshift(q);
-    if (!local.set('quizzes', list)) throw Error('Not saved: browser storage is full (try smaller images).'); return q;
-  },
-  async deleteQuiz(id) { if (CLOUD) return cloud('deleteQuiz', { id }, true); local.set('quizzes', local.get('quizzes', []).filter(q => q.id !== id)); },
+  async quizzes(all = false) { if (!currentApi()) return []; const j = await cloud(all ? 'allQuizzes' : 'quizzes', {}, all); return j.quizzes.map(q => ({ ...q, source: 'cloud' })); },
+  async quiz(id) { if (isTeacher()) return (await this.quizzes(true)).find(q => q.id === id) || null; const j = await cloud('quiz', { id }); return j.quiz || null; },
+  async saveQuiz(q) { q = { ...q, updatedAt: Date.now() }; delete q.source; await cloud('saveQuiz', { quiz: q }, true); return q; },
+  async deleteQuiz(id) { return cloud('deleteQuiz', { id }, true); },
   async saveAttempt(a) {
-    const mine = local.get('attempts', []); if (!mine.some(x => x.id === a.id)) { mine.unshift(a); local.set('attempts', mine.slice(0, 400)); }
-    if (CLOUD) { const j = await cloud('saveAttempt', { attempt: a }); if (j.saved !== a.id) throw Error('Missing receipt'); return 'cloud'; }
-    if (!a.preview && CLASS_SHEET) {
-      const body = { id: a.id, game: `Quiz: ${a.quizTitle} (${MODES[a.mode]?.n || a.mode})`, name: a.name, section: a.section, score: a.earned, total: a.totalPoints };
-      const r = await fetch(CLASS_SHEET, { method: 'POST', body: JSON.stringify(body), credentials: 'omit' }); const raw = await r.text(); let j; try { j = JSON.parse(raw); } catch (e) { throw Error('The class sheet did not answer.'); }
-      if (j.error) throw Error(j.error); if (j.saved !== a.id) throw Error('Missing receipt'); return 'sheet';
-    }
-    return 'local';
+    const mine = local.get('attempts', []); if (!mine.some(x => x.id === a.id)) { mine.unshift(a); local.set('attempts', mine.slice(0, 300)); }
+    const j = await cloud('saveAttempt', { attempt: a }, false, a.api || currentApi()); if (j.saved !== a.id) throw Error('Missing receipt'); return 'cloud';
   },
-  async attempts() { if (CLOUD) return (await cloud('attempts', {}, true)).attempts; return local.get('attempts', []); },
-  async myAttempts(name, section) {
-    if (CLOUD) return (await cloud('myAttempts', { name, section })).attempts;
-    return local.get('attempts', []).filter(a => norm(a.name) === norm(name) && norm(a.section) === norm(section));
-  },
-  async leaderboard(quizId) {
-    if (CLOUD) return (await cloud('leaderboard', { quizId })).rows;
-    return local.get('attempts', []).filter(a => a.quizId === quizId && a.mode === 'challenge' && !a.preview).sort((x, y) => y.earned - x.earned || x.seconds - y.seconds).slice(0, 10);
-  },
-  async gradeAttempt(id, grades) {
-    if (CLOUD) return (await cloud('gradeAttempt', { id, grades }, true)).attempt;
-    const list = local.get('attempts', []); const a = list.find(x => x.id === id); if (!a) throw Error('Attempt not found'); applyGrades(a, grades); local.set('attempts', list); return a;
-  },
-  async deleteAttempt(id) { if (CLOUD) return cloud('deleteAttempt', { id }, true); local.set('attempts', local.get('attempts', []).filter(a => a.id !== id)); },
-  async login(pw) {
-    if (CLOUD) { sess.set('tpw', pw); try { await cloud('login', {}, true); return true; } catch (e) { sess.set('tpw', null); throw e; } }
-    const h = await sha256('gims-teacher:' + pw), stored = local.get('pin', null);
-    if (!stored) { local.set('pin', h); sess.set('tpw', 'ok'); return 'created'; }
-    if (stored !== h) throw Error('Wrong PIN.');
-    sess.set('tpw', 'ok'); return true;
+  async attempts() { return (await cloud('attempts', {}, true)).attempts; },
+  async myAttempts(name, section) { return (await cloud('myAttempts', { name, section })).attempts; },
+  async leaderboard(quizId) { return (await cloud('leaderboard', { quizId })).rows; },
+  async gradeAttempt(id, grades) { return (await cloud('gradeAttempt', { id, grades }, true)).attempt; },
+  async deleteAttempt(id) { return cloud('deleteAttempt', { id }, true); },
+  async login(pw, apiId) {
+    sess.set('tpw', pw);
+    try { await cloud('login', {}, true, apiId); local.set('teacherApi', apiId); return true; } catch (e) { sess.set('tpw', null); throw e; }
   }
 };
 const isTeacher = () => !!sess.get('tpw', '');
-/* ================= SAMPLE QUIZZES (read-only; teachers can duplicate & edit) ================= */
-const svgURL = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
-const IMG_TRIANGLE = svgURL('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect width="300" height="200" fill="#f2f6ff"/><polygon points="150,25 260,175 40,175" fill="#ffcf4a" stroke="#3155c9" stroke-width="8"/></svg>');
-const IMG_PLANT = svgURL('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" font-family="Arial" font-size="15" font-weight="bold"><rect width="320" height="260" fill="#eefbf3"/><rect y="190" width="320" height="70" fill="#8d5a32"/><path d="M160 190 V80" stroke="#2f9e44" stroke-width="8"/><ellipse cx="128" cy="130" rx="30" ry="12" fill="#51cf66" transform="rotate(-25 128 130)"/><ellipse cx="192" cy="115" rx="30" ry="12" fill="#51cf66" transform="rotate(25 192 115)"/><g fill="#f783ac"><circle cx="160" cy="52" r="14"/><circle cx="138" cy="66" r="14"/><circle cx="182" cy="66" r="14"/><circle cx="148" cy="88" r="14"/><circle cx="172" cy="88" r="14"/></g><circle cx="160" cy="72" r="11" fill="#ffd43b"/><path d="M160 190 l-22 40 M160 190 l18 45 M160 190 l-4 50" stroke="#f1e3c8" stroke-width="4"/><path d="M196 214 L262 214" stroke="#222" stroke-width="2"/><circle cx="270" cy="214" r="14" fill="#3155c9"/><text x="265" y="219" fill="#fff">A</text></svg>');
-const IMG_FRACTION = svgURL('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><circle cx="120" cy="120" r="100" fill="#fff" stroke="#24304a" stroke-width="5"/><path d="M120 120 L120 20 A100 100 0 0 1 220 120 Z" fill="#ff922b" stroke="#24304a" stroke-width="5"/><path d="M120 120 L220 120 A100 100 0 0 1 120 220 Z" fill="#ff922b" stroke="#24304a" stroke-width="5"/><path d="M120 120 L120 220 A100 100 0 0 1 20 120 Z" fill="#ff922b" stroke="#24304a" stroke-width="5"/><path d="M120 120 L20 120 A100 100 0 0 1 120 20 Z" fill="#fff" stroke="#24304a" stroke-width="5"/></svg>');
-const SAMPLES = [
-  { id: 'sample-math-g2', title: 'Addition & Numbers Tour (All 10 Question Types)', description: 'A short tour of every question type using Grade 2 math: addition, subtraction, even numbers, shapes and word problems.', subject: 'Mathematics', grade: 2, topic: 'Addition and subtraction', difficulty: 'Easy', timeLimit: 15, published: true,
-    settings: { shuffleQ: false, shuffleC: true, draw: 0, reveal: 'after', challenge: true },
-    questions: [
-      { id: 's1', type: 'mc', text: '8 + 5 = ?', choices: ['12', '13', '14', '3'], answer: 1, points: 1, explanation: '8 + 2 = 10, then 10 + 3 = 13.' },
-      { id: 's2', type: 'tf', text: '10 is greater than 7.', answer: true, points: 1, explanation: '10 comes after 7 when we count, so 10 is greater.' },
-      { id: 's3', type: 'id', text: 'What do we call the answer in an addition problem?', answers: ['sum', 'the sum', 'total'], points: 1, explanation: 'The answer in addition is called the sum (or total).' },
-      { id: 's4', type: 'fill', text: '5 + [[3|three]] = 8   and   10 − [[4|four]] = 6', points: 2, explanation: '8 − 5 = 3 and 10 − 6 = 4.' },
-      { id: 's5', type: 'match', text: 'Match each addition to its sum.', pairs: [{ a: '2 + 2', b: '4' }, { a: '3 + 3', b: '6' }, { a: '5 + 5', b: '10' }, { a: '1 + 1', b: '2' }], points: 2, explanation: 'Doubles: 1+1=2, 2+2=4, 3+3=6, 5+5=10.' },
-      { id: 's6', type: 'seq', text: 'Arrange the numbers from SMALLEST to BIGGEST.', items: ['3', '9', '15', '21'], points: 1, explanation: '3 < 9 < 15 < 21.' },
-      { id: 's7', type: 'ms', text: 'Select ALL the even numbers.', choices: ['2', '5', '8', '11', '14'], answers: [0, 2, 4], points: 2, explanation: 'Even numbers end in 0, 2, 4, 6 or 8: 2, 8 and 14.' },
-      { id: 's8', type: 'img', text: 'What shape is shown in the picture?', image: IMG_TRIANGLE, choices: ['Circle', 'Triangle', 'Square', 'Rectangle'], answer: 1, points: 1, explanation: 'It has 3 sides and 3 corners, so it is a triangle.' },
-      { id: 's9', type: 'prob', text: 'Ana has 12 apples. She gives 5 apples to Ben. How many apples does Ana have left?', answer: 7, tolerance: 0, unit: 'apples', points: 2, explanation: '12 − 5 = 7 apples.' },
-      { id: 's10', type: 'short', text: 'In your own words, explain how you would add 9 + 6.', model: 'Make a ten: 9 + 1 = 10, then add the remaining 5 to get 15.', points: 3, explanation: 'One good strategy is “make a ten”: 9 + 1 = 10, and 10 + 5 = 15.' }
-    ] },
-  { id: 'sample-sci-g5', title: 'Parts and Life Cycle of a Plant', description: 'Plant parts, their jobs, and the stages of a plant’s life.', subject: 'Science', grade: 5, topic: 'Plants', difficulty: 'Average', timeLimit: 10, published: true,
-    settings: { shuffleQ: true, shuffleC: true, draw: 0, reveal: 'after', challenge: true },
-    questions: [
-      { id: 'p1', type: 'img', text: 'Which part of the plant is labeled A?', image: IMG_PLANT, choices: ['Stem', 'Roots', 'Leaves', 'Flower'], answer: 1, points: 1, explanation: 'Part A is under the soil. Roots hold the plant and absorb water and minerals.' },
-      { id: 'p2', type: 'mc', text: 'Which part of the plant makes food through photosynthesis?', choices: ['Roots', 'Leaves', 'Stem', 'Seeds'], answer: 1, points: 1, explanation: 'Leaves contain chlorophyll that captures sunlight to make food.' },
-      { id: 'p3', type: 'tf', text: 'The stem carries water from the roots to the leaves.', answer: true, points: 1, explanation: 'The stem works like a pipe that transports water and food.' },
-      { id: 'p4', type: 'seq', text: 'Arrange the stages of a plant’s life cycle.', items: ['Seed', 'Sprout', 'Seedling', 'Adult plant'], points: 2, explanation: 'A seed germinates into a sprout, grows into a seedling, then becomes an adult plant.' },
-      { id: 'p5', type: 'match', text: 'Match each plant part to its job.', pairs: [{ a: 'Roots', b: 'Absorb water' }, { a: 'Leaves', b: 'Make food' }, { a: 'Flower', b: 'Make seeds' }, { a: 'Stem', b: 'Support the plant' }], points: 2, explanation: 'Each part has a special job that keeps the plant alive.' },
-      { id: 'p6', type: 'ms', text: 'Which of these do plants need to make food? Select all.', choices: ['Sunlight', 'Water', 'Carbon dioxide', 'Sand', 'Plastic'], answers: [0, 1, 2], points: 2, explanation: 'Photosynthesis needs sunlight, water and carbon dioxide.' },
-      { id: 'p7', type: 'id', text: 'What green substance in leaves captures sunlight?', answers: ['chlorophyll'], points: 1, explanation: 'Chlorophyll gives leaves their green color and absorbs light.' },
-      { id: 'p8', type: 'fill', text: 'Plants take in [[carbon dioxide|CO2]] and give off [[oxygen|O2]].', points: 2, explanation: 'During photosynthesis plants absorb CO₂ and release O₂.' }
-    ] },
-  { id: 'sample-fil-g3', title: 'Pangngalan (Nouns)', description: 'Kilalanin ang pangngalan: tao, bagay, hayop, lugar at pangyayari.', subject: 'Filipino', grade: 3, topic: 'Pangngalan', difficulty: 'Easy', timeLimit: 0, published: true,
-    settings: { shuffleQ: true, shuffleC: true, draw: 0, reveal: 'after', challenge: false },
-    questions: [
-      { id: 'f1', type: 'mc', text: 'Alin ang pangngalang tumutukoy sa LUGAR?', choices: ['guro', 'paaralan', 'aso', 'lapis'], answer: 1, points: 1, explanation: 'Ang paaralan ay isang lugar.' },
-      { id: 'f2', type: 'tf', text: 'Ang “Maria” ay pangngalang pantangi.', answer: true, points: 1, explanation: 'Tiyak na pangalan ng tao ang “Maria,” kaya pantangi ito.' },
-      { id: 'f3', type: 'ms', text: 'Piliin ang LAHAT ng pangngalang tumutukoy sa HAYOP.', choices: ['pusa', 'mesa', 'kalabaw', 'ibon', 'bahay'], answers: [0, 2, 3], points: 2, explanation: 'Ang pusa, kalabaw at ibon ay mga hayop.' },
-      { id: 'f4', type: 'fill', text: 'Ang [[pangngalan]] ay salitang tumutukoy sa ngalan ng tao, bagay, hayop, lugar o pangyayari.', points: 1, explanation: 'Ito ang kahulugan ng pangngalan.' },
-      { id: 'f5', type: 'id', text: 'Ano ang tawag sa pangngalang pangkalahatan, gaya ng “bata” o “lungsod”?', answers: ['pambalana', 'pangngalang pambalana'], points: 1, explanation: 'Pambalana ang pangkalahatang ngalan; pantangi ang tiyak na ngalan.' },
-      { id: 'f6', type: 'match', text: 'Itambal ang pangngalang pambalana sa halimbawa nitong pantangi.', pairs: [{ a: 'lungsod', b: 'Maynila' }, { a: 'ilog', b: 'Pasig' }, { a: 'bayani', b: 'Jose Rizal' }], points: 2, explanation: 'Ang pantangi ay tiyak na ngalan ng isang pambalana.' }
-    ] },
-  { id: 'sample-math-g3-bank', title: 'Multiplication Facts Challenge (Question Bank)', description: 'A bank of 16 questions. Each attempt draws 8 at random, so students get a different set every time.', subject: 'Mathematics', grade: 3, topic: 'Multiplication', difficulty: 'Average', timeLimit: 4, published: true,
-    settings: { shuffleQ: true, shuffleC: true, draw: 8, reveal: 'after', challenge: true },
-    questions: [[3, 4], [6, 7], [8, 5], [9, 3], [7, 7], [4, 6], [2, 9], [5, 5], [8, 8], [6, 3], [9, 9], [4, 7]].map(([a, b], i) => i % 2
-      ? { id: 'm' + i, type: 'prob', text: `${a} × ${b} = ?`, answer: a * b, tolerance: 0, unit: '', points: 1, explanation: `${a} groups of ${b} make ${a * b}.` }
-      : { id: 'm' + i, type: 'mc', text: `What is ${a} × ${b}?`, choices: [a * b, a * b + a, a * b - b, a + b].map(String), answer: 0, points: 1, explanation: `${a} × ${b} = ${a * b}.` })
-      .concat([
-        { id: 'm20', type: 'tf', text: '6 × 0 = 6', answer: false, points: 1, explanation: 'Any number times 0 is 0.' },
-        { id: 'm21', type: 'img', text: 'What fraction of the circle is shaded?', image: IMG_FRACTION, choices: ['1/4', '2/4', '3/4', '4/4'], answer: 2, points: 1, explanation: '3 of the 4 equal parts are shaded: 3/4.' },
-        { id: 'm22', type: 'fill', text: '4 × [[5]] = 20', points: 1, explanation: '20 ÷ 4 = 5.' },
-        { id: 'm23', type: 'tf', text: '7 × 8 = 8 × 7', answer: true, points: 1, explanation: 'Changing the order of factors does not change the product.' }
-      ]) }
-];
 /* ================= ROUTER ================= */
 const app = $('#app');
 let timerId = null;
@@ -415,12 +462,14 @@ function currentPlayer() {
 
 /* ================= HOME / BROWSE ================= */
 async function home() {
+  if (!currentApi()) { app.innerHTML = ''; }
   const quizzes = await DB.quizzes(false);
   const run = sess.get('run', null), f = sess.get('filters', { q: '', subject: '', grade: '', diff: '', topic: '' });
   const topics = [...new Set(quizzes.map(q => q.topic).filter(Boolean))].sort();
   app.innerHTML = `<section class="hero"><h2>📚 Games IMs Quizzes</h2><p>Choose a quiz, pick a mode, and test what you know! Grades 1–10 · Math, Science, English, Filipino, Social Studies and more.</p>
     ${run && !run.done ? `<p style="margin-top:12px"><a class="btn yel" href="#/take">▶ Resume “${esc(run.quiz.title)}”</a></p>` : ''}
-    ${CLOUD ? '' : '<p class="small" style="margin-top:10px;opacity:.9">💾 Local mode: quizzes and records are saved in this browser. Scores are also sent to the class sheet.</p>'}</section>
+</section>
+  ${currentApi() ? '' : `<div class="panel" style="text-align:center"><div style="font-size:3rem">🔗</div><h3>Open the quiz link from your teacher</h3><p class="muted">Your teacher will send you a link (for example in your class group chat). Tap it to start the quiz.</p><p style="margin-top:12px"><a class="btn sec" href="#/teacher">🧑‍🏫 I am a teacher</a></p></div>`}
   <div class="panel"><div class="filters">
     <label class="f s">🔎 Search<input type="search" id="fq" placeholder="Title, topic…" value="${esc(f.q)}"></label>
     <label class="f">Subject<select id="fs"><option value="">All subjects</option>${SUBJECTS.map(s => `<option ${f.subject === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
@@ -438,7 +487,7 @@ async function home() {
       return `<article class="qcard"><div class="top ${subjClass(q.subject)}"><div class="row"><span class="tag w">${SUBJ_ICON[q.subject] || '📘'} ${esc(q.subject)}</span><span class="tag w">Grade ${q.grade}</span>${q.source === 'sample' ? '<span class="tag w">Sample</span>' : ''}</div><b>${esc(q.title)}</b></div>
       <div class="body"><p>${esc(q.description || '')}</p><div class="row small"><span class="tag">${esc(q.difficulty)}</span><span class="tag">❓ ${n} questions</span>${q.timeLimit ? `<span class="tag">⏱️ ${q.timeLimit} min</span>` : ''}${q.topic ? `<span class="tag">${esc(q.topic)}</span>` : ''}</div>
       <a class="btn" href="#/quiz/${encodeURIComponent(q.id)}">Start</a></div></article>`;
-    }).join('') : '<div class="panel empty" style="grid-column:1/-1">No quizzes match your filters yet.</div>';
+    }).join('') : `<div class="panel empty" style="grid-column:1/-1">${quizzes.length ? 'No quizzes match your filters.' : currentApi() ? 'Your teacher has not published a quiz yet.' : ''}</div>`;
   };
   ['#fq', '#fs', '#fg', '#fd', '#ft'].forEach(s => $(s).addEventListener('input', draw)); draw();
 }
@@ -446,7 +495,8 @@ async function home() {
 /* ================= QUIZ INTRO ================= */
 async function intro(id, preview) {
   if (preview && !isTeacher()) { location.hash = '#/teacher'; return; }
-  const q = preview ? (await DB.quizzes(true)).find(x => x.id === id) || sess.get('draftPreview', null) : await DB.quiz(id);
+  const dp = sess.get('draftPreview', null);
+  const q = preview ? (dp && dp.id === id ? dp : (await DB.quizzes(true)).find(x => x.id === id)) : await DB.quiz(id);
   if (!q) { app.innerHTML = `<div class="panel empty">This quiz is not available. It may be unpublished.<br><br><a class="btn" href="#/">Back</a></div>`; return; }
   const p = currentPlayer() || {}, types = [...new Set(q.questions.map(x => x.type))];
   const n = q.settings?.draw > 0 ? Math.min(q.settings.draw, q.questions.length) : q.questions.length;
@@ -498,7 +548,7 @@ function buildRun(q, mode, name, section, preview) {
     return p;
   });
   const limit = mode === 'practice' ? 0 : mode === 'challenge' ? challengeLimit(q, qs.length) : (q.timeLimit || 0) * 60;
-  return { id: uid('a'), quiz: { ...q, questions: qs }, pres, mode, name, section, preview: !!preview, startedAt: Date.now(), limit, cur: 0, resp: {}, flags: {}, checked: {}, done: false, submitting: false };
+  return { id: uid('a'), api: currentApi(), quiz: { ...q, questions: qs }, pres, mode, name, section, preview: !!preview, startedAt: Date.now(), limit, cur: 0, resp: {}, flags: {}, checked: {}, done: false, submitting: false };
 }
 const saveRun = r => sess.set('run', r);
 
@@ -598,7 +648,7 @@ function finishAttempt(run, auto) {
   let bonus = 0;
   if (run.mode === 'challenge' && run.limit) bonus = Math.round(autoEarned * 0.5 * clamp(1 - seconds / run.limit, 0, 1) * 10) / 10;
   const a = {
-    id: run.id, quizId: run.quiz.id, quizTitle: run.quiz.title, subject: run.quiz.subject, grade: run.quiz.grade, mode: run.mode, name: run.name, section: run.section,
+    id: run.id, api: run.api, quizId: run.quiz.id, quizTitle: run.quiz.title, subject: run.quiz.subject, grade: run.quiz.grade, mode: run.mode, name: run.name, section: run.section,
     startedAt: run.startedAt, finishedAt: end, seconds, auto: !!auto, preview: run.preview, reveal: run.mode === 'exam' ? (run.quiz.settings?.reveal || 'after') : 'after',
     totalQuestions: Q.length, correct: cnt('correct'), partial: cnt('partial'), incorrect: cnt('wrong'), unanswered: cnt('unanswered'),
     pendingIds: details.filter(d => d.status === 'pending').map(d => d.qid), totalPoints, autoEarned, bonus, manual: {}, details
@@ -617,7 +667,7 @@ async function saveWithStatus(a) {
   set('pend', '⏳ Saving your result…');
   try {
     const where = await DB.saveAttempt(a);
-    set('ok', where === 'cloud' ? '✅ Result saved for your teacher.' : where === 'sheet' ? '✅ Result saved and sent to the class sheet.' : '✅ Result saved on this device.');
+    set('ok', '✅ Result sent to your teacher’s Google Sheet.');
   } catch (e) {
     console.warn(e);
     set('no', `⚠️ Your result is saved on this device, but it could not be sent to your teacher (${esc(e.message)}). <button class="btn sm bad" id="retrySave">Try again</button>`);
@@ -683,7 +733,7 @@ async function findAttempt(id) {
   const s = sess.get('lastResult', null); if (s && s.id === id) return s;
   const mine = local.get('attempts', []).find(a => a.id === id); if (mine) return mine;
   if (isTeacher()) return (await DB.attempts()).find(a => a.id === id);
-  const p = currentPlayer(); if (p && CLOUD) return (await DB.myAttempts(p.name, p.section)).find(a => a.id === id);
+  const p = currentPlayer(); if (p && currentApi()) return (await DB.myAttempts(p.name, p.section)).find(a => a.id === id);
   return null;
 }
 function feedbackText(pct) { return pct >= 90 ? '🌟 Outstanding! You really know this topic.' : pct >= PASS_MARK ? '🎉 Great job! You passed.' : pct >= 50 ? '👍 Good effort! Review the explanations and try again.' : '💪 Keep practicing! Read the explanations below and try Practice Mode.'; }
@@ -716,7 +766,7 @@ async function me() {
   const p = currentPlayer() || {};
   app.innerHTML = `<section class="hero"><h2>📈 My Progress</h2><p>See your past quiz attempts and how you are improving.</p></section>
     <form class="panel" id="meForm" autocomplete="off"><div class="grid g2"><label class="f">Your name<input type="text" id="mn" required value="${esc(p.name || '')}"></label><label class="f">Your section<input type="text" id="ms" required value="${esc(p.section || '')}"></label></div>
-    <div class="row" style="margin-top:12px"><button class="btn">Show my records</button>${CLOUD ? '' : '<span class="small muted">Shows attempts made on this device.</span>'}</div></form><div id="meOut"></div>`;
+    <div class="row" style="margin-top:12px"><button class="btn">Show my records</button></div></form><div id="meOut"></div>`;
   const show = async () => {
     const name = $('#mn').value.trim(), section = $('#ms').value.trim(); if (!name || !section) return;
     $('#meOut').innerHTML = '<div class="panel empty">Loading…</div>';
@@ -741,7 +791,7 @@ async function board(id) {
   try { rows = await DB.leaderboard(id); } catch (e) { toast(esc(e.message), 'bad'); }
   app.innerHTML = `<section class="hero"><h2>🏆 Challenge Leaderboard</h2><p>${esc(q?.title || 'Quiz')}</p></section>
     <div class="panel">${rows.length ? `<ol class="lb" style="list-style:none">${rows.map((r, i) => `<li><b style="width:34px;font-size:1.3rem">${['🥇', '🥈', '🥉'][i] || i + 1}</b><span class="grow"><b>${esc(r.name)}</b> <span class="small muted">${esc(r.section)}</span></span><b>${r.earned} pts</b><span class="small muted">⏱️ ${fmtTime(r.seconds)}</span></li>`).join('')}</ol>` : '<div class="empty">No challenge scores yet. Be the first! ⚡</div>'}
-    ${CLOUD ? '' : '<p class="small muted" style="margin-top:10px">Local mode: this leaderboard shows challenges played on this device.</p>'}
+
     <div class="row" style="margin-top:14px">${q ? `<a class="btn" href="#/quiz/${encodeURIComponent(id)}">⚡ Play challenge</a>` : ''}<a class="btn sec" href="#/">All quizzes</a></div></div>`;
 }
 
@@ -757,46 +807,87 @@ function barChart(items, max = 100, suffix = '%') {
   const W = 640, row = 30, H = items.length * row + 10, L = 200;
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${items.map(([label, v], i) => `<text x="${L - 8}" y="${i * row + 21}" font-size="12" text-anchor="end" fill="#24304a">${esc(String(label).slice(0, 30))}</text><rect x="${L}" y="${i * row + 6}" width="${Math.max(2, (W - L - 60) * v / max)}" height="20" rx="6" fill="${suffix === '%' ? (v >= PASS_MARK ? '#1fa463' : v >= 50 ? '#f08c00' : '#e5484d') : '#3155c9'}"/><text x="${L + Math.max(2, (W - L - 60) * v / max) + 6}" y="${i * row + 21}" font-size="12" font-weight="bold" fill="#24304a">${v}${suffix}</text>`).join('')}</svg>`;
 }
-/* ================= TEACHER: LOGIN + DASHBOARD ================= */
+/* ================= TEACHER: SHEET SETUP, LOGIN + DASHBOARD ================= */
 async function teacher() {
+  if (!local.get('teacherApi', '')) return teacherSetup();
   if (!isTeacher()) return teacherLogin();
   const tab = sess.get('ttab', 'quizzes');
-  app.innerHTML = `<section class="hero"><div class="row"><div class="grow"><h2>🧑‍🏫 Teacher Dashboard</h2><p>${CLOUD ? '☁️ Cloud mode: quizzes and results are shared across all devices.' : '💾 Local mode: quizzes and records on this device. Use “Export for website” to publish quizzes to every student.'}</p></div><button class="btn sec" id="logout">🔒 Log out</button></div></section>
-    <div class="tabs" role="tablist">${[['quizzes', '📚 Quizzes'], ['results', '📊 Results'], ['grade', '📝 To check'], ['summary', '📈 Class summary']].map(([k, n]) => `<button role="tab" data-tab="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}</div><div id="tabBody"><div class="panel empty">Loading…</div></div>`;
+  app.innerHTML = `<section class="hero"><div class="row"><div class="grow"><h2>🧑‍🏫 Teacher Dashboard</h2><p>📗 Connected to your Google Sheet. Quizzes and student results are saved there (tabs <b>Quizzes</b> and <b>Results</b>).</p></div><button class="btn sec" id="logout">🔒 Log out</button></div></section>
+    <div class="tabs" role="tablist">${[['quizzes', '📚 My quizzes'], ['results', '📊 Results'], ['grade', '📝 To check'], ['summary', '📈 Class summary']].map(([k, n]) => `<button role="tab" data-tab="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}</div><div id="tabBody"><div class="panel empty">Loading from your Google Sheet…</div></div>`;
   $('#logout').onclick = () => { sess.set('tpw', null); toast('Logged out.'); router(); };
   $$('[data-tab]').forEach(b => b.onclick = () => { sess.set('ttab', b.dataset.tab); teacher(); });
   try { await ({ quizzes: tabQuizzes, results: tabResults, grade: tabGrade, summary: tabSummary })[tab]($('#tabBody')); }
   catch (e) { $('#tabBody').innerHTML = `<div class="panel fb no">⚠️ ${esc(e.message)}</div>`; if (/password/i.test(e.message)) sess.set('tpw', null); }
 }
+function backendCode(pw) { return $('#gsCode').textContent.trim().replace('__TEACHER_PASSWORD__', JSON.stringify(pw)); }
+function teacherSetup() {
+  const step = sess.get('setupStep', 1), pw = sess.get('setupPw', '');
+  const steps = ['Choose a password', 'Make your Google Sheet', 'Connect'];
+  app.innerHTML = `<section class="hero"><h2>📗 Connect your Google Sheet</h2><p>Your quizzes and your students’ results will be saved in YOUR OWN Google Sheet. This takes about 5 minutes and you only do it once.</p></section>
+    <div class="row" style="margin-bottom:12px">${steps.map((t, i) => `<span class="pill ${i + 1 === step ? 'pub' : i + 1 < step ? 'done' : 'draft'}">${i + 1}. ${t}</span>`).join('')}</div>
+    <div class="panel" id="stepBox"></div>`;
+  const box = $('#stepBox');
+  if (step === 1) {
+    box.innerHTML = `<h3>Step 1 · Choose a teacher password</h3><p class="muted">You will use this password to open the Teacher page. Don't share it with students.</p>
+      <form id="s1" autocomplete="off"><div class="grid g2" style="margin-top:10px"><label class="f">Password (at least 6 characters)<input type="password" id="p1" minlength="6" required></label><label class="f">Type it again<input type="password" id="p2" minlength="6" required></label></div>
+      <div class="row" style="margin-top:12px"><button class="btn">Next ▶</button>${local.get('teacherApiOld', '') ? '' : ''}<a class="btn sec" href="#/teacher" id="haveSheet">I already have a connected Sheet</a></div></form>`;
+    $('#s1').onsubmit = e => { e.preventDefault(); const a = $('#p1').value, b = $('#p2').value; if (a !== b) { toast('The passwords do not match.', 'bad'); return; } if (/["\\]/.test(a)) { toast('Please do not use " or \\ in the password.', 'bad'); return; } sess.set('setupPw', a); sess.set('setupStep', 2); teacherSetup(); };
+    $('#haveSheet').onclick = e => { e.preventDefault(); sess.set('setupStep', 3); teacherSetup(); };
+  } else if (step === 2) {
+    if (!pw) { sess.set('setupStep', 1); return teacherSetup(); }
+    box.innerHTML = `<h3>Step 2 · Make your Google Sheet</h3><ol style="margin:10px 0 0 20px;display:grid;gap:8px">
+      <li>Open <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> to create a new Google Sheet. Name it, e.g. <b>“Quiz Results – Grade 2”</b>.</li>
+      <li>In the Sheet, click <b>Extensions → Apps Script</b>.</li>
+      <li>Delete everything in the code box, then press <b>📋 Copy code</b> below and paste it there. Click 💾 <b>Save</b>.<br>
+        <button class="btn yel sm" id="cp" style="margin-top:6px">📋 Copy code</button> <span class="small muted">(your password is already inside)</span>
+        <textarea id="code" readonly style="margin-top:8px;font-family:monospace;font-size:.75rem;min-height:110px">${esc(backendCode(pw))}</textarea></li>
+      <li>Click <b>Deploy → New deployment</b>. Click ⚙️ beside “Select type” and choose <b>Web app</b>.<br>Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>. Click <b>Deploy</b>.</li>
+      <li>Google will ask for permission: click <b>Authorize access</b>, choose your account → <b>Advanced</b> → <b>Go to … (unsafe)</b> → <b>Allow</b>. (This is normal for your own script.)</li>
+      <li>Copy the <b>Web app URL</b> (it ends with <code>/exec</code>).</li></ol>
+      <div class="row" style="margin-top:14px"><button class="btn sec" id="back1">◀ Back</button><button class="btn" id="next3">I have the URL ▶</button></div>`;
+    $('#cp').onclick = async () => { const t = $('#code'); try { await navigator.clipboard.writeText(t.value); } catch (e) { t.select(); document.execCommand('copy'); } toast('📋 Code copied! Paste it in Apps Script.', 'good'); };
+    $('#back1').onclick = () => { sess.set('setupStep', 1); teacherSetup(); };
+    $('#next3').onclick = () => { sess.set('setupStep', 3); teacherSetup(); };
+  } else {
+    box.innerHTML = `<h3>Step 3 · Connect</h3><form id="s3" autocomplete="off"><label class="f">Web app URL<input type="text" id="url" required placeholder="https://script.google.com/macros/s/…/exec" value="${esc(sess.get('setupUrl', ''))}"></label>
+      <label class="f" style="margin-top:10px">Teacher password<input type="password" id="pw" required value="${esc(pw)}"></label>
+      <div class="row" style="margin-top:12px"><button class="btn good">🔌 Connect</button><button type="button" class="btn sec" id="back2">◀ Back</button></div></form><div id="cres"></div>`;
+    $('#back2').onclick = () => { sess.set('setupStep', pw ? 2 : 1); teacherSetup(); };
+    $('#s3').onsubmit = async e => {
+      e.preventDefault(); const id = sheetIdFrom($('#url').value); sess.set('setupUrl', $('#url').value.trim());
+      if (!id) { toast('That does not look like an Apps Script Web app URL (…/macros/s/…/exec).', 'bad', 3500); return; }
+      $('#cres').innerHTML = '<div class="fb pend">⏳ Connecting to your Google Sheet…</div>';
+      try { await DB.login($('#pw').value, id); sess.set('setupStep', null); sess.set('setupPw', null); sess.set('setupUrl', null); toast('✅ Connected! You can now create quizzes.', 'good', 3000); teacher(); }
+      catch (err) { $('#cres').innerHTML = `<div class="fb no">⚠️ ${esc(err.message)}<div class="ex small">Check: deployed as <b>Web app</b>, access <b>Anyone</b>, and the password matches the one inside the code. If you edited the code later, deploy a <b>New version</b>.</div></div>`; }
+    };
+  }
+}
 function teacherLogin() {
-  const first = !CLOUD && !local.get('pin', null);
-  app.innerHTML = `<form class="panel" id="lg" style="max-width:460px;margin:30px auto" autocomplete="off"><h2>🔒 Teacher access</h2>
-    <p class="muted" style="margin:6px 0 14px">${CLOUD ? 'Enter the teacher password set in your Apps Script.' : first ? 'Create a teacher PIN for this device (at least 4 characters). You will need it every time you open the dashboard.' : 'Enter your teacher PIN.'}</p>
-    <label class="f">${CLOUD ? 'Password' : 'PIN'}<input type="password" id="pw" required minlength="4" autocomplete="current-password"></label>
-    ${first ? '<label class="f" style="margin-top:8px">Type it again<input type="password" id="pw2" required minlength="4"></label>' : ''}
-    <div class="row" style="margin-top:14px"><button class="btn">${first ? 'Create PIN' : 'Log in'}</button></div>
-    ${CLOUD ? '' : '<p class="small muted" style="margin-top:12px">Note: in local mode the PIN only protects this browser. For real sign-in across devices, turn on cloud mode (see the setup guide).</p>'}</form>`;
+  app.innerHTML = `<form class="panel" id="lg" style="max-width:460px;margin:30px auto" autocomplete="off"><h2>🔒 Teacher log in</h2>
+    <p class="muted" style="margin:6px 0 14px">Enter the teacher password you put in your Google Sheet’s code.</p>
+    <label class="f">Password<input type="password" id="pw" required autocomplete="current-password"></label>
+    <div class="row" style="margin-top:14px"><button class="btn">Log in</button><button type="button" class="btn sec" id="chg">Use a different Google Sheet</button></div></form>`;
   $('#lg').onsubmit = async e => {
-    e.preventDefault(); const pw = $('#pw').value;
-    if (first && pw !== $('#pw2').value) { toast('The PINs do not match.', 'bad'); return; }
-    try { const r = await DB.login(pw); toast(r === 'created' ? '✅ PIN created!' : '✅ Welcome, teacher!', 'good'); teacher(); }
-    catch (err) { toast('⚠️ ' + esc(err.message), 'bad'); $('#pw').select(); }
+    e.preventDefault();
+    try { await DB.login($('#pw').value, local.get('teacherApi', '')); toast('✅ Welcome, teacher!', 'good'); teacher(); }
+    catch (err) { toast('⚠️ ' + esc(err.message), 'bad', 3000); $('#pw').select(); }
   };
+  $('#chg').onclick = async () => { if (await confirmBox('Connect a different Sheet?', 'This device will forget the current Sheet. Your quizzes stay safe inside that Sheet.', 'Continue')) { local.set('teacherApi', ''); sess.set('setupStep', 1); teacherSetup(); } };
 }
 
 /* ---------- Quizzes tab ---------- */
 async function tabQuizzes(box) {
   const list = await DB.quizzes(true);
-  const own = list.filter(q => q.source === 'local' || q.source === 'cloud');
   box.innerHTML = `<div class="panel"><div class="row"><h3 class="grow" style="margin:0">All quizzes (${list.length})</h3>
       <button class="btn good" id="newQ">➕ New quiz</button><label class="btn sec">📥 Import<input type="file" id="imp" accept=".json,application/json" hidden></label>
-      ${CLOUD ? '' : `<button class="btn yel" id="expAll" ${own.length ? '' : 'disabled'}>🌐 Export for website</button>`}</div>
-    ${CLOUD ? '' : '<p class="small muted" style="margin-top:8px">🌐 <b>Export for website</b> downloads <code>quizzes.json</code>. Upload it next to <code>quiz.html</code> in your GitHub repo so every student device sees your published quizzes.</p>'}
+</div>
+    <p class="small muted" style="margin-top:8px">1️⃣ Create a quiz → 2️⃣ <b>Publish</b> → 3️⃣ press <b>🔗 Student link</b> and send it to your class. Results appear in the <b>Results</b> tab here and in your Google Sheet.</p>
+    ${list.length ? '' : '<div class="empty">You have no quizzes yet. Press <b>➕ New quiz</b> to make your first one!</div>'}
     <div class="tbl-wrap" style="margin-top:12px"><table class="t"><tr><th>Title</th><th>Subject</th><th>Grade</th><th>Qs</th><th>Status</th><th>Updated</th><th>Actions</th></tr>
-    ${list.map(q => { const ro = q.source === 'sample' || q.source === 'file'; return `<tr><td><b>${esc(q.title)}</b><div class="small muted">${esc(q.topic || '')} · ${esc(q.difficulty)}</div></td><td>${esc(q.subject)}</td><td>${q.grade}</td><td>${q.questions.length}${q.settings?.draw ? ` <span class="small muted">(draws ${q.settings.draw})</span>` : ''}</td>
-      <td>${q.source === 'sample' ? '<span class="pill samp">Sample</span>' : q.source === 'file' ? '<span class="pill samp">Website file</span>' : q.published ? '<span class="pill pub">Published</span>' : '<span class="pill draft">Draft</span>'}</td><td class="small">${q.updatedAt ? fmtDate(q.updatedAt) : '—'}</td>
+    ${list.map(q => { const ro = false; return `<tr><td><b>${esc(q.title)}</b><div class="small muted">${esc(q.topic || '')} · ${esc(q.difficulty)}</div></td><td>${esc(q.subject)}</td><td>${q.grade}</td><td>${q.questions.length}${q.settings?.draw ? ` <span class="small muted">(draws ${q.settings.draw})</span>` : ''}</td>
+      <td>${q.published ? '<span class="pill pub">Published</span>' : '<span class="pill draft">Draft</span>'}</td><td class="small">${q.updatedAt ? fmtDate(q.updatedAt) : '—'}</td>
       <td><div class="row" style="gap:4px">${ro ? '' : `<a class="btn sm" href="#/edit/${encodeURIComponent(q.id)}">✏️ Edit</a><button class="btn sm ${q.published ? 'sec' : 'good'}" data-pub="${esc(q.id)}">${q.published ? '⏸ Unpublish' : '🚀 Publish'}</button>`}
-        <a class="btn sm sec" href="#/preview/${encodeURIComponent(q.id)}">👁 Preview</a><button class="btn sm sec" data-dup="${esc(q.id)}">📄 ${ro ? 'Copy to edit' : 'Duplicate'}</button><button class="btn sm sec" data-res="${esc(q.id)}">📊</button>
+        ${q.published ? `<button class="btn sm yel" data-link="${esc(q.id)}">🔗 Student link</button>` : ''}<a class="btn sm sec" href="#/preview/${encodeURIComponent(q.id)}">👁 Preview</a><button class="btn sm sec" data-dup="${esc(q.id)}">📄 ${ro ? 'Copy to edit' : 'Duplicate'}</button><button class="btn sm sec" data-res="${esc(q.id)}">📊</button>
         <button class="btn sm sec" data-exp="${esc(q.id)}" title="Download">⬇️</button>${ro ? '' : `<button class="btn sm bad" data-del="${esc(q.id)}">🗑</button>`}</div></td></tr>`; }).join('')}</table></div></div>`;
   const find = id => list.find(q => q.id === id);
   $('#newQ').onclick = () => { sess.set('draft', null); location.hash = '#/edit/new'; };
@@ -805,7 +896,7 @@ async function tabQuizzes(box) {
   $$('[data-del]').forEach(b => b.onclick = async () => { const q = find(b.dataset.del); if (await confirmBox('Delete quiz?', `“${esc(q.title)}” will be removed permanently. Student records are kept.`, 'Delete', true)) { try { await DB.deleteQuiz(q.id); toast('🗑 Quiz deleted.'); teacher(); } catch (e) { toast('⚠️ ' + esc(e.message), 'bad'); } } });
   $$('[data-res]').forEach(b => b.onclick = () => { sess.set('rf', { quiz: b.dataset.res }); sess.set('ttab', 'results'); teacher(); });
   $$('[data-exp]').forEach(b => b.onclick = () => { const q = { ...find(b.dataset.exp) }; delete q.source; download(q.title.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '.json', JSON.stringify(q, null, 1), 'application/json'); });
-  const ea = $('#expAll'); if (ea) ea.onclick = () => { const pub = own.filter(q => q.published).map(q => { const c = { ...q }; delete c.source; return c; }); if (!pub.length) { toast('Publish at least one quiz first.', 'bad'); return; } download('quizzes.json', JSON.stringify({ exported: new Date().toISOString(), quizzes: pub }), 'application/json'); toast(`⬇️ quizzes.json with ${pub.length} published quiz(zes).`, 'good', 3000); };
+  $$('[data-link]').forEach(b => b.onclick = () => showLink(find(b.dataset.link)));
   $('#imp').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     try {
@@ -816,6 +907,14 @@ async function tabQuizzes(box) {
   };
 }
 
+function showLink(q) {
+  const link = studentLink(q.id);
+  const m = modal(`<h3>🔗 Student link</h3><p class="muted" style="margin:6px 0 10px">Send this link to your students for <b>${esc(q.title)}</b>. Their results go straight to your Google Sheet.</p>
+    <textarea id="lnk" readonly style="min-height:90px;font-size:.85rem">${esc(link)}</textarea>
+    <div class="row" style="margin-top:12px"><button class="btn good" id="cpl">📋 Copy link</button><a class="btn sec" href="${esc(link)}" target="_blank" rel="noopener">Open</a><button class="btn sec" id="cfNo">Close</button></div>`);
+  $('#cpl', m).onclick = async () => { try { await navigator.clipboard.writeText(link); } catch (e) { $('#lnk', m).select(); document.execCommand('copy'); } toast('📋 Link copied!', 'good'); };
+  $('#cfNo', m).onclick = closeModal;
+}
 /* ---------- Results tab ---------- */
 async function tabResults(box) {
   const all = (await DB.attempts()).filter(a => !a.preview);
@@ -958,7 +1057,7 @@ async function editor(id) {
   let q = sess.get('draft', null);
   if (!q || q.id !== id && !(id === 'new' && q.isNew)) {
     if (id === 'new') q = { id: uid('q'), isNew: true, title: '', description: '', subject: 'Mathematics', grade: 1, topic: '', difficulty: 'Easy', timeLimit: 0, published: false, createdAt: Date.now(), settings: { shuffleQ: false, shuffleC: true, draw: 0, reveal: 'after', challenge: true }, questions: [blankQ('mc')] };
-    else { const f = (await DB.quizzes(true)).find(x => x.id === id); if (!f) { app.innerHTML = '<div class="panel empty">Quiz not found.<br><br><a class="btn" href="#/teacher">Back</a></div>'; return; } if (f.source === 'sample' || f.source === 'file') { app.innerHTML = '<div class="panel empty">Sample quizzes can’t be edited. Use “Copy to edit” in the dashboard.<br><br><a class="btn" href="#/teacher">Back</a></div>'; return; } q = JSON.parse(JSON.stringify(f)); delete q.source; }
+    else { const f = (await DB.quizzes(true)).find(x => x.id === id); if (!f) { app.innerHTML = '<div class="panel empty">Quiz not found.<br><br><a class="btn" href="#/teacher">Back</a></div>'; return; } q = JSON.parse(JSON.stringify(f)); delete q.source; }
   }
   q.settings = Object.assign({ shuffleQ: false, shuffleC: true, draw: 0, reveal: 'after', challenge: true }, q.settings);
   let dirty = false, open = sess.get('openQ', 0);
@@ -1061,7 +1160,7 @@ async function editor(id) {
     const out = { ...q, published: publish ? true : q.published && !errs.length }; delete out.isNew;
     if (!publish && q.published && errs.length) out.published = false;
     $$('#saveD,#pubQ').forEach(b => b.disabled = true);
-    try { await DB.saveQuiz(out); dirty = false; window.onbeforeunload = null; q = out; sess.set('draft', null); toast(publish ? '🚀 Quiz published!' : '💾 Draft saved.', 'good'); if (publish) location.hash = '#/teacher'; else { history.replaceState(null, '', '#/edit/' + q.id); render(); showErrs(errs.length ? ['(Draft saved, but fix these before publishing:)', ...errs] : []); } }
+    try { await DB.saveQuiz(out); dirty = false; window.onbeforeunload = null; q = out; sess.set('draft', null); toast(publish ? '🚀 Quiz published!' : '💾 Draft saved.', 'good'); if (publish) { location.hash = '#/teacher'; setTimeout(() => showLink(out), 700); } else { history.replaceState(null, '', '#/edit/' + q.id); render(); showErrs(errs.length ? ['(Draft saved, but fix these before publishing:)', ...errs] : []); } }
     catch (e) { toast('⚠️ ' + esc(e.message), 'bad', 3500); $$('#saveD,#pubQ').forEach(b => b.disabled = false); }
   }
   render();
