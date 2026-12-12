@@ -79,6 +79,9 @@
   @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
 </style>
 <link rel="stylesheet" href="classroom.css?v=20261212">
+<link rel="stylesheet" href="language.css">
+<script defer src="tagalog.js"></script>
+<script defer src="language.js"></script>
 </head>
 <body>
 <header>
@@ -571,7 +574,7 @@ function render() {
 function choose(btn, t) {
   if (answered) return; answered = true; clearInterval(timer);
   const q = qs[idx], ok = t === q.ans;
-  $("opts").querySelectorAll(".opt").forEach(b => { b.disabled = true; if (b.lastChild.textContent === q.ans) b.classList.add("right"); });
+  $("opts").querySelectorAll(".opt").forEach((b,i) => { b.disabled = true; if (q.options[i] === q.ans) b.classList.add("right"); });
   if (btn && !ok) btn.classList.add("wrong");
   if (ok) { pts++; streak++; best = Math.max(best, streak); good(); burst(btn); } else { streak = 0; bad(); }
   $("pts").textContent = pts; $("streak").textContent = streak;

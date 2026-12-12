@@ -1,0 +1,3 @@
+.language-bar{position:relative;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.4rem;background:#eff4ff;color:#20355c;padding:.35rem clamp(.7rem,4vw,3rem);font:600 .85rem/1.4 system-ui,sans-serif}
+.language-bar select,.language-bar button{font:inherit;border:1px solid #8798b9;border-radius:.45rem;background:white;color:#20355c;padding:.3rem .45rem}
+.language-bar [role=status]:empty,.language-bar [hidden]{display:none}
