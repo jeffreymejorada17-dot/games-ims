@@ -1,0 +1,82 @@
+@media (max-width: 52rem) {
+    header.page-nav {
+        display: grid;
+        gap: .6rem;
+        justify-content: stretch;
+        padding: 1rem clamp(1rem, 4vw, 2rem);
+    }
+
+    .page-nav nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .35rem;
+    }
+
+    header.page-nav nav a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        max-width: 100%;
+        margin: 0;
+        padding: .4rem .75rem;
+        border-radius: .6rem;
+        background: rgb(255 255 255 / 12%);
+        line-height: 1.25;
+        text-align: center;
+    }
+}
+
+@media (max-width: 40rem) {
+    .home-page .hero {
+        padding: 2.5rem 1rem;
+    }
+
+    .home-page .hero h2 {
+        font-size: clamp(1.8rem, 7vw, 2.5rem);
+    }
+
+    .home-page .games {
+        padding: 2rem 1rem;
+    }
+
+    .home-page .game-container {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: 1rem;
+    }
+
+    header.game-header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: .5rem;
+        padding: .75rem 1rem;
+    }
+
+    .game-header > a {
+        justify-self: start;
+    }
+
+    .game-header > h1 {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .game-header > button {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .settings .seg {
+        flex-wrap: wrap;
+        max-width: 100%;
+    }
+
+    .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filters > *, .filters select, .lesson-card fieldset {
+        min-width: 0;
+    }
+}
