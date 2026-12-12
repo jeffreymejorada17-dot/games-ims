@@ -363,7 +363,8 @@ const G = {
         `The roots are ${neg(r1)} and ${neg(r2)}. The parabola opens upward, so it is ${s === "<" ? "below 0 between the roots" : "above 0 outside the roots"}.`);
     },
     () => {
-      const items = [["x is at least 5", "x ≥ 5"], ["x is at most 5", "x ≤ 5"], ["x is more than 5", "x > 5"], ["x is less than 5", "x < 5"]];
+      const n = rnd(1, 99);
+      const items = [[`x is at least ${n}`, `x ≥ ${n}`], [`x is at most ${n}`, `x ≤ ${n}`], [`x is more than ${n}`, `x > ${n}`], [`x is less than ${n}`, `x < ${n}`]];
       const [w, a] = pick(items);
       return Q(`Which inequality means “${w}”?`, a, items.map(i => i[1]).filter(x => x !== a), `“At least” means ≥, “at most” means ≤, “more than” means >, “less than” means <.`);
     },
@@ -479,13 +480,29 @@ const SUBJECTS = [
   {id: "problems", ic: "💡", name: "Routine & Non-routine Problems", wk: "Week 10"},
   {id: "mixed", ic: "🎲", name: "Mixed (all subjects)", wk: "Weeks 1–10"},
 ];
-function makeQuestion(id) {
-  const sid = id === "mixed" ? pick(SUBJECTS.slice(0, 9)).id : id;
-  for (let i = 0; i < 20; i++) {
-    try { const q = pick(G[sid])(); if (q.options.length === 4 && q.options.includes(q.ans)) { q.sid = sid; return q; } } catch (e) { console.warn(e); }
+function buildQuiz(id, count, recent = []) {
+  const subjects = id === "mixed" ? Object.keys(G) : [id];
+  const decks = new Map();
+  const used = new Set(recent);
+  const questions = [];
+  while (questions.length < count) {
+    for (const sid of shuffle(subjects)) {
+      if (!decks.get(sid)?.length) decks.set(sid, shuffle(G[sid]));
+      const generate = decks.get(sid).pop();
+      // A template with only a few possible prompts can run out before the others.
+      for (let attempt = 0; attempt < 12; attempt++) {
+        const q = generate();
+        if (used.has(q.q) || q.options.length !== 4 || !q.options.includes(q.ans)) continue;
+        questions.push({...q, sid});
+        used.add(q.q);
+        break;
+      }
+      if (questions.length === count) break;
+    }
   }
-  return makeQuestion("real");
+  return questions;
 }
+function makeQuestion(id) { return buildQuiz(id, 1)[0]; }
 window.__mc = {makeQuestion, SUBJECTS};
 
 // ================================================================ sound
@@ -522,8 +539,10 @@ function show(id) { ["start", "quiz", "result"].forEach(s => $(s).classList.togg
 
 function start() {
   if (practiceMode) N = 3;
-  qs = []; const seen = new Set();
-  while (qs.length < N) { const q = makeQuestion(subject); if (!seen.has(q.q) || seen.size > 200) { seen.add(q.q); qs.push(q); } }
+  const historyKey = "math.recentQuestions";
+  const recent = JSON.parse(sessionStorage.getItem(historyKey) || "[]");
+  qs = buildQuiz(subject, N, recent);
+  sessionStorage.setItem(historyKey, JSON.stringify(recent.concat(qs.map(q => q.q)).slice(-80)));
   idx = 0; pts = 0; streak = 0; best = 0; log = [];
   $("pts").textContent = 0; $("streak").textContent = 0;
   show("quiz"); render();
