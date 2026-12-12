@@ -57,8 +57,7 @@
   .btn-next{background:var(--navy);color:#fff;display:none}
   .btn-hint{background:rgba(255,255,255,.25);color:#fff}
   #feedback{font-size:18px;font-weight:700;min-height:26px;margin-top:8px}
-  .tools .tabs button{border:none;border-radius:12px 12px 0 0;padding:9px 16px;font-weight:700;font-size:15px;cursor:pointer;background:#eef1f8;color:var(--muted)}
-  .tools .tabs button.on{background:var(--cream);color:var(--navy)}
+  .tools h2{font-size:18px;margin:0 0 8px;color:var(--navy)}
   .toolbody{background:var(--cream);border-radius:0 16px 16px 16px;padding:12px}
   canvas.tool{width:100%;display:block;touch-action:none;border-radius:12px}
   .toolinfo{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:8px;font-weight:700}
@@ -112,20 +111,13 @@
     </div>
 
     <div class="card tools">
-      <div class="tabs"><button id="tabTray" class="on">Counting tray</button><button id="tabArr">Break-apart array</button></div>
+      <h2>Counting tray</h2>
       <div class="toolbody">
         <div id="trayBox">
           <canvas class="tool" id="tray"></canvas>
           <div class="toolinfo">
             <span>Caps: <span id="capCount">0</span> <span class="muted">· drag caps from the pile, or tap a circle</span></span>
             <span><button id="showMe">Show me</button> <button id="clearTray">Clear</button></span>
-          </div>
-        </div>
-        <div id="arrBox" style="display:none">
-          <canvas class="tool" id="arr"></canvas>
-          <div class="toolinfo">
-            <span id="arrText">Tap between two columns to break the array apart.</span>
-            <span><button id="showProd">Show products</button> <button id="clearArr">Reset</button></span>
           </div>
         </div>
       </div>
@@ -137,8 +129,8 @@
         <ol>
           <li>Choose <b>Grade 2 (blue)</b>, <b>Grade 3 (orange)</b>, or <b>Take turns</b>.</li>
           <li>Press <b>Release the ball</b> and watch where it lands.</li>
-          <li>Every pocket has a blue card and an orange card. Solve the card in <b>your</b> color.</li>
-          <li>Need help? Grade 2: build equal groups on the <b>counting tray</b> (4 × 3 = 4 circles with 3 caps each). Grade 3: <b>break apart</b> the array into two easier facts.</li>
+          <li>When the ball lands, the pocket reveals your multiplication card.</li>
+          <li>Use the <b>counting tray</b> to build equal groups. For 4 × 3, put 3 caps in each of 4 circles.</li>
           <li>Type your answer and press <b>Check</b>. Each correct answer earns 1 point!</li>
         </ol>
       </details>
@@ -248,6 +240,28 @@ function star(x, y, r, col) {
     cx.lineTo((x + Math.cos(a) * rad) * K, (y + Math.sin(a) * rad) * K); }
   cx.closePath(); cx.fillStyle = col; cx.fill();
 }
+function drawCardCover(x0, grade) {
+  const x = x0 + .35, y = POCKET_TOP + 2.3, w = PW - .7, h = 10.8;
+  const mid = x + w / 2;
+  cx.save();
+  rr(x*K, y*K, w*K, h*K, .65*K);
+  cx.fillStyle = "#132855"; cx.fill(); cx.clip();
+  cx.strokeStyle = "#203864"; cx.lineWidth = .55*K;
+  for (let offset = -h; offset < w; offset += 2.2) {
+    cx.beginPath(); cx.moveTo((x+offset)*K, (y+h)*K);
+    cx.lineTo((x+offset+h)*K, y*K); cx.stroke();
+  }
+  star(mid, y+1.55, .7, "#ffd056");
+  text("MULTIPLICATION", mid, y+3.3, .78, "#ffd056");
+  text("PINBALL", mid, y+5.0, 1.4, "#fff");
+  text("CHALLENGE", mid, y+6.55, 1.02, "#fff");
+  cx.fillStyle = grade === 2 ? BLUE : ORANGE;
+  cx.fillRect(x*K, (y+h-2.45)*K, w*K, 2.45*K);
+  text("GRADE " + grade, mid, y+h-1.2, 1.3, "#fff");
+  rr(x*K, y*K, w*K, h*K, .65*K);
+  cx.strokeStyle = "#f5c84c"; cx.lineWidth = .34*K; cx.stroke();
+  cx.restore();
+}
 let glowT = 0;
 function drawBoard() {
   const W = cv.width, H = cv.height;
@@ -285,22 +299,17 @@ function drawBoard() {
     const x0 = px0(k);
     cx.fillStyle = "#fffafc"; cx.fillRect(x0*K, POCKET_TOP*K, PW*K, (PLAY_END-POCKET_TOP)*K);
     text(String(k+1), x0 + PW/2, POCKET_TOP + 1.2, 1.1, NAVY);
-    const p = pockets[k], g = curGrade();
-    const card = (q, col, y, faded, glow) => {
-      cx.globalAlpha = faded ? 0.38 : 1;
-      rr((x0+.35)*K, y*K, (PW-.7)*K, 5.6*K, .6*K); cx.fillStyle = col; cx.fill();
-      if (glow) { cx.lineWidth = .5*K; cx.strokeStyle = "#ffe14d"; cx.stroke(); }
-      text(`${q.a} × ${q.b}`, x0 + PW/2, y + 2.3, q.a >= 10 ? 1.45 : 1.65, "#fff");
-      cx.fillStyle = "#fff"; cx.fillRect((x0+1.6)*K, (y+4.4)*K, (PW-3.2)*K, .18*K);
-      cx.globalAlpha = 1;
-    };
-    const hit = (state === "question" || state === "done") && landed === k;
-    card(p.orange, ORANGE, POCKET_TOP + 2.3, g !== 3, hit && g === 3);
-    card(p.blue, BLUE, POCKET_TOP + 7.9, g !== 2, hit && g === 2);
-    if (hit) {
+    if (landed === k && (state === "question" || state === "done")) {
+      const y = POCKET_TOP + 2.3;
+      rr((x0+.35)*K, y*K, (PW-.7)*K, 5.6*K, .6*K);
+      cx.fillStyle = current.grade === 2 ? BLUE : ORANGE;
+      cx.fill();
+      text(`${current.a} × ${current.b}`, x0 + PW/2, y + 2.8, current.a >= 10 ? 1.45 : 1.65, "#fff");
       const a = 0.5 + 0.5 * Math.sin(glowT * 6);
       cx.lineWidth = .45*K; cx.strokeStyle = `rgba(255,214,40,${0.5 + 0.5*a})`;
       cx.strokeRect((x0+.2)*K, (POCKET_TOP+.2)*K, (PW-.4)*K, (PLAY_END-POCKET_TOP-.4)*K);
+    } else {
+      drawCardCover(x0, curGrade());
     }
   }
   for (let k = 0; k < 5; k++) { const x = px0(k) + PW; cx.fillStyle = "#fff"; cx.fillRect(x*K, POCKET_TOP*K, DIV_T*K, (PLAY_END-POCKET_TOP)*K);
@@ -358,7 +367,7 @@ $("gradeSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
   if (state !== "ready") return;
   mode = b.dataset.g;
   $("gradeSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-  updateTurnTag(); setTab(curGrade() === 2 ? "tray" : "arr");
+  updateTurnTag();
 });
 function setSegLock(lock) { $("gradeSeg").querySelectorAll("button").forEach(b => b.disabled = lock); }
 
@@ -377,8 +386,7 @@ function land(k) {
   $("qtext").textContent = `${current.a} × ${current.b}`;
   ans.value = ""; fb.textContent = ""; ans.disabled = false;
   $("check").style.display = ""; $("hint").style.display = ""; $("next").style.display = "none";
-  clearTray(); arrSplit = 0; showProducts = false; drawArr();
-  setTab(g === 2 ? "tray" : "arr");
+  clearTray();
   setTimeout(() => ans.focus({preventScroll: true}), 350);
   qcard.scrollIntoView({behavior: "smooth", block: "nearest"});
 }
@@ -393,7 +401,7 @@ function check() {
     sfx.good(); burst(); finish();
   } else {
     tries++; sfx.bad();
-    if (tries < 2) { fb.textContent = "❌ Not yet. Try again! " + hintText(); openHelp(); ans.select(); }
+    if (tries < 2) { fb.textContent = "❌ Not yet. Try again! " + hintText(); ans.select(); }
     else { fb.textContent = `The answer is ${prod}. ${explain()}`; finish(); }
   }
 }
@@ -408,10 +416,6 @@ function explain() {
   if (current.grade === 2) return `${a} groups of ${b}: ${Array(a).fill(b).join(" + ")} = ${a*b}.`;
   const s = b > 5 ? 5 : Math.ceil(b / 2);
   return `(${a} × ${s}) + (${a} × ${b - s}) = ${a*s} + ${a*(b-s)} = ${a*b}.`;
-}
-function openHelp() {
-  if (current.grade === 2) setTab("tray");
-  else { setTab("arr"); if (!arrSplit) { arrSplit = current.b > 5 ? 5 : Math.ceil(current.b / 2); drawArr(); } }
 }
 function finish() {
   completed[curGrade()]++;
@@ -436,14 +440,14 @@ $("finishGame").onclick = () => {
   window.scrollTo(0, 0);
 };
 ans.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
-$("hint").onclick = () => { fb.textContent = "💡 " + hintText(); openHelp(); };
+$("hint").onclick = () => { fb.textContent = "💡 " + hintText(); };
 $("next").onclick = () => {
   refreshPocket(landed);
   landed = -1; current = null; state = "ready";
   ball = {x: START[0], y: START[1], vx: 0, vy: 0}; gate = 0;
   qcard.className = "qcard"; relBtn.disabled = false; setSegLock(false);
   if (mode === "t") turnGrade = turnGrade === 2 ? 3 : 2;
-  updateTurnTag(); setTab(curGrade() === 2 ? "tray" : "arr"); clearTray(); arrSplit = 0; showProducts = false; drawArr();
+  updateTurnTag(); clearTray();
   relBtn.focus({preventScroll: true});
 };
 function burst() {
@@ -458,14 +462,6 @@ function burst() {
   }
 }
 
-// ---------------------------------------------------------------- tabs
-function setTab(t) {
-  $("tabTray").classList.toggle("on", t === "tray"); $("tabArr").classList.toggle("on", t === "arr");
-  $("trayBox").style.display = t === "tray" ? "" : "none"; $("arrBox").style.display = t === "arr" ? "" : "none";
-  requestAnimationFrame(() => { sizeTools(); drawTray(); drawArr(); });
-}
-$("tabTray").onclick = () => setTab("tray"); $("tabArr").onclick = () => setTab("arr");
-
 // ---------------------------------------------------------------- counting tray (10 circles)
 const tc = $("tray"), tx = tc.getContext("2d");
 let trayCaps = new Array(10).fill(0), drag = null, TS = 1;
@@ -473,10 +469,8 @@ const TW = 1000, TH = 560;
 function circ(i) { const r = Math.floor(i / 5), c = i % 5; return {x: 100 + c * 200, y: 110 + r * 210, R: 88}; }
 const PILE = {x: 500, y: 500};
 function sizeTools() {
-  const w = tc.clientWidth || (ac.clientWidth) || 500, d = Math.min(window.devicePixelRatio || 1, 2);
+  const w = tc.clientWidth || 500, d = Math.min(window.devicePixelRatio || 1, 2);
   if (w > 0) { tc.width = TW * d * w / TW; tc.height = TH * d * w / TW; tc.style.height = (w * TH / TW) + "px"; TS = tc.width / TW; }
-  const w2 = ac.clientWidth;
-  if (w2 > 0) { ac.width = w2 * d; ac.height = w2 * 0.6 * d; ac.style.height = (w2 * 0.6) + "px"; }
 }
 function capAt(x, y, r) {
   tx.fillStyle = "rgba(0,0,0,.18)"; tx.beginPath(); tx.arc((x+2)*TS, (y+3)*TS, r*TS, 0, 7); tx.fill();
@@ -498,7 +492,7 @@ function drawTray() {
   if (!tc.width) return;
   tx.clearRect(0, 0, tc.width, tc.height);
   tx.fillStyle = "#fff6de"; tx.fillRect(0, 0, tc.width, tc.height);
-  const need = current && current.grade === 2 && (state === "question" || state === "done") ? current.a : 0;
+  const need = current && (state === "question" || state === "done") ? current.a : 0;
   for (let i = 0; i < 10; i++) {
     const c = circ(i), col = i % 2 ? ORANGE : BLUE;
     tx.fillStyle = "#fff"; tx.beginPath(); tx.arc(c.x*TS, c.y*TS, c.R*TS, 0, 7); tx.fill();
@@ -545,64 +539,19 @@ tc.addEventListener("pointerup", e => {
   else if (drag.moved && ci >= 0 && trayCaps[ci] < 10) { trayCaps[ci]++; sfx.cap(); }
   drag = null; drawTray();
 });
-function clearTray() { trayCaps = new Array(10).fill(0); drawTray(); }
+let trayAnimation;
+function clearTray() { clearInterval(trayAnimation); trayCaps.fill(0); drawTray(); }
 $("clearTray").onclick = clearTray;
 $("showMe").onclick = () => {
   if (!current) { fb.textContent = ""; return; }
   clearTray();
   const {a, b} = current, n = Math.min(a, 10);
   let i = 0;
-  const t = setInterval(() => {
-    const k = Math.floor(i / b); if (k >= n) { clearInterval(t); return; }
+  trayAnimation = setInterval(() => {
+    const k = Math.floor(i / b); if (k >= n) { clearInterval(trayAnimation); return; }
     trayCaps[k]++; sfx.cap(); drawTray(); i++;
   }, 110);
 };
-
-// ---------------------------------------------------------------- break-apart array
-const ac = $("arr"), ax = ac.getContext("2d");
-let arrSplit = 0, showProducts = false;
-function arrGeom() {
-  const q = current || {a: 7, b: 8}, W = ac.width, H = ac.height;
-  const top = H * 0.16, left = W * 0.12, gap = W * 0.05;
-  const cell = Math.min((W - left - W * 0.05 - gap) / q.b, (H - top - H * 0.08) / q.a);
-  return {q, top, left, gap, cell};
-}
-function drawArr() {
-  if (!ac.width) return;
-  const W = ac.width, H = ac.height, {q, top, left, gap, cell} = arrGeom();
-  ax.clearRect(0, 0, W, H); ax.fillStyle = "#fff6de"; ax.fillRect(0, 0, W, H);
-  const s = arrSplit;
-  for (let r = 0; r < q.a; r++) for (let c = 0; c < q.b; c++) {
-    const xx = left + c * cell + (s && c >= s ? gap : 0) + cell / 2, yy = top + r * cell + cell / 2;
-    ax.fillStyle = !s ? NAVY : c < s ? BLUE : ORANGE;
-    ax.beginPath(); ax.arc(xx, yy, cell * 0.33, 0, 7); ax.fill();
-  }
-  ax.textAlign = "center"; ax.textBaseline = "middle";
-  const f = Math.max(13, W * 0.035);
-  ax.font = `800 ${f}px "Segoe UI",Arial`;
-  ax.fillStyle = NAVY; ax.save(); ax.translate(left * 0.45, top + q.a * cell / 2); ax.rotate(-Math.PI / 2);
-  ax.fillText(`${q.a} rows`, 0, 0); ax.restore();
-  if (!s) { ax.fillText(`${q.a} × ${q.b}`, left + q.b * cell / 2, top * 0.5); $("arrText").textContent = "Tap between two columns to break the array apart."; return; }
-  const lw = s * cell, rx = left + lw + gap;
-  ax.fillStyle = BLUE; ax.fillText(`${q.a} × ${s}` + (showProducts ? ` = ${q.a * s}` : ""), left + lw / 2, top * 0.5);
-  ax.fillStyle = ORANGE; ax.fillText(`${q.a} × ${q.b - s}` + (showProducts ? ` = ${q.a * (q.b - s)}` : ""), rx + (q.b - s) * cell / 2, top * 0.5);
-  ax.strokeStyle = "#e23c96"; ax.lineWidth = 3; ax.setLineDash([8, 6]);
-  ax.beginPath(); ax.moveTo(left + lw + gap / 2, top - 6); ax.lineTo(left + lw + gap / 2, top + q.a * cell + 6); ax.stroke(); ax.setLineDash([]);
-  $("arrText").textContent = showProducts
-    ? `${q.a} × ${q.b} = ${q.a * s} + ${q.a * (q.b - s)} = ?  Add the two parts!`
-    : `${q.a} × ${q.b} = (${q.a} × ${s}) + (${q.a} × ${q.b - s})`;
-}
-ac.addEventListener("pointerdown", e => {
-  const b = ac.getBoundingClientRect(), d = ac.width / b.width;
-  const x = (e.clientX - b.left) * d, {q, left, cell} = arrGeom();
-  let c = Math.round((x - left) / cell);
-  if (arrSplit && x > left + arrSplit * cell) c = Math.round((x - left - arrGeom().gap) / cell);
-  c = Math.max(1, Math.min(q.b - 1, c));
-  if (q.b < 2) return;
-  arrSplit = c; showProducts = false; drawArr(); sfx.cap();
-});
-$("showProd").onclick = () => { if (!arrSplit) { const q = arrGeom().q; arrSplit = q.b > 5 ? 5 : Math.ceil(q.b / 2); } showProducts = true; drawArr(); };
-$("clearArr").onclick = () => { arrSplit = 0; showProducts = false; drawArr(); };
 
 // ---------------------------------------------------------------- main loop
 let lastT = performance.now();
@@ -630,9 +579,9 @@ function frame(now) {
   drawBoard();
   requestAnimationFrame(frame);
 }
-function resize() { sizeBoard(); sizeTools(); drawTray(); drawArr(); }
+function resize() { sizeBoard(); sizeTools(); drawTray(); }
 window.addEventListener("resize", resize);
-resize(); updateTurnTag(); setTab("tray");
+resize(); updateTurnTag();
 if (!practiceMode) {
   const pair = players.length === 2;
   $("gradeSeg").querySelectorAll("button").forEach(button => {
