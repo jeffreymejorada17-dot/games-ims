@@ -308,6 +308,11 @@ body.touch .touchpad.auto{display:flex!important}
     </form>
     <div class="who-on" id="whoOn" hidden></div>
   </section>
+  <section aria-label="Shared grade points">
+    <h2 id="gradeHeading"></h2>
+    <p id="gradeSync" role="status">Loading shared totals…</p>
+    <button class="btn ghost" id="retryRounds" hidden>Retry unsaved rounds</button>
+  </section>
   <section class="cards" id="cards"></section>
 </main>
 
@@ -317,6 +322,7 @@ body.touch .touchpad.auto{display:flex!important}
     <div class="ttl" id="gTitle"></div>
     <span class="chip">Grade <b id="hGrade"></b></span>
     <span class="chip">⭐ <b id="hScore">0</b></span>
+    <span class="chip" id="sharedGamePoints"></span>
     <span id="hudExtra"></span>
     <button class="btn ghost" id="restartBtn" title="Restart">↺</button>
     <button class="btn ghost" id="helpBtn" title="How to play">❓</button>
@@ -326,6 +332,7 @@ body.touch .touchpad.auto{display:flex!important}
 </section>
 <div class="overlay" id="ov" hidden><div class="ov-card" id="ovCard"></div></div>
 <div id="toasts" aria-live="polite"></div>
+<script src="scores-config.js"></script>
 <script>
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); return this; };
 /* ================= CORE ENGINE ================= */
@@ -519,7 +526,12 @@ function makeCtx(game) {
         ${ach.length ? `<div class="ach">${ach.map(a => `<span>${a}</span>`).join('')}</div>` : ''}
         <div class="save-st" id="saveSt"></div>
         <div class="row"><button class="btn go" id="again">↺ Play again</button><button class="btn ghost" id="toHub">Other games</button></div>`);
-      saveResult(card.querySelector('#saveSt'), game, stars, score);
+      const note = card.querySelector('#saveSt');
+      if (practiceMode) note.textContent = 'Practice round: points stay on this device.';
+      else {
+        note.textContent = 'Saving grade points...';
+        submitRound(ctx.grade, game.id, score, note);
+      }
       card.querySelector('#again').onclick = () => { closeModal(); runGame(game, false); };
       card.querySelector('#toHub').onclick = () => { closeModal(); showHub(); };
     }
@@ -549,6 +561,7 @@ function runGame(game, withIntro = true) {
   $('#gTitle').textContent = game.emoji + ' ' + game.name;
   $('#hGrade').textContent = App.grade; $('#hScore').textContent = 0;
   document.body.style.background = game.bg || '';
+  displayTotals(); refreshTotals();
   const ctx = makeCtx(game); App.ctx = ctx;
   const go = () => { try { game.start(ctx); } catch (e) { console.error(e); toast('Oops, something went wrong. Restarting…', 'bad'); } };
   if (withIntro) {
@@ -579,12 +592,13 @@ function renderHub() {
   $('#cards').innerHTML = GAMES.map((g, i) => `<article class="gcard">
     <div class="art" style="background:${g.cardBg}"><span class="num">#${i + 1}</span>${g.emoji}</div>
     <div class="body"><div class="tag" style="color:${g.color}">${g.tag}</div><h3>${g.name}</h3><p>${g.desc}</p>
+    <div class="best" data-grade-score="${g.id}"></div>
     <div class="best">🏆 Best: ${store.get('best_' + g.id, 0)} · Played ${store.get('plays_' + g.id, 0)}×</div>
     <button class="btn" style="background:${g.color}" data-id="${g.id}">▶ Play</button></div></article>`).join('');
   $('#cards').querySelectorAll('[data-id]').forEach(b => b.onclick = () => { if (needPlayer()) return; Sound.play('click'); runGame(GAMES.find(g => g.id === b.dataset.id)); });
+  displayTotals();
 }
 /* ---------- Class sheet connection (same endpoint as classroom.js) ---------- */
-const resultsEndpoint = "https://script.google.com/macros/s/AKfycbzt-cYXLZXT58w4WRrmtx7Ffca5sC1oBm2AXTsBTcQiLJrHXeT9Ux0mpAIXzj7XipEdcg/exec";
 const practiceMode = new URLSearchParams(location.search).get("practice") === "1";
 const PAGE_KEY = "math-games-collection";
 const Player = {
@@ -614,30 +628,74 @@ function needPlayer() {
   toast('✏️ Type your name and section first, then press Save.', 'bad', 2600);
   $('#hub').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('#pname').focus(), 300); return true;
 }
-// Sends one finished game to the class sheet. Score = stars earned (0–3) out of 3.
-function saveResult(box, game, stars, points) {
-  const player = Player.get();
-  if (practiceMode || !player) { box.className = 'save-st'; box.textContent = 'Practice round: this score is NOT saved. To save it, go back to the games page and enter your name and section.'; return; }
-  if (!resultsEndpoint) { box.className = 'save-st'; box.textContent = 'Score appears here only. The class sheet still needs to be connected.'; return; }
-  const id = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8, '0')).join('');
-  const result = { id, game: `${game.name} (Grade ${App.grade}) · ${points} pts`, name: player.name, section: player.section, score: stars, total: 3 };
-  async function save() {
-    box.className = 'save-st'; box.textContent = '⏳ Saving score for your teacher…';
-    try {
-      const response = await fetch(resultsEndpoint, { method: 'POST', body: JSON.stringify(result), credentials: 'omit' });
-      const raw = await response.text(); let receipt;
-      try { receipt = JSON.parse(raw); } catch { throw Error('The class sheet did not answer. Check the Apps Script deployment.'); }
-      if (receipt.error) throw Error(receipt.error);
-      if (!response.ok || receipt.saved !== id) throw Error('Missing receipt');
-      box.className = 'save-st ok'; box.textContent = `✅ Score saved for your teacher (${player.name} · ${player.section}).`;
-    } catch (err) {
-      console.warn('Score not saved:', err);
-      box.className = 'save-st err'; box.textContent = '⚠️ Save could not be confirmed' + (err && err.message ? ' (' + err.message + ')' : '') + '. ';
-      const retry = document.createElement('button'); retry.className = 'btn red'; retry.textContent = 'Try saving again'; retry.onclick = save; box.append(document.createElement('br'), retry);
-    }
+// One key per round keeps pending saves independent across tabs and reloads.
+const pendingPrefix = "mathCollection.round.";
+const pendingRounds = new Map();
+const sending = new Set();
+const receipts = new Map();
+let gradeTotals, refreshVersion = 0;
+function displayTotals() {
+  const row = gradeTotals?.rows[App.grade - 1];
+  $('#gradeHeading').textContent = 'Grade ' + App.grade + ' · ' +
+    (row ? row.reduce((sum, n) => sum + n, 0).toLocaleString() + ' shared points' : 'Shared points');
+  function points(id) {
+    const n = row?.[gradeTotals.games.indexOf(id)];
+    return n === undefined ? '—' : n.toLocaleString();
   }
-  save();
+  document.querySelectorAll('[data-grade-score]').forEach(el => {
+    el.textContent = 'Grade ' + App.grade + ' · ' + points(el.dataset.gradeScore) + ' points';
+  });
+  if (App.game) $('#sharedGamePoints').textContent = 'Grade total · ' + points(App.game.id);
 }
+async function refreshTotals() {
+  const version = ++refreshVersion;
+  try {
+    const res = await fetch(resultsEndpoint + '?view=gradeTotals', {cache:'no-store', credentials:'omit'});
+    const data = await res.json();
+    if (!res.ok || !Array.isArray(data.games) || !GAMES.every(g => data.games.includes(g.id)) ||
+        data.rows?.length !== 10 || !data.rows.every(r => Array.isArray(r) && r.length === data.games.length &&
+          r.every(n => Number.isSafeInteger(n) && n >= 0))) throw Error();
+    if (version !== refreshVersion) return;
+    gradeTotals = data;
+    displayTotals();
+    $('#gradeSync').textContent = 'Updated ' + new Date().toLocaleTimeString() + ' · refreshes every 30 seconds';
+  } catch {
+    if (version === refreshVersion) $('#gradeSync').textContent = gradeTotals ?
+      'Showing the last available totals. Reconnecting…' : 'Shared totals are unavailable. You can still play.';
+  }
+}
+async function sendRound(round) {
+  if (sending.has(round.id)) return;
+  sending.add(round.id);
+  const note = receipts.get(round.id);
+  try {
+    const res = await fetch(resultsEndpoint, {method:'POST', credentials:'omit', body:JSON.stringify(round)});
+    if (!res.ok || (await res.json()).saved !== round.id) throw Error();
+    pendingRounds.delete(round.id);
+    try { localStorage.removeItem(pendingPrefix + round.id); } catch {}
+    if (note) note.textContent = 'You added ' + round.points + ' points to Grade ' + round.grade + '’s ' +
+      GAMES.find(g => g.id === round.game).name + ' total!';
+    receipts.delete(round.id);
+    refreshTotals();
+  } catch {
+    if (note) note.textContent = 'Save pending. You can retry from the games menu.';
+  } finally {
+    sending.delete(round.id);
+    $('#retryRounds').hidden = pendingRounds.size === 0;
+  }
+}
+function submitRound(grade, game, points, note) {
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+  const round = {kind:'collection', id, grade, game, points};
+  pendingRounds.set(id, round);
+  try { localStorage.setItem(pendingPrefix + id, JSON.stringify(round)); } catch {}
+  receipts.set(id, note);
+  sendRound(round);
+}
+async function retryRounds() {
+  for (const round of pendingRounds.values()) await sendRound(round);
+}
+
 const qPlain = p => plain(MathGen.fmt(Object.assign({}, p, { hint: '' })));
 /* =====================================================================
    MATH CURRICULUM BANK — Grades 1–10
@@ -2298,7 +2356,19 @@ GAMES.push({
 });
 if ('ontouchstart' in window || navigator.maxTouchPoints > 0) document.body.classList.add('touch');
 /* ===== BOOT ===== */
-renderWho(); renderHub(); syncMute();
+renderWho();
+try {
+  for (const key of Object.keys(localStorage).filter(k => k.startsWith(pendingPrefix))) {
+    const round = JSON.parse(localStorage.getItem(key));
+    if (round && key === pendingPrefix + round.id) pendingRounds.set(round.id, round);
+  }
+} catch {}
+renderHub(); syncMute(); refreshTotals(); retryRounds();
+$('#retryRounds').onclick = retryRounds;
+window.addEventListener('online', () => { refreshTotals(); retryRounds(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshTotals(); });
+setInterval(() => { if (!document.hidden) refreshTotals(); }, 30000);
+
 document.addEventListener('visibilitychange', () => { if (document.hidden && App.ctx && !App.modalOpen && !App.ctx.over && App.game) { const card = openModal(introHTML(App.game, true)); card.querySelector('#startBtn').onclick = () => closeModal(); } });
 </script>
 </body>
