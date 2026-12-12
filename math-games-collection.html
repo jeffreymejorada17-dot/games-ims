@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Games Collection | Games IMs</title>
+<style>
+:root{--blue:#1769aa;--navy:#123b63;--yellow:#ffd34e;--bg:#f3f7fc;--ink:#203044;--muted:#66788a;--green:#198754;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#145a9e,#258bd0);color:white;padding:28px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.5rem)}header p{margin:0;opacity:.95}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px;background:#fff;box-shadow:0 2px 8px #0001}
+nav a{color:var(--blue);text-decoration:none;font-weight:bold;padding:8px 12px;border-radius:20px}nav a:hover{background:#e8f2fc}
+main{max-width:1100px;margin:24px auto;padding:0 16px}
+.panel{background:#fff;border-radius:18px;padding:22px;box-shadow:0 5px 20px #193b5a12;margin-bottom:20px}
+h2{margin:0 0 8px;color:var(--navy)}.muted{color:var(--muted)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:16px}
+label{font-weight:bold;font-size:.9rem;display:block;margin-bottom:6px}
+select,input{padding:11px;border:1px solid #ccd8e4;border-radius:10px;font-size:1rem;background:white}
+button{border:0;border-radius:11px;padding:11px 16px;font-weight:bold;cursor:pointer;background:var(--blue);color:white;font-size:.96rem}
+button:hover{filter:brightness(1.08)}button.secondary{background:#e8f1f9;color:var(--navy)}button.yellow{background:var(--yellow);color:#493700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.game-card{border:1px solid #e1eaf2;border-radius:15px;padding:17px;background:#fff;display:flex;flex-direction:column;gap:9px;min-height:185px}
+.game-card .emoji{font-size:2rem}.game-card h3{margin:0;color:var(--navy)}.game-card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.game-card button{width:100%}
+#playArea{display:none}.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#edf5fc;padding:8px 12px;border-radius:10px;font-weight:bold}
+.question{background:#f4f8fc;border:1px solid #e0eaf3;border-radius:15px;padding:22px;text-align:center;margin:16px 0}
+.question .big{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:bold;color:var(--navy);margin:10px 0}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:15px}
+.answers button{background:#fff;color:var(--navy);border:2px solid #d7e4ef;font-size:1.05rem}.answers button:hover{border-color:var(--blue);background:#edf6ff}
+.feedback{min-height:28px;font-weight:bold;text-align:center;margin:14px 0}.good{color:var(--green)}.bad{color:var(--red)}
+.progress{height:10px;background:#e8eef4;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:#25a56a;width:0;transition:width .2s}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);padding:25px}
+.small{font-size:.85rem}.mission{font-size:1.05rem;line-height:1.5}
+.tile{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:2px solid #cbd9e6;border-radius:10px;padding:12px;min-width:54px;margin:4px;font-weight:bold}
+#visual{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+@media(max-width:600px){.panel{padding:16px}.controls>*{width:100%}.controls button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎮 Math Games Collection</h1>
+<p>Learn Mathematics through play, challenges, and discovery!</p>
+</header>
+<nav><a href="index.html">← Main Website</a><a href="#games">All Games</a><a href="#how">How to Play</a></nav>
+<main>
+<section class="panel">
+<h2>Welcome, Math Explorer!</h2>
+<p class="muted">Choose a game, select your grade level, and complete the challenges. Each game has a different way of using Mathematics.</p>
+<div class="controls">
+<div><label for="grade">Grade level</label><select id="grade">
+<option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3" selected>Grade 3</option><option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option>
+</select></div>
+<div><label for="player">Player name (optional)</label><input id="player" maxlength="24" placeholder="Enter your name"></div>
+</div>
+</section>
+<section class="panel" id="games">
+<h2>Choose Your Game</h2><p class="muted">Select any game below to start playing.</p>
+<div class="grid" id="gameGrid"></div>
+</section>
+<section class="panel" id="playArea">
+<div class="topline"><div><h2 id="gameTitle">Game</h2><div class="muted small" id="gameSubtitle"></div></div><button class="secondary" onclick="backToGames()">← All games</button></div>
+<div class="stats"><div class="stat">⭐ Score: <span id="score">0</span></div><div class="stat">Challenge: <span id="round">1</span>/10</div><div class="stat">🏆 Best: <span id="best">0</span></div></div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="question"><div id="mission" class="mission"></div><div id="visual"></div><div id="prompt" class="big"></div><div id="answerArea"></div></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="tools"><button id="checkBtn" onclick="checkAnswer()">Check answer</button><button class="yellow hidden" id="nextBtn" onclick="nextQuestion()">Next challenge →</button><button class="secondary" onclick="restartGame()">Restart game</button></div>
+</section>
+<section class="panel" id="how"><h2>How to Play</h2><ol><li>Select your grade level.</li><li>Choose one of the ten games.</li><li>Read the mission and solve the challenge.</li><li>Submit your answer to earn points.</li><li>Complete all ten challenges and try to beat your best score!</li></ol><p class="muted small">This is a browser-based learning prototype. Scores are kept in this browser only and are not automatically sent to a teacher or online database.</p></section>
+</main>
+<footer>Games IMs • Mathematics for Grades 1–10</footer>
+<script>
+const games=[
+{id:'escape',emoji:'🚪',name:'Math Escape Room',desc:'Unlock doors by solving puzzles and secret codes.'},
+{id:'tower',emoji:'🏰',name:'Math Tower Defense',desc:'Defend your castle by choosing the correct answers.'},
+{id:'detective',emoji:'🕵️',name:'Math Detective',desc:'Study clues and solve the mystery using numbers.'},
+{id:'factory',emoji:'🏭',name:'Math Factory',desc:'Choose the correct machine rule to produce the output.'},
+{id:'build',emoji:'🏗️',name:'Math Construction Master',desc:'Complete measurement and geometry missions.'},
+{id:'racing',emoji:'🏎️',name:'Math Racing',desc:'Answer correctly to move forward on the race track.'},
+{id:'cafe',emoji:'🍕',name:'Fraction Café',desc:'Prepare customer orders using fractions and arithmetic.'},
+{id:'battle',emoji:'⚔️',name:'Math Battle Arena',desc:'Use correct answers as attacks against a challenger.'},
+{id:'world',emoji:'🏙️',name:'Math World Builder',desc:'Earn resources by solving real-life math problems.'},
+{id:'gravity',emoji:'🪐',name:'Math Gravity Challenge',desc:'Use mathematical reasoning to guide the ball to its goal.'}
+];
+const $=id=>document.getElementById(id);
+let current=null,round=0,score=0,answer=null,locked=false,questionData=null,enemy=100,position=0;
+const bestKey=id=>'mathims_best_'+id;
+function renderGames(){
+$('gameGrid').innerHTML=games.map(g=>`<article class="game-card"><div class="emoji">${g.emoji}</div><h3>${g.name}</h3><p>${g.desc}</p><button onclick="startGame('${g.id}')">Play game</button></article>`).join('');
+}
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function level(){return +$('grade').value}
+function topicProblem(){
+ let g=level(),a,b,op,ans;
+ if(g<=2){a=rand(1,20);b=rand(1,10);op=Math.random()<.5?'+':'-';if(op==='-'&&b>a)[a,b]=[b,a];}
+ else if(g<=4){a=rand(2,12);b=rand(2,10);op=Math.random()<.5?'×':'+';}
+ else if(g<=6){a=rand(10,60);b=rand(2,12);op=['×','÷','-'][rand(0,2)];if(op==='÷')a=b*rand(2,12);if(op==='-'&&b>a)[a,b]=[b,a];}
+ else if(g<=8){a=rand(2,15);b=rand(2,15);op=['×','+','-'][rand(0,2)];}
+ else{a=rand(2,12);b=rand(2,12);op=Math.random()<.5?'×':'+';}
+ ans=op==='+'?a+b:op==='-'?a-b:op==='×'?a*b:a/b;
+ return {prompt:`${a} ${op} ${b} = ?`,answer:ans,choices:makeChoices(ans),explain:`${a} ${op} ${b} = ${ans}.`};
+}
+function makeChoices(ans){let s=new Set([ans]);while(s.size<4)s.add(ans+rand(-Math.max(5,Math.ceil(Math.abs(ans)*.3)),Math.max(5,Math.ceil(Math.abs(ans)*.3))));return [...s].sort(()=>Math.random()-.5)}
+function customProblem(){
+ const g=level(),id=current;
+ if(id==='factory'){
+  let n=rand(2,9),m=rand(2,5),add=rand(1,8),ans=n*m+add;
+  return {mission:'The factory machine multiplies the input, then adds a number. Find the output.',prompt:`(${n} × ${m}) + ${add} = ?`,answer:ans,choices:makeChoices(ans),explain:`Multiply first: ${n} × ${m} = ${n*m}; then add ${add}. Output = ${ans}.`};
+ }
+ if(id==='build'){
+  if(g<=3){let l=rand(2,10),w=rand(2,8),ans=l+w;return{mission:'A rectangular garden has the side lengths shown. Find the sum of the two side lengths.',prompt:`Length ${l} units; width ${w} units. What is length + width?`,answer:ans,choices:makeChoices(ans),explain:`${l} + ${w} = ${ans}.`}}
+  let l=rand(3,15),w=rand(2,12),ans=2*(l+w);
+  return{mission:'Construction mission: calculate the perimeter of this rectangular site.',prompt:`Length = ${l} m, Width = ${w} m. Perimeter = ?`,answer:ans,choices:makeChoices(ans),explain:`Perimeter = 2 × (${l} + ${w}) = ${ans} m.`};
+ }
+ if(id==='cafe'){
+  let den=[2,3,4,5,6,8][rand(0,5)],num=rand(1,den-1),ans=num;
+  return{mission:'A customer ordered a pizza portion. Choose how many equal slices should be served.',prompt:`What is the numerator in ${num}/${den} of a pizza?`,answer:ans,choices:[...new Set([ans,rand(1,den),rand(1,den),den])].slice(0,4),explain:`In ${num}/${den}, ${num} is the numerator (the number of parts selected).`};
+ }
+ if(id==='detective'){
+  let a=rand(5,30),b=rand(2,15),ans=a+b;
+  return{mission:'Detective clue: The suspect collected '+a+' blue tokens and '+b+' red tokens. How many tokens were collected altogether?',prompt:'Total number of tokens = ?',answer:ans,choices:makeChoices(ans),explain:`${a} + ${b} = ${ans} tokens.`};
+ }
+ if(id==='racing'){
+  let p=topicProblem();p.mission='🏁 Race checkpoint! Solve correctly to move your car forward.';return p;
+ }
+ if(id==='tower'){
+  let p=topicProblem();p.mission='Enemies are approaching! Solve the problem to activate your defense tower.';return p;
+ }
+ if(id==='battle'){
+  let p=topicProblem();p.mission='Your opponent is preparing an attack. Solve correctly to strike back!';return p;
+ }
+ if(id==='world'){
+  let p=topicProblem();p.mission='City-building task: solve the problem to earn building materials.';return p;
+ }
+ if(id==='gravity'){
+  let a=rand(2,9),b=rand(2,9),ans=a*b;
+  return{mission:'The ball needs the correct energy value to reach the goal. Solve the multiplication challenge.',prompt:`${a} × ${b} = ?`,answer:ans,choices:makeChoices(ans),explain:`${a} × ${b} = ${ans}. Correct calculations guide the ball to the goal.`};
+ }
+ if(id==='escape'){
+  let p=topicProblem();p.mission='A locked door blocks your way. Solve the mathematical code to unlock it!';return p;
+ }
+ return topicProblem();
+}
+function startGame(id){
+ current=id;round=0;score=0;enemy=100;position=0;
+ $('games').classList.add('hidden');$('how').classList.add('hidden');$('playArea').style.display='block';
+ let g=games.find(x=>x.id===id);$('gameTitle').textContent=g.emoji+' '+g.name;
+ $('gameSubtitle').textContent=`${$('grade').value} • ${$('player').value.trim()||'Math Explorer'}`;
+ $('best').textContent=localStorage.getItem(bestKey(id))||0;
+ nextQuestion();$('playArea').scrollIntoView({behavior:'smooth'});
+}
+function nextQuestion(){
+ if(round>=10){finishGame();return}
+ round++;locked=false;questionData=customProblem();answer=null;
+ $('round').textContent=round;$('score').textContent=score;
+ $('progressBar').style.width=((round-1)*10)+'%';
+ $('mission').textContent=questionData.mission;$('prompt').textContent=questionData.prompt;
+ $('visual').innerHTML=visualForGame();
+ $('feedback').textContent='';$('feedback').className='feedback';
+ $('nextBtn').classList.add('hidden');$('checkBtn').classList.remove('hidden');
+ $('answerArea').innerHTML='';
+ let choices=questionData.choices||makeChoices(questionData.answer);
+ choices.forEach(c=>{let b=document.createElement('button');b.textContent=c;b.type='button';b.onclick=()=>selectAnswer(c,b);$('answerArea').appendChild(b)});
+}
+function visualForGame(){
+ if(current==='tower')return '🛡️ 🏰 🛡️';
+ if(current==='racing')return `🏎️ <span class="tile">Track ${round}/10</span> 🏁`;
+ if(current==='battle')return '🧙‍♂️ ⚔️ 👾';
+ if(current==='cafe')return '🍕 🍽️ 🥤';
+ if(current==='factory')return '📦 ➜ ⚙️ ➜ 📦';
+ if(current==='build')return '🧱 📐 🏠';
+ if(current==='detective')return '🔎 🗂️ 🕵️';
+ if(current==='escape')return '🔐 🚪 🗝️';
+ if(current==='world')return '🌳 🏫 🏘️';
+ return '🪐 ⚽ 🎯';
+}
+function selectAnswer(c,btn){
+ if(locked)return;answer=c;
+ [...$('answerArea').children].forEach(x=>{x.style.borderColor='#d7e4ef';x.style.background='#fff'});
+ btn.style.borderColor='#1769aa';btn.style.background='#e8f4ff';
+}
+function checkAnswer(){
+ if(locked)return;
+ if(answer===null){$('feedback').textContent='Please choose an answer first.';$('feedback').className='feedback bad';return}
+ locked=true;
+ const correct=Number(answer)===Number(questionData.answer);
+ if(correct){
+  score+=10;$('feedback').textContent='Correct! +10 points. '+questionData.explain;$('feedback').className='feedback good';
+  if(current==='racing')position+=10;
+  if(current==='battle')enemy=Math.max(0,enemy-20);
+ }else{
+  $('feedback').textContent='Not quite. '+questionData.explain;$('feedback').className='feedback bad';
+ }
+ $('score').textContent=score;
+ $('progressBar').style.width=(round*10)+'%';
+ $('checkBtn').classList.add('hidden');$('nextBtn').classList.remove('hidden');
+ $('nextBtn').textContent=round===10?'See results →':'Next challenge →';
+ [...$('answerArea').children].forEach(x=>{if(Number(x.textContent)===Number(questionData.answer)){x.style.borderColor='#198754';x.style.background='#e8f7ef'}});
+}
+function finishGame(){
+ $('mission').textContent='🎉 Challenge completed!';$('prompt').textContent=`Your final score: ${score}/100`;
+ $('visual').textContent=score>=80?'🏆 Excellent work!':score>=50?'⭐ Good effort!':'💪 Keep practicing!';
+ $('answerArea').innerHTML='';$('feedback').textContent='You completed all 10 challenges. Play again to improve your score!';$('feedback').className='feedback good';
+ $('checkBtn').classList.add('hidden');$('nextBtn').classList.add('hidden');
+ $('progressBar').style.width='100%';
+ let old=+(localStorage.getItem(bestKey(current))||0);if(score>old){localStorage.setItem(bestKey(current),score);$('best').textContent=score;$('feedback').textContent+=' New personal best!';}
+}
+function restartGame(){if(current)startGame(current)}
+function backToGames(){
+ $('playArea').style.display='none';$('games').classList.remove('hidden');$('how').classList.remove('hidden');$('games').scrollIntoView({behavior:'smooth'});
+}
+renderGames();
+</script>
+</body>
+</html>
