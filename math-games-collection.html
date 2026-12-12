@@ -87,6 +87,15 @@ button{font:inherit;cursor:pointer;border:0}
 .res-stats b{display:block;font-size:1.1rem}
 .ach{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .ach span{background:#fff4cc;border-radius:20px;padding:5px 10px;font-size:.85rem;font-weight:700}
+/* player sign-in */
+.who{display:grid;gap:6px}
+.who-row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.who-row label{display:grid;gap:4px;font-weight:700;font-size:.85rem;flex:1;min-width:150px}
+.who-on{background:#ffffff2b;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:800}
+.who-on .btn{padding:7px 12px}
+.save-st{margin-top:10px;background:#f1f4fb;border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:.92rem}
+.save-st.ok{background:#d3f9d8;color:#2b8a3e}.save-st.err{background:#ffe3e3;color:#c92a2a}
+.save-st button{margin-top:6px}
 /* toasts */
 #toasts{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;display:grid;gap:6px;pointer-events:none;width:min(92vw,420px)}
 .toast{background:#1f2a44;color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;text-align:center;box-shadow:0 8px 24px #0005;animation:pop .2s}
@@ -289,15 +298,15 @@ body.touch .touchpad.auto{display:flex!important}
       <div style="font-weight:800;margin-bottom:6px">Your grade</div>
       <div class="grades" id="grades"></div>
     </div>
-    <div>
-      <div style="font-weight:800;margin-bottom:6px">Your name (optional)</div>
-      <input id="pname" maxlength="24" placeholder="Math Explorer">
-    </div>
-  </section>
-  <section aria-label="Shared grade points">
-    <h2 id="gradeHeading"></h2>
-    <p id="gradeSync" role="status">Loading shared totals…</p>
-    <button class="btn ghost" id="retryRounds" hidden>Retry unsaved rounds</button>
+    <form id="who" class="who" autocomplete="off">
+      <div style="font-weight:800">Who's playing?</div>
+      <div class="who-row">
+        <label>Your name <input id="pname" maxlength="80" required pattern=".*\S.*" placeholder="Name"></label>
+        <label>Your section <input id="psection" maxlength="80" required pattern=".*\S.*" placeholder="Section"></label>
+        <button class="btn yellow" id="whoOk">✔ Save</button>
+      </div>
+    </form>
+    <div class="who-on" id="whoOn" hidden></div>
   </section>
   <section class="cards" id="cards"></section>
 </main>
@@ -308,7 +317,6 @@ body.touch .touchpad.auto{display:flex!important}
     <div class="ttl" id="gTitle"></div>
     <span class="chip">Grade <b id="hGrade"></b></span>
     <span class="chip">⭐ <b id="hScore">0</b></span>
-    <span class="chip" id="sharedGamePoints"></span>
     <span id="hudExtra"></span>
     <button class="btn ghost" id="restartBtn" title="Restart">↺</button>
     <button class="btn ghost" id="helpBtn" title="How to play">❓</button>
@@ -318,7 +326,6 @@ body.touch .touchpad.auto{display:flex!important}
 </section>
 <div class="overlay" id="ov" hidden><div class="ov-card" id="ovCard"></div></div>
 <div id="toasts" aria-live="polite"></div>
-<script src="scores-config.js"></script>
 <script>
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); return this; };
 /* ================= CORE ENGINE ================= */
@@ -386,38 +393,35 @@ function floatText(parent, text, color, x, y) {
   f.style.left = x; f.style.top = y; parent.appendChild(f); setTimeout(() => f.remove(), 1000);
 }
 
-/* ---------- Math generator, grade-aware ---------- */
+/* ---------- Math generator (curriculum bank lives in MG, see below) ---------- */
+// plain-text version of a question (for canvas games)
+function plain(html) { return String(html).replace(/<span class="frac"><b>(.*?)<\/b><b>(.*?)<\/b><\/span>/g, '$1/$2').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); }
+// how to show an answer value (fractions stay fractions)
+function showAns(p, v = p.a) { if (p.fd && p.fd > 1) { const n = Math.round(v * p.fd), k = gcd(n, p.fd); const nn = n / k, dd = p.fd / k; return dd === 1 ? String(nn).replace('-', '−') : (nn < 0 ? '−' : '') + Math.abs(nn) + '/' + dd; } return String(Math.round(v * 1e6) / 1e6).replace('-', '−'); }
+// parse what the student typed: 5, -3, 2.5, 3/4, 1 1/2, x = 4
+function parseAnswer(raw) {
+  let s = String(raw).trim().replace(/[−–]/g, '-').replace(/,/g, '').replace(/^[a-z]\s*=\s*/i, '').replace(/\s+/g, ' ');
+  if (s === '') return NaN;
+  let m = s.match(/^(-?)(\d+) (\d+)\/(\d+)$/); if (m) { const v = +m[2] + m[3] / m[4]; return m[4] === '0' ? NaN : (m[1] ? -v : v); }
+  m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); if (m) return +m[2] === 0 ? NaN : m[1] / m[2];
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+}
+const sameNum = (a, b) => Math.abs(a - b) < 1e-6;
 const MathGen = {
-  // A random problem for the grade. Returns {t, a, eq}
-  problem(g) {
-    const r = rand;
-    if (g <= 1) { let a = r(1, 10), b = r(1, 9); if (Math.random() < .55) return { t: `${a} + ${b}`, a: a + b }; if (b > a) [a, b] = [b, a]; return { t: `${a} − ${b}`, a: a - b }; }
-    if (g === 2) { let a = r(10, 60), b = r(3, 30); if (Math.random() < .5) return { t: `${a} + ${b}`, a: a + b }; if (b > a) [a, b] = [b, a]; return { t: `${a} − ${b}`, a: a - b }; }
-    if (g === 3) { if (Math.random() < .6) { const a = r(2, 5), b = r(2, 10); return { t: `${a} × ${b}`, a: a * b }; } const a = r(100, 500), b = r(10, 99); return Math.random() < .5 ? { t: `${a} + ${b}`, a: a + b } : { t: `${a} − ${b}`, a: a - b }; }
-    if (g === 4) { if (Math.random() < .55) { const a = r(3, 12), b = r(3, 12); return { t: `${a} × ${b}`, a: a * b }; } const b = r(2, 9), q = r(2, 12); return { t: `${b * q} ÷ ${b}`, a: q }; }
-    if (g === 5) { const k = r(0, 2); if (k === 0) { const a = r(12, 45), b = r(3, 9); return { t: `${a} × ${b}`, a: a * b }; } if (k === 1) { const b = r(3, 12), q = r(11, 30); return { t: `${b * q} ÷ ${b}`, a: q }; } const a = r(2, 20), b = r(2, 9), c = r(2, 9); return { t: `${a} + ${b} × ${c}`, a: a + b * c }; }
-    if (g === 6) { const k = r(0, 2); if (k === 0) { const a = r(2, 9), b = r(2, 9), c = r(2, 6); return { t: `(${a} + ${b}) × ${c}`, a: (a + b) * c }; } if (k === 1) { const a = r(2, 13); return { t: `${a}²`, a: a * a }; } const p = pick([10, 20, 25, 50, 75]), n = pick([20, 40, 60, 80, 100, 200]); return { t: `${p}% of ${n}`, a: p * n / 100 }; }
-    if (g === 7) { const k = r(0, 2); let a = r(-15, 15), b = r(-12, 12); if (k === 0) return { t: `${a < 0 ? '−' + (-a) : a} + ${neg(b)}`, a: a + b }; if (k === 1) return { t: `${a < 0 ? '−' + (-a) : a} − ${neg(b)}`, a: a - b }; a = r(-9, 9); b = r(-9, 9); return { t: `${neg(a)} × ${neg(b)}`, a: a * b }; }
-    if (g === 8) { const x = r(-6, 12), m = r(2, 7); let c = r(-12, 15); if (!c) c = 4; return { t: `${m}x ${sgn(c)} = ${m * x + c}`, a: x, eq: 1 }; }
-    if (g === 9) { const k = r(0, 2); if (k === 0) { const b = r(2, 5), e = b <= 3 ? r(2, 4) : 2; return { t: `${b}${sup(e)}`, a: b ** e }; } if (k === 1) { const n = r(2, 15); return { t: `√${n * n}`, a: n }; } const x = r(-8, 8), k2 = r(2, 5); let c = r(-9, 9); if (!c) c = 3; return { t: `${k2}(x ${sgn(c)}) = ${k2 * (x + c)}`, a: x, eq: 1 }; }
-    // grade 10
-    const k = r(0, 2);
-    if (k === 0) { const a = r(1, 3), b = r(-9, 9), x = r(-4, 5); return { t: `f(x) = ${a === 1 ? '' : a}x² ${sgn(b)}. Find f(${x})`, a: a * x * x + b, f: 1 }; }
-    if (k === 1) { const x = r(2, 12); return { t: `x² = ${x * x}, x > 0`, a: x, eq: 1 }; }
-    const m = r(-4, 6) || 2, x1 = r(-3, 3), b = r(-5, 5), dx = r(1, 4); return { t: `Slope through (${x1}, ${m * x1 + b}) and (${x1 + dx}, ${m * (x1 + dx) + b})`, a: m, f: 1 };
-  },
-  // A problem whose answer is exactly v (v is a non-negative integer, usually small)
-  problemFor(g, v) {
-    const r = rand;
-    if (g <= 2) { const lim = g === 1 ? 9 : 25; if (v > 1 && Math.random() < .5) { const b = r(1, v - 1); return { t: `${v - b} + ${b}`, a: v }; } const b = r(1, lim); return { t: `${v + b} − ${b}`, a: v }; }
-    if (g <= 4) { const a = r(2, 5), b = Math.floor(v / a); if (b >= 1 && Math.random() < .6) { const c = v - a * b; return { t: c ? `${a} × ${b} + ${c}` : `${a} × ${b}`, a: v }; } return { t: `${v * a} ÷ ${a}`, a: v }; }
-    if (g <= 6) { const a = r(2, 9); if (Math.random() < .4) return { t: `${v * a} ÷ ${a}`, a: v }; const b = r(2, 9), c = a * b - v; return c >= 0 ? { t: `${a} × ${b} − ${c}`, a: v } : { t: `${a} × ${b} + ${-c}`, a: v }; }
-    if (g >= 9 && Math.random() < .5) { const k = r(2, 4); let c = r(-9, 9); if (!c) c = 2; return { t: `${k}(x ${sgn(c)}) = ${k * (v + c)}`, a: v, eq: 1 }; }
-    const m = r(2, g >= 9 ? 9 : 6); let c = r(-12, 15); if (!c) c = 5;
-    return { t: `${m}x ${sgn(c)} = ${m * v + c}`, a: v, eq: 1 };
-  },
-  fmt(p) { if (p.html) return p.html; if (p.eq) return `${p.t}<div style="font-size:.7em;color:#5c6bc0;margin-top:4px">x = ?</div>`; if (p.f) return `${p.t} = ?`; return `${p.t} = ?`; }
+  problem: (g, level, opts) => MG.problem(g, level, opts),
+  problemFor: (g, v, level, opts) => MG.problemFor(g, v, level, opts),
+  measureFor: (g, L, level) => MG.measureFor(g, L, level),
+  fmt(p) {
+    if (p.html) return p.html;
+    const t = p.t, txt = plain(t);
+    let body = t;
+    if (p.eq) body = `${t}<div style="font-size:.7em;color:#5c6bc0;margin-top:4px">${/x\s*=\s*\?|What|Find|x\s*>/.test(txt) ? '' : 'x = ?'}</div>`;
+    else if (!/[?☐.:]\s*$/.test(txt) && !/[?☐]/.test(txt) && !p.wrapped) body = `${t} = ?`;
+    const isLong = txt.length > 60;
+    return `<div style="${isLong ? 'font-size:.62em;line-height:1.45;font-weight:700;text-align:left' : ''}">${body}</div>${p.hint ? `<div style="font-size:.5em;color:#868e96;margin-top:6px;font-weight:600">${p.hint}</div>` : ''}`;
+  }
 };
+const LEVEL_NAME = { easy: '🟢 Easy', avg: '🟡 Average', chal: '🔴 Challenging' };
 
 /* ---------- Game registry & runtime ---------- */
 const GAMES = [];
@@ -425,74 +429,6 @@ const App = {
   grade: store.get('grade', 3), game: null, ctx: null,
   cleanups: [], modalOpen: false
 };
-
-// One key per round keeps pending saves independent across tabs and reloads.
-const pendingPrefix = "mathCollection.round.";
-const pendingRounds = new Map();
-const sending = new Set();
-const receipts = new Map();
-let gradeTotals, refreshVersion = 0;
-function displayTotals() {
-  const row = gradeTotals?.rows[App.grade - 1];
-  $('#gradeHeading').textContent = 'Grade ' + App.grade + ' · ' +
-    (row ? row.reduce((sum, n) => sum + n, 0).toLocaleString() + ' shared points' : 'Shared points');
-  function points(id) {
-    const n = row?.[gradeTotals.games.indexOf(id)];
-    return n === undefined ? '—' : n.toLocaleString();
-  }
-  document.querySelectorAll('[data-grade-score]').forEach(el => {
-    el.textContent = 'Grade ' + App.grade + ' · ' + points(el.dataset.gradeScore) + ' points';
-  });
-  if (App.game) $('#sharedGamePoints').textContent = 'Grade total · ' + points(App.game.id);
-}
-async function refreshTotals() {
-  const version = ++refreshVersion;
-  try {
-    const res = await fetch(resultsEndpoint + '?view=gradeTotals', {cache:'no-store', credentials:'omit'});
-    const data = await res.json();
-    if (!res.ok || !Array.isArray(data.games) || !GAMES.every(g => data.games.includes(g.id)) ||
-        data.rows?.length !== 10 || !data.rows.every(r => Array.isArray(r) && r.length === data.games.length &&
-          r.every(n => Number.isSafeInteger(n) && n >= 0))) throw Error();
-    if (version !== refreshVersion) return;
-    gradeTotals = data;
-    displayTotals();
-    $('#gradeSync').textContent = 'Updated ' + new Date().toLocaleTimeString() + ' · refreshes every 30 seconds';
-  } catch {
-    if (version === refreshVersion) $('#gradeSync').textContent = gradeTotals ?
-      'Showing the last available totals. Reconnecting…' : 'Shared totals are unavailable. You can still play.';
-  }
-}
-async function sendRound(round) {
-  if (sending.has(round.id)) return;
-  sending.add(round.id);
-  const note = receipts.get(round.id);
-  try {
-    const res = await fetch(resultsEndpoint, {method:'POST', credentials:'omit', body:JSON.stringify(round)});
-    if (!res.ok || (await res.json()).saved !== round.id) throw Error();
-    pendingRounds.delete(round.id);
-    try { localStorage.removeItem(pendingPrefix + round.id); } catch {}
-    if (note) note.textContent = 'You added ' + round.points + ' points to Grade ' + round.grade + '’s ' +
-      GAMES.find(g => g.id === round.game).name + ' total!';
-    receipts.delete(round.id);
-    refreshTotals();
-  } catch {
-    if (note) note.textContent = 'Save pending. You can retry from the games menu.';
-  } finally {
-    sending.delete(round.id);
-    $('#retryRounds').hidden = pendingRounds.size === 0;
-  }
-}
-function submitRound(grade, game, points, note) {
-  const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
-  const round = {kind:'collection', id, grade, game, points};
-  pendingRounds.set(id, round);
-  try { localStorage.setItem(pendingPrefix + id, JSON.stringify(round)); } catch {}
-  receipts.set(id, note);
-  sendRound(round);
-}
-async function retryRounds() {
-  for (const round of pendingRounds.values()) await sendRound(round);
-}
 
 function openModal(html, cls = '') {
   const ov = $('#ov'), card = $('#ovCard');
@@ -508,10 +444,10 @@ function closeModal() {
 /* Number question panel with on-screen keypad. */
 function ask(o) {
   const card = openModal(`<div class="ask">
-    <div class="ask-ic">${o.icon || '🧩'}</div><h3>${o.title || 'Solve it!'}</h3>${o.body ? `<p>${o.body}</p>` : ''}
+    <div class="ask-ic">${o.icon || '🧩'}</div><h3>${o.title || 'Solve it!'}</h3>${o.p && o.p.level ? `<div style="font-size:.8rem;font-weight:800;color:#868e96">${LEVEL_NAME[o.p.level]}</div>` : ''}${o.body ? `<p>${o.body}</p>` : ''}
     <div class="ask-q">${MathGen.fmt(o.p)}</div>
-    <div class="ask-in"><input id="askIn" inputmode="${o.text ? 'text' : 'numeric'}" autocomplete="off" aria-label="Your answer"><button class="btn go" id="askOk">✔</button></div>
-    <div class="pad">${['7', '8', '9', '⌫', '4', '5', '6', '−', '1', '2', '3', '0'].map(k => `<button type="button" data-k="${k}">${k}</button>`).join('')}</div>
+    <div class="ask-in"><input id="askIn" inputmode="${o.p && o.p.fd > 1 ? 'text' : 'decimal'}" autocomplete="off" aria-label="Your answer"><button class="btn go" id="askOk">✔</button></div>
+    <div class="pad">${['7', '8', '9', '⌫', '4', '5', '6', '−', '1', '2', '3', '0', '.', '/'].map(k => `<button type="button" data-k="${k}">${k}</button>`).join('')}</div>
     <div class="ask-fb" id="askFb"></div>
     ${o.cancel === false ? '' : `<button class="btn ghost" id="askX" style="margin-top:8px">${o.cancelText || 'Close'}</button>`}</div>`);
   const inp = card.querySelector('#askIn'), fb = card.querySelector('#askFb');
@@ -524,16 +460,16 @@ function ask(o) {
   });
   let tries = 0;
   const submit = () => {
-    const raw = inp.value.trim().replace(/[−–]/g, '-').replace(/,/g, '');
-    if (raw === '' || isNaN(Number(raw))) { fb.textContent = 'Type a number first.'; fb.className = 'ask-fb fb-bad'; return; }
-    const v = Number(raw);
-    if (Math.abs(v - o.p.a) < 1e-9) {
+    const v = parseAnswer(inp.value);
+    if (isNaN(v)) { fb.textContent = inp.value.trim() ? 'That is not a number. Examples: 12, −3, 2.5, 3/4' : 'Type a number first.'; fb.className = 'ask-fb fb-bad'; return; }
+    if (sameNum(v, o.p.a)) {
       Sound.play('good'); closeModal(); o.onRight && o.onRight(tries);
     } else {
       tries++; Sound.play('bad'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
       fb.textContent = o.wrongText || 'Not yet — check your work and try again!'; fb.className = 'ask-fb fb-bad'; inp.select();
       o.onWrong && o.onWrong(v, tries);
-      if (o.maxTries && tries >= o.maxTries) { setTimeout(() => { closeModal(); o.onFail && o.onFail(); }, 700); }
+      if (tries >= 2 && !o.noReveal) { fb.innerHTML = `Not yet. 💡 The answer is <b>${showAns(o.p)}</b>. Type it to continue and remember how it works!`; }
+      if (o.maxTries && tries >= o.maxTries) { setTimeout(() => { closeModal(); o.onFail && o.onFail(); }, 900); }
     }
   };
   card.querySelector('#askOk').onclick = submit;
@@ -578,13 +514,13 @@ function makeCtx(game) {
         <h2 style="text-align:center">${res.title || (res.win ? 'You did it!' : 'Good try!')}</h2>
         <div class="stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? '' : 'off'}">⭐</span>`).join('')}</div>
         <div class="res-score">${score} pts</div>
-        <p class="gradeReceipt" role="status">Saving your grade’s points…</p>
         <p style="text-align:center;color:var(--muted)">${res.msg || ''}</p>
         <div class="res-stats">${(res.stats || []).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}<div>Best score<b>${Math.max(best, score)}</b></div><div>Grade<b>${App.grade}</b></div></div>
         ${ach.length ? `<div class="ach">${ach.map(a => `<span>${a}</span>`).join('')}</div>` : ''}
+        <div class="save-st" id="saveSt"></div>
         <div class="row"><button class="btn go" id="again">↺ Play again</button><button class="btn ghost" id="toHub">Other games</button></div>`);
+      saveResult(card.querySelector('#saveSt'), game, stars, score);
       card.querySelector('#again').onclick = () => { closeModal(); runGame(game, false); };
-      submitRound(ctx.grade, game.id, score, card.querySelector('.gradeReceipt'));
       card.querySelector('#toHub').onclick = () => { closeModal(); showHub(); };
     }
   };
@@ -612,8 +548,6 @@ function runGame(game, withIntro = true) {
   $('#hub').hidden = true; $('#play').hidden = false; window.scrollTo(0, 0);
   $('#gTitle').textContent = game.emoji + ' ' + game.name;
   $('#hGrade').textContent = App.grade; $('#hScore').textContent = 0;
-  displayTotals();
-  refreshTotals();
   document.body.style.background = game.bg || '';
   const ctx = makeCtx(game); App.ctx = ctx;
   const go = () => { try { game.start(ctx); } catch (e) { console.error(e); toast('Oops, something went wrong. Restarting…', 'bad'); } };
@@ -645,13 +579,403 @@ function renderHub() {
   $('#cards').innerHTML = GAMES.map((g, i) => `<article class="gcard">
     <div class="art" style="background:${g.cardBg}"><span class="num">#${i + 1}</span>${g.emoji}</div>
     <div class="body"><div class="tag" style="color:${g.color}">${g.tag}</div><h3>${g.name}</h3><p>${g.desc}</p>
-    <div class="best" data-grade-score="${g.id}"></div>
+    <div class="best">🏆 Best: ${store.get('best_' + g.id, 0)} · Played ${store.get('plays_' + g.id, 0)}×</div>
     <button class="btn" style="background:${g.color}" data-id="${g.id}">▶ Play</button></div></article>`).join('');
-  $('#cards').querySelectorAll('[data-id]').forEach(b => b.onclick = () => { Sound.play('click'); runGame(GAMES.find(g => g.id === b.dataset.id)); });
-  displayTotals();
+  $('#cards').querySelectorAll('[data-id]').forEach(b => b.onclick = () => { if (needPlayer()) return; Sound.play('click'); runGame(GAMES.find(g => g.id === b.dataset.id)); });
 }
-const pn = $('#pname'); pn.value = store.get('name', ''); pn.oninput = () => store.set('name', pn.value.trim());
-const playerName = () => store.get('name', '') || 'Explorer';
+/* ---------- Class sheet connection (same endpoint as classroom.js) ---------- */
+const resultsEndpoint = "https://script.google.com/macros/s/AKfycbzt-cYXLZXT58w4WRrmtx7Ffca5sC1oBm2AXTsBTcQiLJrHXeT9Ux0mpAIXzj7XipEdcg/exec";
+const practiceMode = new URLSearchParams(location.search).get("practice") === "1";
+const PAGE_KEY = "math-games-collection";
+const Player = {
+  get() { try { return JSON.parse(sessionStorage.getItem('mg.player') || 'null'); } catch (e) { return null; } },
+  set(p) { try { p ? sessionStorage.setItem('mg.player', JSON.stringify(p)) : sessionStorage.removeItem('mg.player'); } catch (e) {} }
+};
+// Coming from the home page sign-in form? Use that player.
+try {
+  const s = JSON.parse(sessionStorage.getItem('classroom.players') || 'null');
+  if (s && s.game === PAGE_KEY && s.roster && s.roster[0]) { Player.set(s.roster[0]); sessionStorage.removeItem('classroom.players'); }
+} catch (e) {}
+const playerName = () => escapeHTML((Player.get() || {}).name || 'Explorer');
+function renderWho() {
+  const p = Player.get();
+  $('#who').hidden = practiceMode || !!p;
+  $('#whoOn').hidden = !(practiceMode || p);
+  if (practiceMode) $('#whoOn').innerHTML = '🧪 Practice round · Scores are NOT sent to your teacher. <a href="math-games-collection.html" style="color:#fff">Play for real</a>';
+  else if (p) {
+    $('#whoOn').innerHTML = `👤 ${escapeHTML(p.name)} · ${escapeHTML(p.section)} <span style="flex:1"></span><button class="btn ghost" id="nextPlayer" type="button">Next player</button>`;
+    $('#nextPlayer').onclick = () => { Player.set(null); $('#who').reset(); renderWho(); $('#pname').focus(); toast('Ready for the next player!', 'info'); };
+  }
+}
+function escapeHTML(s) { return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+$('#who').onsubmit = e => { e.preventDefault(); Player.set({ name: $('#pname').value.trim(), section: $('#psection').value.trim() }); Sound.play('good'); renderWho(); toast(`Hi ${playerName()}! Choose a game.`, 'good'); };
+function needPlayer() {
+  if (practiceMode || Player.get()) return false;
+  toast('✏️ Type your name and section first, then press Save.', 'bad', 2600);
+  $('#hub').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('#pname').focus(), 300); return true;
+}
+// Sends one finished game to the class sheet. Score = stars earned (0–3) out of 3.
+function saveResult(box, game, stars, points) {
+  const player = Player.get();
+  if (practiceMode || !player) { box.className = 'save-st'; box.textContent = 'Practice round: this score is NOT saved. To save it, go back to the games page and enter your name and section.'; return; }
+  if (!resultsEndpoint) { box.className = 'save-st'; box.textContent = 'Score appears here only. The class sheet still needs to be connected.'; return; }
+  const id = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8, '0')).join('');
+  const result = { id, game: `${game.name} (Grade ${App.grade}) · ${points} pts`, name: player.name, section: player.section, score: stars, total: 3 };
+  async function save() {
+    box.className = 'save-st'; box.textContent = '⏳ Saving score for your teacher…';
+    try {
+      const response = await fetch(resultsEndpoint, { method: 'POST', body: JSON.stringify(result), credentials: 'omit' });
+      const raw = await response.text(); let receipt;
+      try { receipt = JSON.parse(raw); } catch { throw Error('The class sheet did not answer. Check the Apps Script deployment.'); }
+      if (receipt.error) throw Error(receipt.error);
+      if (!response.ok || receipt.saved !== id) throw Error('Missing receipt');
+      box.className = 'save-st ok'; box.textContent = `✅ Score saved for your teacher (${player.name} · ${player.section}).`;
+    } catch (err) {
+      console.warn('Score not saved:', err);
+      box.className = 'save-st err'; box.textContent = '⚠️ Save could not be confirmed' + (err && err.message ? ' (' + err.message + ')' : '') + '. ';
+      const retry = document.createElement('button'); retry.className = 'btn red'; retry.textContent = 'Try saving again'; retry.onclick = save; box.append(document.createElement('br'), retry);
+    }
+  }
+  save();
+}
+const qPlain = p => plain(MathGen.fmt(Object.assign({}, p, { hint: '' })));
+/* =====================================================================
+   MATH CURRICULUM BANK — Grades 1–10
+   Every generator returns { t: question (HTML), a: numeric answer, f: format, ... }
+   Levels: easy (30%) · avg (40%) · chal (30%)
+   Formats: comp, missing, multi, reason, real, error, pattern, compare, logic, visual, estimate, strategy
+   Optional: fd (answer is a fraction with this denominator), dec (decimal answer), hint, v (has picture), x (checkable expression)
+   ===================================================================== */
+const MG = (() => {
+  const R = rand, P = pick;
+  const Q = (t, a, f, o = {}) => Object.assign({ t, a, f }, o);
+  const r2 = n => Math.round(n * 1e6) / 1e6;
+  const peso = n => '₱' + n.toLocaleString('en-US');
+  const n2 = x => x < 0 ? `(−${-x})` : `${x}`;           // integer in parentheses if negative
+  const sg = x => x < 0 ? `−${-x}` : `${x}`;             // signed integer
+  const pm = c => c < 0 ? `− ${-c}` : `+ ${c}`;          // " + 3" / " − 3"
+  const cf = c => c === 1 ? '' : c === -1 ? '−' : sg(c);   // coefficient: 1x → x
+  const poly = (terms, v = 'x') => { let out = ''; terms.forEach(([c, p]) => { if (!c) return; const body = (p === 0 ? String(Math.abs(c)) : (Math.abs(c) === 1 ? '' : Math.abs(c)) + v + (p > 1 ? sup(p) : '')); out += out ? (c < 0 ? ' − ' : ' + ') + body : (c < 0 ? '−' : '') + body; }); return out || '0'; };
+  const F = (n, d) => { const s = n * d < 0 ? '−' : ''; n = Math.abs(n); d = Math.abs(d); return s + fracHTML(n, d); };
+  const red = (n, d) => { const k = gcd(n, d); return [n / k, d / k]; };
+  const fracQ = (t, n, d, f, o = {}) => { [n, d] = red(n, d); if (d < 0) { n = -n; d = -d; } return Q(t, n / d, f, Object.assign({ fd: d, hint: d === 1 ? '' : 'Type a fraction like 3/4.' }, o)); };
+  const decQ = (t, v, f, o = {}) => Q(t, r2(v), f, Object.assign({ dec: 1, hint: 'Decimals are OK, e.g. 2.5' }, o));
+  const NAMES = ['Ana', 'Ben', 'Carlo', 'Dina', 'Eli', 'Faye', 'Gino', 'Hana', 'Iya', 'Jun', 'Kiko', 'Lia', 'Migo', 'Nina', 'Paolo', 'Rina'];
+  const nm = () => P(NAMES);
+  const ITEMS = [['apples', '🍎'], ['stars', '⭐'], ['balls', '⚽'], ['fish', '🐟'], ['flowers', '🌸'], ['cars', '🚗']];
+  const icons = (e, n) => `<span style="font-size:1.3em;letter-spacing:2px">${e.repeat(n)}</span>`;
+  const arrayPic = (r, c, e) => `<div style="line-height:1.15;font-size:1.25em">${Array.from({ length: r }, () => e.repeat(c)).join('<br>')}</div>`;
+  const rectPic = (l, w, u) => `<svg viewBox="0 0 220 130" style="width:200px;display:block;margin:6px auto"><rect x="40" y="20" width="${Math.min(150, 40 + l * 8)}" height="${Math.min(80, 25 + w * 6)}" fill="#d0ebff" stroke="#1c7ed6" stroke-width="3"/><text x="${40 + Math.min(150, 40 + l * 8) / 2}" y="16" text-anchor="middle" font-size="13" font-weight="bold">${l} ${u}</text><text x="34" y="${20 + Math.min(80, 25 + w * 6) / 2 + 4}" text-anchor="end" font-size="13" font-weight="bold">${w} ${u}</text></svg>`;
+  const triPic = (b, h, u) => `<svg viewBox="0 0 220 130" style="width:200px;display:block;margin:6px auto"><polygon points="30,110 190,110 80,20" fill="#ffe8cc" stroke="#e8590c" stroke-width="3"/><line x1="80" y1="20" x2="80" y2="110" stroke="#495057" stroke-dasharray="4 3"/><rect x="80" y="100" width="10" height="10" fill="none" stroke="#495057"/><text x="110" y="126" text-anchor="middle" font-size="13" font-weight="bold">base ${b} ${u}</text><text x="76" y="70" text-anchor="end" font-size="13" font-weight="bold">h = ${h} ${u}</text></svg>`;
+
+  /* ---------------- GRADE 1 ---------------- */
+  const G1 = {
+    easy: [
+      () => { const a = R(1, 9), b = R(1, 10 - a); return Q(`${a} + ${b}`, a + b, 'comp', { x: `${a}+${b}` }); },
+      () => { const a = R(3, 10), b = R(1, a - 1); return Q(`${a} − ${b}`, a - b, 'comp', { x: `${a}-${b}` }); },
+      () => { const [w, e] = P(ITEMS), a = R(2, 6), b = R(1, 4); return Q(`${icons(e, a)} &nbsp;and&nbsp; ${icons(e, b)}<br>How many ${w} in all?`, a + b, 'visual', { v: 1 }); },
+      () => { const t = R(1, 9), o = R(0, 9); return Q(`${t} tens and ${o} ones make what number?`, t * 10 + o, 'comp'); },
+      () => { const n = R(11, 99), k = P([-1, 1]); return Q(`What number comes just ${k > 0 ? 'after' : 'before'} ${n}?`, n + k, 'pattern'); },
+      () => { let a = R(10, 99), b = R(10, 99); while (a === b) b = R(10, 99); return Q(`Which number is GREATER: ${a} or ${b}? Type it.`, Math.max(a, b), 'compare'); }
+    ],
+    avg: [
+      () => { const s = R(11, 18), a = R(s - 9, 9); return Q(`${a} + ☐ = ${s}<br>What number goes in the box?`, s - a, 'missing', { x: `${s}-${a}` }); },
+      () => { const s = R(11, 18), b = R(2, 9); return Q(`${s} − ☐ = ${s - b}<br>What number goes in the box?`, b, 'missing'); },
+      () => { const st = P([1, 2, 5, 10]), s0 = st * R(0, 5) + (st === 1 ? R(1, 20) : 0); const seq = [0, 1, 2, 3].map(i => s0 + i * st); return Q(`What comes next?<br>${seq.join(', ')}, ☐`, s0 + 4 * st, 'pattern'); },
+      () => { const n = nm(), a = R(6, 12), b = R(3, 8); return Q(`${n} has ${a} stickers. ${n} gets ${b} more. How many stickers does ${n} have now?`, a + b, 'real'); },
+      () => { const n = nm(), a = R(10, 18), b = R(3, 9); return Q(`There are ${a} birds on a tree. ${b} birds fly away. How many birds are left?`, a - b, 'real'); },
+      () => { const s = R(30, 80), d = P([10, 20]); return Q(`What is ${d} more than ${s}?`, s + d, 'comp'); }
+    ],
+    chal: [
+      () => { const a = R(12, 18), b = R(3, 7), c = R(2, 6); return Q(`There are ${a} children in the park. ${b} go home, then ${c} more children come. How many children are in the park now?`, a - b + c, 'multi'); },
+      () => { const t = R(1, 6), k = R(1, 3); return Q(`I am a number between ${t * 10} and ${t * 10 + 10}. My ones digit is ${k} more than my tens digit. What number am I?`, t * 10 + t + k, 'logic'); },
+      () => { const a = R(5, 9), b = R(6, 9), w = a + b - 1; return Q(`Mia says ${a} + ${b} = ${w}. She made a mistake. What is the correct sum?`, a + b, 'error'); },
+      () => { let a = R(5, 9), b = R(5, 9), c = R(5, 9), d = R(5, 9); while (a + b === c + d) d = R(5, 9); return Q(`Which is MORE: ${a} + ${b} or ${c} + ${d}? Type the bigger sum.`, Math.max(a + b, c + d), 'compare'); },
+      () => { const a = 9, b = R(3, 9); return Q(`Make a ten! ${a} + ${b} is the same as 10 + ☐. What goes in the box?`, b - 1, 'strategy'); },
+      () => { const [an, l] = P([['cats', 4], ['chickens', 2], ['dogs', 4], ['ducks', 2], ['ants', 6]]), n = R(3, 6), k = R(2, 3); return Q(`A farm has ${n} ${an} and ${k} more ${an} come. Each has ${l} legs. How many legs are there in all? (Skip count by ${l}s.)`, (n + k) * l, 'reason'); }
+    ]
+  };
+  /* ---------------- GRADE 2 ---------------- */
+  const G2 = {
+    easy: [
+      () => { const a = R(25, 69), b = R(16, 29); return Q(`${a} + ${b}`, a + b, 'comp', { x: `${a}+${b}` }); },
+      () => { const a = R(50, 95), b = R(12, 39); return Q(`${a} − ${b}`, a - b, 'comp', { x: `${a}-${b}` }); },
+      () => { const h = R(1, 9), t = R(1, 9), o = R(0, 9), w = P(['hundreds', 'tens']); return Q(`In the number ${h}${t}${o}, what is the VALUE of the digit in the ${w} place?`, w === 'hundreds' ? h * 100 : t * 10, 'comp'); },
+      () => { const st = P([2, 5, 10, 100]), s0 = st * R(1, 6); return Q(`Skip count: ${s0}, ${s0 + st}, ${s0 + 2 * st}, ☐`, s0 + 3 * st, 'pattern'); },
+      () => { const g = R(2, 5), n = R(2, 5); return Q(`${Array(g).fill(n).join(' + ')} = ?<br><small>(${g} groups of ${n})</small>`, g * n, 'comp'); }
+    ],
+    avg: [
+      () => { const a = R(20, 60), b = R(15, 39); return Q(`☐ − ${b} = ${a}<br>What number goes in the box?`, a + b, 'missing'); },
+      () => { const a = R(18, 55), s = R(a + 15, 99); return Q(`${a} + ☐ = ${s}`, s - a, 'missing'); },
+      () => { const p1 = R(8, 25), p2 = R(10, 35); return Q(`A pencil costs ${peso(p1)} and a notebook costs ${peso(p2)}. How much do they cost together (in pesos)?`, p1 + p2, 'real'); },
+      () => { const c = R(21, 47), pay = P([50, 100]); return Q(`You buy a toy for ${peso(c)} and pay with ${peso(pay)}. How much change do you get (in pesos)?`, pay - c, 'real'); },
+      () => { const h = R(1, 10), m = P([15, 20, 30, 40, 45]); return Q(`A show starts at ${h}:${String(m).padStart(2, '0')} and ends at ${h + 1}:00. How many minutes long is the show?`, 60 - m, 'real'); },
+      () => { const r = R(2, 5), c = R(3, 6); return Q(`${arrayPic(r, c, '⭐')}How many stars are there?`, r * c, 'visual', { v: 1 }); }
+    ],
+    chal: [
+      () => { const a = R(31, 49), b = R(25, 48); const ra = Math.round(a / 10) * 10, rb = Math.round(b / 10) * 10; return Q(`ESTIMATE: Round ${a} and ${b} to the nearest ten, then add. What is your estimate?`, ra + rb, 'estimate'); },
+      () => { const pr = P([12, 15, 18, 20, 25]), q = R(2, 3), m = P([80, 100, 150]), it = P(['pens', 'erasers', 'rulers', 'stickers']), n = nm(); return Q(`${n} has ${peso(m)}. ${n} buys ${q} ${it} that cost ${peso(pr)} each. How much money is left (in pesos)?`, m - q * pr, 'multi'); },
+      () => { const ta = R(5, 9), oa = R(0, 5), tb = R(1, ta - 2), ob = R(oa + 1, 9); const a = ta * 10 + oa, b = tb * 10 + ob, wrong = (ta - tb) * 10 + (ob - oa); return Q(`Leo solved ${a} − ${b} and got ${wrong}. He forgot to regroup (borrow). What is the correct answer?`, a - b, 'error'); },
+      () => { const small = R(8, 20), d = R(4, 16), s = small * 2 + d; return Q(`Two numbers add up to ${s}. One number is ${d} more than the other. What is the BIGGER number?`, small + d, 'logic'); },
+      () => { const s0 = R(1, 5), st = R(1, 3); const seq = [s0]; for (let i = 1; i < 5; i++) seq.push(seq[i - 1] + st + i - 1); return Q(`Find the pattern: ${seq.slice(0, 4).join(', ')}, ☐<br><small>(Look at how much it grows each time.)</small>`, seq[4], 'pattern'); },
+      () => { const n = R(3, 8); return Q(`A spider has 8 legs. A bird has 2 legs. How many legs do ${n} spiders and ${n} birds have altogether?`, n * 10, 'multi'); }
+    ]
+  };
+  /* ---------------- GRADE 3 ---------------- */
+  const G3 = {
+    easy: [
+      () => { const a = R(3, 10), b = R(3, 10); return Q(`${a} × ${b}`, a * b, 'comp', { x: `${a}*${b}` }); },
+      () => { const b = R(2, 10), q = R(2, 10); return Q(`${b * q} ÷ ${b}`, q, 'comp', { x: `${b * q}/${b}` }); },
+      () => { const d = P([2, 3, 4, 5]), k = R(2, 10); return Q(`What is ${F(1, d)} of ${d * k}?`, k, 'comp'); },
+      () => { const n = R(1001, 9899), p = P([10, 100]); return Q(`Round ${n.toLocaleString('en-US')} to the nearest ${p}.`, Math.round(n / p) * p, 'estimate'); }
+    ],
+    avg: [
+      () => { const l = R(4, 15), w = R(2, l - 1); return Q(`${rectPic(l, w, 'cm')}What is the PERIMETER of this rectangle (in cm)?`, 2 * (l + w), 'visual', { v: 1 }); },
+      () => { const b = R(4, 9), e = R(5, 12), it = P(['crayons', 'cookies', 'marbles']); return Q(`There are ${b} boxes with ${e} ${it} in each box. How many ${it} are there in all?`, b * e, 'real'); },
+      () => { const a = R(3, 9), q = R(3, 9); return Q(`${a} × ☐ = ${a * q}`, q, 'missing'); },
+      () => { const [u1, u2, k] = P([['m', 'cm', 100], ['kg', 'g', 1000], ['L', 'mL', 1000], ['hours', 'minutes', 60]]), n = R(2, 7); return Q(`${n} ${u1} = ☐ ${u2}`, n * k, 'comp'); },
+      () => { const kids = P([3, 4, 5, 6]), each = R(4, 9); return Q(`${kids * each} mangoes are shared equally among ${kids} children. How many mangoes does each child get?`, each, 'real'); }
+    ],
+    chal: [
+      () => { const per = R(8, 15), days = R(4, 7), total = per * days + R(10, 40); return Q(`A book has ${total} pages. Ana reads ${per} pages every day for ${days} days. How many pages are left to read?`, total - per * days, 'multi'); },
+      () => { const d = P([5, 6, 8, 10]), a = R(1, d - 2), b = R(1, d - 1 - a); return fracQ(`Ana ate ${F(a, d)} of a pizza. Ben ate ${F(b, d)} of the same pizza. What fraction did they eat together?`, a + b, d, 'real'); },
+      () => { const l1 = R(5, 8), w1 = R(3, 5), l2 = R(2, 4), w2 = R(2, 3); return Q(`An L-shaped garden is made of a ${l1} m × ${w1} m rectangle and a ${l2} m × ${w2} m rectangle (no overlap). What is its total AREA in square meters?`, l1 * w1 + l2 * w2, 'visual'); },
+      () => { const a = P([4, 6, 7, 8]), b = R(21, 29); const wrong = a * 20 + (b - 20); return Q(`Tom computed ${a} × ${b} like this: ${a} × 20 = ${a * 20}, then added ${b - 20}, and got ${wrong}. His method has a mistake. What is the correct product?`, a * b, 'error'); },
+      () => { // unique number from clues
+        for (let g = 0; g < 50; g++) { const m = R(3, 9), lim = P([50, 60, 80, 100]); const c = []; for (let x = m; x < lim; x += m) if (x >= 10) c.push(x); const ds = x => Math.floor(x / 10) + x % 10; const sums = {}; c.forEach(x => sums[ds(x)] = (sums[ds(x)] || 0) + 1); const ok = c.filter(x => sums[ds(x)] === 1); if (ok.length) { const ans = P(ok); return Q(`I am a 2-digit number less than ${lim}. I am a multiple of ${m}. My digits add up to ${ds(ans)}. What number am I?`, ans, 'logic'); } }
+        return Q('I am a 2-digit multiple of 9 less than 30. My digits add up to 9 and my tens digit is 1. What am I?', 18, 'logic');
+      },
+      () => { const h = R(7, 10), m = P([15, 30, 45]), dm = P([35, 50, 75, 90, 105]); const end = h * 60 + m + dm; return Q(`A class starts at ${h}:${String(m).padStart(2, '0')} and lasts ${dm} minutes. At what time does it end? Type the MINUTES part only (e.g. for 9:20 type 20).`, end % 60, 'reason'); }
+    ]
+  };
+  /* ---------------- GRADE 4 ---------------- */
+  const G4 = {
+    easy: [
+      () => { const a = R(23, 89), b = R(3, 9); return Q(`${a} × ${b}`, a * b, 'comp', { x: `${a}*${b}` }); },
+      () => { const b = R(3, 9), q = R(21, 120); return Q(`${b * q} ÷ ${b}`, q, 'comp', { x: `${b * q}/${b}` }); },
+      () => { const n = P([12, 16, 18, 20, 24, 28, 30, 36]); let c = 0; for (let i = 1; i <= n; i++) if (n % i === 0) c++; return Q(`How many FACTORS does ${n} have?`, c, 'reason'); },
+      () => { const a = R(1, 9) / 10, b = R(11, 89) / 100; return decQ(`${a} + ${b}`, a + b, 'comp', { x: `${a}+${b}` }); }
+    ],
+    avg: [
+      () => { const w = R(3, 9), l = R(w + 1, 12); return Q(`A rectangle has an AREA of ${l * w} cm² and a length of ${l} cm. What is its PERIMETER in cm?`, 2 * (l + w), 'multi'); },
+      () => { const [n, d] = P([[1, 2], [1, 3], [2, 3], [3, 4], [1, 4], [2, 5], [3, 5]]), k = R(2, 6); return Q(`${F(n, d)} = ${fracHTML('☐', d * k)}<br>What number goes in the box?`, n * k, 'missing'); },
+      () => { const d = P([5, 7, 8, 9, 10, 12]), a = R(1, d - 2), b = R(1, d - 1 - a); return fracQ(`${F(a, d)} + ${F(b, d)}`, a + b, d, 'comp'); },
+      () => { const kind = P([90, 180]), a = R(15, kind - 15); return Q(`Two angles together make a ${kind === 90 ? 'right angle (90°)' : 'straight angle (180°)'}. One angle is ${a}°. What is the other angle in degrees?`, kind - a, 'reason'); },
+      () => { const r = R(12, 25), s = R(14, 32); return Q(`A farmer plants ${r} rows of corn with ${s} plants in each row. How many plants is that?`, r * s, 'real'); }
+    ],
+    chal: [
+      () => { const cap = P([10, 12, 15]), n = cap * R(6, 11) + R(1, cap - 1); return Q(`${n} students go on a field trip. Each van can carry ${cap} students. How many vans are NEEDED so everyone can go?`, Math.ceil(n / cap), 'reason'); },
+      () => { const d = R(1, 8), ef = R(11, 89), a = d / 10, b = ef / 100, wrong = r2((d + ef) / 100), ok = r2(a + b); return decQ(`Jay says ${a} + ${b} = ${wrong} because he lined up the last digits instead of the decimal points. What is the correct sum?`, ok, 'error'); },
+      () => { const [a, b] = P([[6, 8], [4, 6], [6, 9], [8, 12], [10, 15], [9, 12], [4, 10], [12, 18], [15, 20], [6, 10]]); let l = a; while (l % b) l += a; return Q(`Bus A leaves the terminal every ${a} minutes and Bus B every ${b} minutes. Both leave at 7:00. After how many MINUTES will they leave together again?`, l, 'logic'); },
+      () => { const n = R(3, 9) * 100 + P([-3, -2, -1, 1, 2, 3]), m = R(3, 8); return Q(`ESTIMATE ${n} × ${m} by first rounding ${n} to the nearest hundred.`, Math.round(n / 100) * 100 * m, 'estimate'); },
+      () => { let a = R(3, 9) / 10, b = r2(a - R(1, 9) / 100 + (Math.random() < .5 ? 0.05 : 0)); if (b === a) b = r2(a - 0.02); return decQ(`Which is GREATER: ${a} or ${b}? Type it.`, Math.max(a, b), 'compare'); },
+      () => { const price = P([15, 18, 24, 35]), bud = P([150, 200, 250]), lent = 10 * R(2, 5); return Q(`Dina has ${peso(bud)}. She lends ${peso(lent)} to a friend. Notebooks cost ${peso(price)} each. What is the GREATEST number of notebooks she can buy with what is left?`, Math.floor((bud - lent) / price), 'multi'); }
+    ]
+  };
+  /* ---------------- GRADE 5 ---------------- */
+  const G5 = {
+    easy: [
+      () => { const a = R(2, 20), b = R(2, 9), c = R(2, 9); return Math.random() < .5 ? Q(`${a} + ${b} × ${c}`, a + b * c, 'comp', { x: `${a}+${b}*${c}` }) : Q(`(${a} + ${b}) × ${c}`, (a + b) * c, 'comp', { x: `(${a}+${b})*${c}` }); },
+      () => { const g = P([2, 3, 4, 5, 6, 8, 9, 12]); let p, q; do { p = R(2, 7); q = R(2, 7); } while (gcd(p, q) !== 1 || p === q); return Q(`What is the GCF (greatest common factor) of ${g * p} and ${g * q}?`, g, 'comp'); },
+      () => { const [a, b] = P([[4, 6], [6, 8], [6, 9], [8, 12], [10, 15], [4, 10], [9, 12], [12, 18]]); let l = a; while (l % b) l += a; return Q(`What is the LCM (least common multiple) of ${a} and ${b}?`, l, 'comp'); },
+      () => { let a = R(11, 49); if (a % 10 === 0) a++; a /= 10; const b = R(2, 9); return decQ(`${a} × ${b}`, a * b, 'comp', { x: `${a}*${b}` }); }
+    ],
+    avg: [
+      () => { const [a, b] = P([[2, 3], [2, 5], [3, 4], [4, 6], [2, 7], [3, 5], [6, 8], [4, 5], [3, 8]]); let n1, n2; do { n1 = R(1, a - 1); } while (gcd(n1, a) !== 1); do { n2 = R(1, b - 1); } while (gcd(n2, b) !== 1); return fracQ(`${F(n1, a)} + ${F(n2, b)}`, n1 * b + n2 * a, a * b, 'comp'); },
+      () => { const d = P([3, 4, 5, 8]); let n; do { n = R(1, d - 1); } while (gcd(n, d) !== 1); const k = R(3, 12); return Q(`What is ${F(n, d)} of ${d * k}?`, n * k, 'comp'); },
+      () => { const p = P([10, 20, 25, 50, 75]), base = P([40, 60, 80, 120, 200, 360]); return (p * base) % 100 ? Q(`What is 10% of ${base}?`, base / 10, 'comp') : Q(`What is ${p}% of ${base}?`, p * base / 100, 'comp'); },
+      () => { const l = R(3, 9), w = R(2, 6), h = R(2, 5); return Q(`A box is ${l} cm long, ${w} cm wide and ${h} cm high. What is its VOLUME in cm³?`, l * w * h, 'real'); },
+      () => { const k = R(2, 5), len = r2(k * R(11, 25) / 10); return decQ(`A ribbon ${len} m long is cut into ${k} equal pieces. How long is each piece (in m)?`, len / k, 'real'); }
+    ],
+    chal: [
+      () => { const m = 12 * R(10, 30); return Q(`Mia had ${peso(m)}. She spent ${F(1, 4)} of it on food, then ${F(1, 3)} of the REMAINING money on books. How much money is left (in pesos)?`, m - m / 4 - (m * 3 / 4) / 3, 'multi'); },
+      () => { const [a, b] = P([[2, 3], [2, 5], [3, 4], [3, 5], [4, 5]]); return fracQ(`Ken says ${F(1, a)} + ${F(1, b)} = ${F(2, a + b)} because he added the tops and the bottoms. What is the correct sum?`, a + b, a * b, 'error'); },
+      () => { const g = P([2, 3, 4, 5, 6]); let p, q; do { p = R(2, 7); q = R(2, 7); } while (gcd(p, q) !== 1 || p === q); const A = g * p, B = g * q; return Q(`Two numbers have a GCF of ${g}. Their product is ${A * B}. What is their LCM? <small>(Hint: GCF × LCM = product)</small>`, A * B / g, 'logic'); },
+      () => { const L = R(4, 8), km = L * 15, k2 = R(2, 4); return Q(`A car uses ${L} liters of gasoline to travel ${km} km. At the same rate, how many liters does it need for ${km * k2} km?`, L * k2, 'real'); },
+      () => { const [n, d] = P([[3, 5], [2, 5], [3, 4], [1, 4], [7, 10]]), dv = r2(n / d + P([-0.05, 0.05, 0.1, -0.1])); return decQ(`Which is LARGER: ${F(n, d)} or ${dv}? Type the larger one as a decimal.`, Math.max(n / d, dv), 'compare'); },
+      () => { const a = R(3, 6), b = R(2, 4), x = R(2, 9); return Q(`Find the missing number:<br>(☐ + ${a}) × ${b} = ${(x + a) * b}`, x, 'missing'); }
+    ]
+  };
+  /* ---------------- GRADE 6 ---------------- */
+  const G6 = {
+    easy: [
+      () => { const [b, e] = P([[2, 5], [2, 6], [3, 3], [3, 4], [5, 3], [10, 4], [4, 3], [2, 7], [6, 2], [7, 2], [9, 2], [11, 2], [12, 2], [2, 8], [10, 3], [6, 3]]); return Q(`${b}${sup(e)}`, b ** e, 'comp', { x: `${b}**${e}` }); },
+      () => { const a = R(2, 6), b = R(1, 9), x = R(2, 9); return Q(`Evaluate ${a}x + ${b} when x = ${x}.`, a * x + b, 'comp'); },
+      () => { const k = R(2, 6); let p, q; do { p = R(1, 6); q = R(2, 7); } while (gcd(p, q) !== 1 || p >= q); return Q(`Write the ratio ${p * k} : ${q * k} in simplest form: ${p} : ☐`, q, 'missing'); },
+      () => { const a = R(12, 99) / 10, b = P([2, 4, 5]); return decQ(`${r2(a * b)} ÷ ${b}`, a, 'comp'); }
+    ],
+    avg: [
+      () => { const pr = P([400, 500, 800, 1200, 1500]), d = P([10, 15, 20, 25, 30]); return Q(`A bag costs ${peso(pr)}. It is on sale at ${d}% off. What is the SALE price (in pesos)?`, pr * (100 - d) / 100, 'real'); },
+      () => { const b = 2 * R(3, 9), h = R(3, 10); return Q(`${triPic(b, h, 'cm')}What is the AREA of this triangle in cm²?`, b * h / 2, 'visual', { v: 1 }); },
+      () => { const n = 5, mean = R(10, 20); const xs = Array.from({ length: n - 1 }, () => mean + R(-5, 5)); xs.push(mean * n - xs.reduce((s, x) => s + x, 0)); return Q(`Quiz scores: ${shuffle(xs).join(', ')}. What is the MEAN (average) score?`, mean, 'reason'); },
+      () => { const [p, q] = P([[2, 3], [3, 4], [4, 5], [3, 5], [2, 5], [5, 7]]), k = R(10, 60); return Q(`${peso((p + q) * k)} is shared between Ana and Ben in the ratio ${p} : ${q}. How much does Ben get (in pesos)?`, q * k, 'real'); },
+      () => { const per = R(10, 25), t1 = R(2, 4), t2 = R(5, 9); return Q(`A printer prints ${per * t1} pages in ${t1} minutes. How many pages can it print in ${t2} minutes?`, per * t2, 'real'); }
+    ],
+    chal: [
+      () => { const p = P([500, 1000, 2000]), r = P([10, 20, 25]); return Q(`A ${peso(p)} item's price is INCREASED by ${r}%, then the new price is DECREASED by ${r}%. What is the final price (in pesos)? <small>(Is it the same as the start?)</small>`, p * (1 + r / 100) * (1 - r / 100), 'reason'); },
+      () => { const r = P([2, 3, 4, 5, 6, 10, 20]), k = R(0, 2); return k === 0 ? decQ(`Find the AREA of a circle with radius ${r} cm. Use π = 3.14. (cm²)`, 3.14 * r * r, 'real') : k === 1 ? decQ(`A round table has a DIAMETER of ${2 * r} dm. What is its circumference? Use π = 3.14. (dm)`, 3.14 * 2 * r, 'real') : decQ(`A circular garden has a radius of ${r} m. How long is the fence around it? Use π = 3.14. (m)`, 2 * 3.14 * r, 'real'); },
+      () => { const [b, e] = P([[2, 3], [3, 3], [2, 4], [4, 3], [5, 3], [3, 4], [2, 5], [6, 3], [10, 3]]); const wrong = b * e; return Q(`Lyn says ${b}${sup(e)} = ${wrong}. What did she do wrong? Type the correct value of ${b}${sup(e)}.`, b ** e, 'error'); },
+      () => { const a = R(2, 5), b = R(2, 5), c = R(2, 4); return Q(`${a} + ${b} × ${c}${sup(2)}`, a + b * c * c, 'comp', { x: `${a}+${b}*${c}**2` }); },
+      () => { const x = R(4, 15), k = R(2, 4), m = R(3, 9); return Q(`I think of a number. I multiply it by ${k}, then subtract ${m}. The result is ${k * x - m}. What is my number?`, x, 'logic'); },
+      () => { const L = R(6, 12), W = R(4, 8), b = R(2, L - 2), h = 2 * R(1, Math.floor(W / 2)); return Q(`A ${L} m × ${W} m rectangular lawn has a triangular flower bed (base ${b} m, height ${h} m) inside it. How many square meters of the lawn is GRASS?`, L * W - b * h / 2, 'multi'); }
+    ]
+  };
+  /* ---------------- GRADE 7 ---------------- */
+  const G7 = {
+    easy: [
+      () => { const a = R(-20, -1), b = R(1, 25); return Q(`${sg(a)} + ${b}`, a + b, 'comp', { x: `(${a})+${b}` }); },
+      () => { const a = R(-9, -2), b = R(-9, 9) || 3; return Q(`${n2(a)} × ${n2(b)}`, a * b, 'comp', { x: `(${a})*(${b})` }); },
+      () => { const b = R(2, 9), q = R(-9, -2); return Q(`${sg(b * q)} ÷ ${b}`, q, 'comp', { x: `(${b * q})/${b}` }); },
+      () => { const a = R(5, 20), b = R(1, 15); return Q(`|−${a}| − |${b}|`, a - b, 'comp'); },
+      () => { const a = R(-5, 5), b = R(-4, 6); return Q(`Evaluate 2a − 3b when a = ${sg(a)} and b = ${sg(b)}.`, 2 * a - 3 * b, 'comp', { x: `2*(${a})-3*(${b})` }); }
+    ],
+    avg: [
+      () => { const x = R(-6, 12), a = R(2, 7), b = R(-12, 15) || 4; return Q(`Solve: ${a}x ${pm(b)} = ${a * x + b}`, x, 'comp', { eq: 1 }); },
+      () => { const a = R(3, 9), b = R(2, a - 1), c = R(1, 9), d = R(1, 9), ask = P(['coefficient of x', 'constant term']); return Q(`Simplify ${a}x + ${c} − ${b}x + ${d}. What is the ${ask}?`, ask === 'constant term' ? c + d : a - b, 'reason'); },
+      () => { const t0 = R(-8, -1), up = R(5, 15), dn = R(3, 12); return Q(`The temperature at dawn is ${sg(t0)}°C. It rises ${up}°C by noon, then falls ${dn}°C by night. What is the night temperature in °C?`, t0 + up - dn, 'real'); },
+      () => { const kind = P([90, 180]), a = R(20, kind - 20); return Q(`Angle A and angle B are ${kind === 90 ? 'COMPLEMENTARY' : 'SUPPLEMENTARY'}. If angle A = ${a}°, what is angle B in degrees?`, kind - a, 'reason'); },
+      () => { const a = R(2, 5), b = R(1, 9), lim = R(15, 40); return Q(`What is the GREATEST integer x that makes ${a}x + ${b} < ${lim} true?`, Math.ceil((lim - b) / a) - 1, 'reason'); }
+    ],
+    chal: [
+      () => { const n = R(10, 40); return Q(`The sum of three consecutive integers is ${3 * n + 3}. What is the LARGEST of the three?`, n + 2, 'logic'); },
+      () => { const x = R(3, 12), b = R(3, 9), a = R(2, 4); const c = a * x + b, wrong = (c + b) / a; return Q(`Ria solved ${a}x + ${b} = ${c}. She ADDED ${b} to both sides and got x = ${r2(wrong)}. What is the correct value of x?`, x, 'error'); },
+      () => { const [a, b] = P([[4, 8], [3, 6], [2, 6], [4, 6], [5, 10], [3, 4]]); const n1 = -R(1, a - 1), n2 = R(1, b - 1); return fracQ(`${F(n1, a)} + ${F(n2, b)}`, n1 * b + n2 * a, a * b, 'comp'); },
+      () => { const k = R(2, 6), a = R(2, 5), b = R(1, 9), ask = P(['coefficient of x', 'constant term']); return Q(`Use the distributive property: ${k}(${a}x − ${b}). What is the ${ask} of the answer?`, ask === 'constant term' ? -k * b : k * a, 'reason'); },
+      () => { const xs = Array.from({ length: 7 }, () => R(1, 15)); const s = xs.slice().sort((p, q) => p - q); return Q(`Find the MEDIAN of: ${xs.join(', ')}`, s[3], 'reason'); },
+      () => { const w = R(3, 10), d = R(2, 6), P2 = 2 * (w + w + d); return Q(`A rectangle's length is ${d} cm more than its width. Its perimeter is ${P2} cm. What is its WIDTH in cm?`, w, 'multi'); }
+    ]
+  };
+  /* ---------------- GRADE 8 ---------------- */
+  const G8 = {
+    easy: [
+      () => { const m = R(-4, 5) || 2, x1 = R(-4, 4), b = R(-5, 5), dx = R(1, 4); return Q(`What is the SLOPE of the line through (${x1}, ${m * x1 + b}) and (${x1 + dx}, ${m * (x1 + dx) + b})?`, m, 'comp'); },
+      () => { const a = R(2, 9), b = R(a + 1, 15), k = R(2, 6); return Q(`Solve the proportion: x / ${b * k} = ${a} / ${b}`, a * k, 'comp', { eq: 1 }); },
+      () => { const x = R(-3, 4); return Q(`Evaluate x² − 2x + 5 when x = ${sg(x)}.`, x * x - 2 * x + 5, 'comp', { x: `(${x})**2-2*(${x})+5` }); }
+    ],
+    avg: [
+      () => { const x = R(-5, 12), a = R(4, 9), c = R(2, a - 1), b = R(-10, 10) || 7, d = (a - c) * x + b; return Q(`Solve: ${a}x ${pm(b)} = ${c}x ${pm(d)}`, x, 'comp', { eq: 1 }); },
+      () => { const x = R(5, 20), k = R(2, 4), a = R(1, 6), c = R(1, k - 1 || 1), rhs = k * (x - a) - c * x; return Q(`Solve: ${k}(x − ${a}) = ${c === 1 ? '' : c}x${rhs ? ' ' + pm(rhs) : ''}`, x, 'comp', { eq: 1 }); },
+      () => { const o = P([20, 40, 60, 80, 120, 200, 400]), p = P([10, 25, 50]), up = Math.random() < .5; return Q(`A price changes from ${peso(o)} to ${peso(o * (up ? 100 + p : 100 - p) / 100)}. What is the PERCENT ${up ? 'increase' : 'decrease'}?`, p, 'real'); },
+      () => { const m = R(-3, 4) || 2, x = R(1, 5), b = R(-6, 8); return Q(`A line has slope ${sg(m)} and passes through (${x}, ${m * x + b}). What is its y-intercept?`, b, 'reason'); },
+      () => { const n = R(5, 10), ask = P(['sum of interior angles', 'one exterior angle']); return ask === 'one exterior angle' && 360 % n ? Q(`What is the sum of the interior angles of a ${n}-sided polygon (in degrees)?`, (n - 2) * 180, 'reason') : Q(`A regular polygon has ${n} sides. What is ${ask === 'one exterior angle' ? 'the measure of ONE exterior angle' : 'the SUM of its interior angles'} (in degrees)?`, ask === 'one exterior angle' ? 360 / n : (n - 2) * 180, 'reason'); }
+    ],
+    chal: [
+      () => { const A = P([120, 150, 100]), C = P([60, 80, 50]), n = R(8, 15), a = R(2, n - 2); return Q(`Adult tickets cost ${peso(A)} and child tickets cost ${peso(C)}. ${n} tickets were sold for ${peso(a * A + (n - a) * C)}. How many ADULT tickets were sold?`, a, 'multi'); },
+      () => { const a = R(2, 5), b = R(2, 9), x = R(1, 6); return Q(`Sam simplified ${a}(x + ${b}) as ${a}x + ${b}. Using the CORRECT simplification, what is its value when x = ${x}?`, a * (x + b), 'error'); },
+      () => { const bud = P([500, 800, 1000]), spent = 10 * R(5, 20), each = P([45, 55, 65, 75]); return Q(`You have ${peso(bud)} and already spent ${peso(spent)}. Each ticket costs ${peso(each)}. Write an inequality and solve it: what is the MOST number of tickets you can still buy?`, Math.floor((bud - spent) / each), 'real'); },
+      () => { const s = P([10000, 25000, 50000, 100000]), cm = R(2, 12); return decQ(`A map has a scale of 1 : ${s.toLocaleString('en-US')}. Two towns are ${cm} cm apart on the map. What is the real distance in KILOMETERS?`, cm * s / 100000, 'real'); },
+      () => { const [a, b, c] = P([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]]); return Q(`A right triangle has legs ${a} cm and ${b} cm. How long is the hypotenuse (in cm)?`, c, 'reason'); }
+    ]
+  };
+  /* ---------------- GRADE 9 ---------------- */
+  const G9 = {
+    easy: [
+      () => { const x = R(3, 15); return Q(`Solve x² = ${x * x}, where x > 0.`, x, 'comp', { eq: 1 }); },
+      () => { const [k, r] = P([[5, 2], [6, 2], [3, 3], [4, 3], [2, 5], [3, 5], [4, 2], [2, 7]]); return Q(`Simplify: √${k * k * r} = ☐√${r}`, k, 'missing'); },
+      () => { const b = P([2, 3, 5, 10, 'a', 'x']), m = R(2, 8), n = R(2, 8); return Q(`${b}${sup(m)} × ${b}${sup(n)} = ${b}${sup('?')}. What is the exponent?`, m + n, 'comp'); },
+      () => { const b = R(-7, -1), c = R(1, 10), x = R(-3, 5); return Q(`f(x) = ${poly([[1, 2], [b, 1], [c, 0]])}. Find f(${sg(x)}).`, x * x + b * x + c, 'comp', { x: `(${x})**2+(${b})*(${x})+${c}` }); }
+    ],
+    avg: [
+      () => { let p = R(1, 9), q = R(1, 9); while (p === q) q = R(1, 9); return Q(`${poly([[1, 2], [-(p + q), 1], [p * q, 0]])} = 0<br>What is the LARGER root?`, Math.max(p, q), 'comp'); },
+      () => { const a = P([1, 2, 3]), s = R(-6, 9), c = R(-9, 9) || 1; return fracQ(`For ${poly([[a, 2], [-a * s, 1], [c, 0]])} = 0, what is the SUM of the roots?`, a * s, a, 'reason'); },
+      () => { const x = R(3, 15), y = R(1, x - 1); return Q(`Solve the system: x + y = ${x + y} and x − y = ${x - y}. What is x?`, x, 'comp'); },
+      () => { const k = R(2, 6), x1 = R(2, 6), x2 = R(7, 12), inv = Math.random() < .4; if (inv) { const c = k * x1 * x2; return Q(`y varies INVERSELY as x. When x = ${x1}, y = ${c / x1}. Find y when x = ${x2}.`, c / x2, 'reason'); } return Q(`y varies DIRECTLY as x. When x = ${x1}, y = ${k * x1}. Find y when x = ${x2}.`, k * x2, 'reason'); },
+      () => { const b = R(-8, 8), c = R(-6, 9), a = P([1, 1, 2]); return Q(`Find the DISCRIMINANT (b² − 4ac) of ${poly([[a, 2], [b, 1], [c, 0]])} = 0.`, b * b - 4 * a * c, 'comp'); }
+    ],
+    chal: [
+      () => { const w = R(3, 12), d = R(2, 6); return Q(`A rectangle's length is ${d} m more than its width. Its area is ${w * (w + d)} m². What is its WIDTH in meters?`, w, 'real'); },
+      () => { const [ang, fn, h] = P([[30, 'opposite', 0], [60, 'adjacent', 0]]), hyp = 2 * R(3, 12); return Q(`In a right triangle the hypotenuse is ${hyp} cm and one acute angle is ${ang}°. How long is the side ${fn} to that angle? <small>(sin 30° = cos 60° = ½)</small>`, hyp / 2, 'reason'); },
+      () => { const r = R(4, 12); return Q(`Lia says the solutions of x² = ${r * r} are x = ${r} only. She missed one. What is the OTHER solution?`, -r, 'error'); },
+      () => { const n = R(5, 15), p = R(3, 12), cn = P([25, 30, 40]), cp = P([8, 10, 12, 15]); return Q(`Notebooks cost ${peso(cn)} each and pens cost ${peso(cp)} each. Kiko bought ${n + p} items for ${peso(n * cn + p * cp)}. How many NOTEBOOKS did he buy?`, n, 'multi'); },
+      () => { const h = R(-4, 5), k = R(-6, 6), ask = P(['x-coordinate of the vertex', 'MINIMUM value of y']); return Q(`y = ${poly([[1, 2], [-2 * h, 1], [h * h + k, 0]])}. What is the ${ask}?`, ask.startsWith('x') ? h : k, 'reason'); }
+    ]
+  };
+  /* ---------------- GRADE 10 ---------------- */
+  const G10 = {
+    easy: [
+      () => { const a = R(-5, 9), d = R(-4, 6) || 3, n = R(8, 20); return Q(`Arithmetic sequence: a₁ = ${a}, d = ${d}. Find a${String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[c]).join('')}.`, a + (n - 1) * d, 'pattern'); },
+      () => { const a = R(1, 5), r = P([2, 3, -2]), seq = [0, 1, 2, 3].map(i => a * r ** i); return Q(`Geometric sequence: ${seq.join(', ')}, ☐`, a * r ** 4, 'pattern'); },
+      () => { const [desc, n] = P([['a number greater than 4', 2], ['an even number', 3], ['a prime number', 3], ['a multiple of 3', 2], ['a number less than 3', 2], ['a number greater than 1', 5], ['a factor of 6', 4], ['an odd number less than 5', 2], ['a 7', 0]].filter(x => x[1] > 0)); return fracQ(`A fair die is rolled. What is the probability of getting ${desc}?`, n, 6, 'comp'); },
+      () => { const c = R(-5, 5), b = R(-3, 3), r = R(-3, 3) || 2; return Q(`Remainder Theorem: find the remainder of (${poly([[1, 3], [b, 1], [c, 0]])}) ÷ (x ${pm(-r)}).`, r ** 3 + b * r + c, 'comp'); }
+    ],
+    avg: [
+      () => { const a = R(1, 9), d = R(2, 5), n = R(8, 15); return Q(`Find the SUM of the first ${n} terms of the arithmetic sequence ${a}, ${a + d}, ${a + 2 * d}, …`, n * (2 * a + (n - 1) * d) / 2, 'comp'); },
+      () => { const n = R(5, 12); return Q(`${n} friends meet and each person shakes hands with every other person once. How many handshakes are there?`, n * (n - 1) / 2, 'real'); },
+      () => { const arc = 2 * R(20, 80), ask = Math.random() < .5; return ask ? Q(`An inscribed angle intercepts an arc of ${arc}°. What is the measure of the inscribed angle?`, arc / 2, 'reason') : Q(`An inscribed angle measures ${arc / 2}°. What is the measure of its intercepted arc?`, arc, 'reason'); },
+      () => { const [a, b, c] = P([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10]]), x = R(-4, 4), y = R(-4, 4); return Q(`Find the distance between (${x}, ${y}) and (${x + a}, ${y + b}).`, c, 'comp'); },
+      () => { const n = R(5, 8), r = P([2, 3]); let p = 1; for (let i = 0; i < r; i++) p *= n - i; return Q(`In how many ways can a President${r === 3 ? ', Vice President and Secretary' : ' and a Vice President'} be chosen from ${n} candidates?`, p, 'real'); }
+    ],
+    chal: [
+      () => { const k = R(0, 2);
+        if (k === 0) { const s = R(3, 11); let c = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a + b === s) c++; return fracQ(`Two fair dice are rolled. What is the probability that the SUM is ${s}?`, c, 36, 'reason'); }
+        if (k === 1) { const r = R(2, 6), b = R(2, 6); return fracQ(`A bag has ${r} red and ${b} blue marbles. Two marbles are drawn WITHOUT replacement. What is the probability that BOTH are red?`, r * (r - 1), (r + b) * (r + b - 1), 'reason'); }
+        const n = R(2, 4); return fracQ(`${n} fair coins are tossed. What is the probability of getting AT LEAST one head?`, 2 ** n - 1, 2 ** n, 'reason'); },
+      () => { const a = R(1, 4), r = P([2, 3]), n = R(4, 6); return Q(`Find the sum of the first ${n} terms of the geometric sequence ${a}, ${a * r}, ${a * r * r}, …`, a * (r ** n - 1) / (r - 1), 'comp'); },
+      () => { const h = R(-5, 5), k = R(-5, 5), [p, q, rr] = P([[3, 4, 5], [6, 8, 10], [5, 12, 13]]); const E = h * h + k * k - rr * rr; return Q(`What is the RADIUS of the circle x² + y²${h ? ' ' + pm(-2 * h) + 'x' : ''}${k ? ' ' + pm(-2 * k) + 'y' : ''}${E ? ' ' + pm(E) : ''} = 0? <small>(Complete the square.)</small>`, rr, 'reason'); },
+      () => { const a = R(2, 9), d = R(2, 6), n = R(8, 15); return Q(`Jo says the ${n}th term of ${a}, ${a + d}, ${a + 2 * d}, … is ${a + n * d} because ${a} + ${n} × ${d} = ${a + n * d}. What is the correct ${n}th term?`, a + (n - 1) * d, 'error'); },
+      () => { const n = R(4, 6), f = x => x <= 1 ? 1 : x * f(x - 1), kind = Math.random() < .5; return kind ? Q(`In how many different ways can ${n} students stand in a line?`, f(n), 'logic') : (() => { const w = P(['MATH', 'PLAY', 'GAME', 'BRAIN', 'LEARN']), r = P([2, 3]); let p = 1; for (let i = 0; i < r; i++) p *= w.length - i; return Q(`How many different ${r}-letter arrangements can be made from the letters of the word ${w}, using each letter at most once?`, p, 'logic'); })(); },
+      () => { const m = R(2, 5), b = R(-5, 5), y0 = R(5, 20); return Q(`For f(x) = ${poly([[m, 1], [b, 0]])}, find x so that f(x) = ${m * y0 + b}.`, y0, 'reason'); }
+    ]
+  };
+  const nice = t => t.replace(/(^|[\s(,:=\[])-(\d)/g, '$1−$2');
+  const BANK = [null, G1, G2, G3, G4, G5, G6, G7, G8, G9, G10];
+
+  /* ---------- level deck (30% / 40% / 30%) and duplicate guard ---------- */
+  const decks = {}, recent = [];
+  const nextLevel = g => { if (!decks[g] || !decks[g].length) decks[g] = shuffle(['easy', 'easy', 'easy', 'avg', 'avg', 'avg', 'avg', 'chal', 'chal', 'chal']); return decks[g].pop(); };
+  const lastGen = {};
+  function problem(g, level, opts = {}) {
+    g = clamp(g || 1, 1, 10); level = level || nextLevel(g);
+    let list = BANK[g][level];
+    for (let i = 0; i < 25; i++) {
+      const idx = Math.floor(Math.random() * list.length);
+      if (list.length > 1 && lastGen[g + level] === idx && i < 10) continue;   // vary the question type
+      const p = list[idx]();
+      if (opts.short && (p.v || plain(p.t).length >= 70)) continue;
+      const key = plain(p.t);
+      if (recent.includes(key) && i < 20) continue;
+      recent.push(key); if (recent.length > 60) recent.shift();
+      lastGen[g + level] = idx;
+      p.t = nice(p.t); p.level = level; p.grade = g; return p;
+    }
+    if (opts.short && level !== 'easy') return problem(g, level === 'chal' ? 'avg' : 'easy', opts);
+    const p = list[0](); p.t = nice(p.t); p.level = level; p.grade = g; return p;
+  }
+  /* ---------- a question whose answer is exactly v (v: whole number 1–60) ---------- */
+  function problemFor(g, v, level = 'avg', opts = {}) {
+    g = clamp(g || 1, 1, 10); const L = level;
+    let p;
+    if (g === 1) p = P(L === 'easy' ? [() => { const b = R(1, 9); return Q(`${v + b} − ${b}`, v, 'comp'); }, () => { if (v < 2) return Q(`${v + 1} − 1`, v, 'comp'); const b = R(1, v - 1); return Q(`${v - b} + ${b}`, v, 'comp'); }]
+      : [() => { const b = R(2, 9); return Q(`☐ + ${b} = ${v + b}`, v, 'missing'); }, () => { const b = R(2, 8); const n = nm(); return Q(`${n} had some marbles. ${n} got ${b} more. Now ${n} has ${v + b} marbles. How many marbles did ${n} have at first?`, v, 'real'); }])();
+    else if (g === 2) p = P(L === 'easy' ? [() => { const b = R(11, 40); return Q(`${v + b} − ${b}`, v, 'comp'); }] : [() => { const b = R(12, 45); return Q(`☐ + ${b} = ${v + b}`, v, 'missing'); }, () => { const a = R(20, 60); return Q(`${a + v} − ☐ = ${a}`, v, 'missing'); }, () => { const c = R(10, 40); return Q(`A jeepney had some passengers. ${c} more got on. Now there are ${v + c}. How many were on at first?`, v, 'real'); }])();
+    else if (g <= 4) p = P(L === 'easy' ? [() => { const k = R(2, 9); return Q(`${v * k} ÷ ${k}`, v, 'comp'); }] : [() => { const k = R(3, 9); return Q(`${k} × ☐ = ${k * v}`, v, 'missing'); }, () => { const k = R(3, 8), c = R(1, 9); return Q(`☐ × ${k} + ${c} = ${v * k + c}`, v, 'missing'); }, () => { const k = R(3, 6); return Q(`${v * k} cookies are packed equally into ${k} boxes. How many cookies are in each box?`, v, 'real'); }])();
+    else if (g <= 6) p = P(L === 'easy' ? [() => { const a = R(2, 9), b = R(2, 9), c = a * b - v; return c >= 0 ? Q(`${a} × ${b} − ${c}`, v, 'comp') : Q(`${a} × ${b} + ${-c}`, v, 'comp'); }] : [() => { const d = P([2, 3, 4, 5]), n = R(1, d - 1); return v * d % n ? Q(`${v * 4} ÷ 4`, v, 'comp') : Q(`${F(n, d)} of ${v * d / n} = ?`, v, 'comp'); }, () => { const p2 = P([10, 20, 25, 50]); return Q(`${p2}% of ${v * 100 / p2} = ?`, v, 'comp'); }, () => { const k = R(2, 5), m = R(1, 9); return Q(`(${v * k + m} − ${m}) ÷ ${k}`, v, 'comp'); }])();
+    else if (g <= 8) p = P(L === 'easy' ? [() => { const a = R(2, 7); let c = R(-12, 15) || 3; return Q(`${a}x ${pm(c)} = ${a * v + c}`, v, 'comp', { eq: 1 }); }] : [() => { const a = R(5, 9), c = R(2, a - 1), b = R(-9, 9), d = (a - c) * v + b; return Q(`${a}x ${pm(b)} = ${c}x ${pm(d)}`, v, 'comp', { eq: 1 }); }, () => { const k = R(2, 5), m = R(1, 9); return Q(`${k}(x − ${m}) = ${k * (v - m)}`, v, 'comp', { eq: 1 }); }, () => Q(`The sum of three consecutive integers is ${3 * v + 3}. What is the SMALLEST?`, v, 'logic')])();
+    else p = P(L === 'easy' ? [() => { const k = R(2, 4); let c = R(-9, 9) || 2; return Q(`${k}(x ${pm(c)}) = ${k * (v + c)}`, v, 'comp', { eq: 1 }); }] : [() => { const r = R(1, Math.max(1, v - 1)); return r === v ? Q(`x² = ${v * v}, x > 0`, v, 'comp', { eq: 1 }) : Q(`x² ${pm(-(v + r))}x ${pm(v * r)} = 0. Larger root?`, v, 'comp'); }, () => { const y = R(1, Math.max(1, v)); return Q(`x + y = ${v + y} and x − y = ${v - y}. Find x.`, v, 'comp'); }, () => { const a = R(1, 5), d = R(2, 4); return Q(`Which term number of the sequence ${a}, ${a + d}, ${a + 2 * d}, … is equal to ${a + (v - 1) * d}?`, v, 'pattern'); }])();
+    p.t = nice(p.t); p.grade = g; p.level = L;
+    if (opts.error) {   // turn it into an error-analysis question
+      let wrong = v + P([-3, -2, -1, 1, 2, 3, 10]); if (wrong === v || wrong < 0) wrong = v + 1;
+      p = Object.assign({}, p, { t: `${MathGen.fmt(p)}<div style="font-size:.6em;margin-top:8px;color:#c92a2a">A suspect's note says the answer is <b>${wrong}</b>. That is WRONG.<br>What is the correct answer?</div>`, html: null, f: 'error', wrapped: 1 });
+    }
+    return p;
+  }
+  /* ---------- Bridge: measurement & geometry giving a length L (meters, 4–13) ---------- */
+  function measureFor(g, L, level = 'avg') {
+    const q = (t, f = 'real') => Q(t, L, f);
+    if (g === 1) { const a = R(1, L - 1); return Math.random() < .5 ? q(`Two ropes, ${a} m and ${L - a} m long, fit the gap exactly end to end. How long is the gap (m)?`) : q(`The gap is ${L + 3} m minus 3 m. How long is it?`, 'comp'); }
+    if (g === 2) { const a = R(2, 6); return P([q(`The gap is ${a} m shorter than a ${L + a} m rope. How long is the gap (m)?`), q(`The gap is ${L * 100} cm. How many METERS is that? (100 cm = 1 m)`, 'comp')]); }
+    if (g === 3) return P([q(`A square has a perimeter of ${4 * L} m. The gap is as long as ONE side. How long is the gap (m)?`, 'reason'), q(`The gap is ${L * 100} cm wide. How many meters is that?`, 'comp')]);
+    if (g === 4) { const w = R(2, 6); return P([q(`A rectangular lot has an area of ${L * w} m² and a width of ${w} m. The gap is as long as the lot's LENGTH. How long is it (m)?`, 'reason'), q(`The gap is ${L * 1000} mm. How many meters is that? (1 m = 1000 mm)`, 'comp')]); }
+    if (g === 5) { if (L % 3 === 0 && Math.random() < .5) return q(`The gap is ${F(3, 4)} of a ${L * 4 / 3} m rope. How long is the gap (m)?`, 'comp'); const sc = P([2, 4, 5]); return q(`On the plan, 1 cm stands for ${sc} m. The gap measures ${r2(L / sc)} cm on the plan. How long is the real gap (m)?`); }
+    if (g === 6) { const p2 = P([20, 25, 50]); return P([q(`A square garden has an AREA of ${L * L} m². The gap is as long as one side. How long is it (m)?`, 'reason'), q(`The gap is ${p2}% of a ${L * 100 / p2} m cable. How long is it (m)?`, 'comp')]); }
+    if (g <= 8) { const a = P([2, 3]); let x = R(1, Math.floor((L - 1) / a)); const b = L - a * x, k = R(2, 5), m = R(1, 9); return q(`The gap is (${a}x ${pm(b)}) m long, where ${k}x − ${m} = ${k * x - m}. How long is the gap (m)?`, 'multi'); }
+    // grades 9–10: trig / coordinates
+    if (L % 2 === 0 && Math.random() < .5) return q(`A support cable makes a 30° angle with the ground and reaches a height of ${L / 2} m. How long is the cable (= gap length) in m? <small>(sin 30° = ½)</small>`, 'reason');
+    const [a, b, c] = P([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [4, 3, 5], [12, 5, 13]].filter(t => t[2] === L) .concat([[0, L, L]]));
+    return a ? q(`On a site map, the bridge goes from point (1, 2) to point (${1 + a}, ${2 + b}). Each unit is 1 m. How long is the bridge (m)?`, 'reason') : q(`On a site map, the bridge goes from (−2, 3) to (${L - 2}, 3). Each unit is 1 m. How long is the bridge (m)?`, 'comp');
+  }
+  return { problem, problemFor, measureFor, BANK };
+})();
 /* ===== 1. MATH ESCAPE ROOM ===== */
 GAMES.push({
   id: 'escape', emoji: '🚪', name: 'Math Escape Room', tag: 'Explore · Discover', color: '#7048e8',
@@ -660,11 +984,11 @@ GAMES.push({
   goal: 'Escape 3 locked rooms before the timer reaches zero!',
   how: ['Tap objects in the room to search them. Some hide math clues, some hide nothing… and one hides a key!',
     'Solve a clue to reveal a secret digit.',
-    'Locked things (🔒) need the key first.',
+    'Locked things (🔒) need the key first. Their clue is CONNECTED: you must use the digits from two other clues!',
     'The door shows the order of the clues. Type the digits in that order to escape.',
     'Wrong answers cost time. An hourglass ⏳ somewhere gives you bonus time.'],
   controls: 'Click or tap objects and the door. Type answers or use the on-screen keypad.',
-  skills: g => g <= 2 ? 'Addition & subtraction' : g <= 4 ? 'Multiplication, division, mixed operations' : g <= 6 ? 'Order of operations' : 'Solving equations for x',
+  skills: g => (g <= 2 ? 'Missing numbers, place value, word problems' : g <= 4 ? 'Multiplication, division, missing factors' : g <= 6 ? 'Fractions & percents of numbers, order of operations' : g <= 8 ? 'Linear equations, integers' : 'Quadratics, systems, sequences') + '. Rooms get harder: Easy → Average → Challenging, and connected clues combine two answers.',
   start(c) {
     const ROOMS = [
       { name: 'The Old Library', bg: 'linear-gradient(#4a2c1d 0 62%,#7a4b2e 62%)', objs: [
@@ -685,10 +1009,26 @@ GAMES.push({
     const st = c.stage;
     function setup() {
       room = ROOMS[ri]; t = TIME; found = {}; haveKey = false; solvedObjs = new Set();
-      room.objs.forEach(o => { if (o.clue) o.d = rand(1, 9); });
+      const clues = room.objs.filter(o => o.clue), A = clues.find(o => !o.locked && o !== clues[1]) || clues[0], B = clues.filter(o => !o.locked && o !== A)[0], C = clues.find(o => o.locked);
+      // the locked clue is CONNECTED: its digit is computed from the other two digits
+      for (let k = 0; k < 400; k++) {
+        A.d = rand(1, 9); B.d = rand(1, 9);
+        const L = linked(A.d, B.d, A.e, B.e); if (L) { C.d = L.v; C.link = L.t; C.need = [A, B]; break; }
+      }
+      if (!C.link) { A.d = 3; B.d = 2; C.d = 5; C.link = `${A.e} + ${B.e}`; C.need = [A, B]; }
       order = shuffle(room.objs.filter(o => o.clue));
       render();
       toast(`🚪 Room ${ri + 1}: ${room.name}`, 'info');
+    }
+    // grade-appropriate expressions that combine two found digits (result must be a digit 1–9)
+    function linked(a, b, ea, eb) {
+      const T = g <= 2 ? [[`${ea} + ${eb}`, a + b], [`${ea} − ${eb}`, a - b], [`${ea} + ${eb} − 2`, a + b - 2]]
+        : g <= 4 ? [[`${ea} × ${eb} − 10`, a * b - 10], [`(${ea} + ${eb}) ÷ 2`, (a + b) / 2], [`${ea} × 2 − ${eb}`, 2 * a - b], [`${ea} × ${eb} ÷ 4`, a * b / 4]]
+        : g <= 6 ? [[`(${ea} × ${eb}) ÷ (${ea} + ${eb})`, a * b / (a + b)], [`${ea}² − ${eb} × 5`, a * a - 5 * b], [`(${ea} + ${eb})² ÷ 10`, (a + b) ** 2 / 10], [`${ea} × ${eb} − ${ea} − ${eb}`, a * b - a - b]]
+        : g <= 8 ? [[`2 × ${ea} − 3 × ${eb}`, 2 * a - 3 * b], [`|${ea} − 2 × ${eb}|`, Math.abs(a - 2 * b)], [`(${ea} − ${eb}) × (${eb} − ${ea}) + 10`, 10 - (a - b) ** 2], [`−${ea} + 4 × ${eb} − 20`, -a + 4 * b - 20]]
+        : [[`${ea}² − ${eb}²`, a * a - b * b], [`√(${ea}² + ${eb}²)`, Math.sqrt(a * a + b * b)], [`(${ea} + ${eb})(${ea} − ${eb}) ÷ 3`, (a * a - b * b) / 3], [`${ea}² − 2·${ea}·${eb} + ${eb}²`, (a - b) ** 2]];
+      const ok = shuffle(T.slice()).find(([, v]) => Number.isInteger(v) && v >= 1 && v <= 9);
+      return ok ? { t: ok[0], v: ok[1] } : null;
     }
     function hud() { c.hud(`<span class="chip" style="${t <= 20 ? 'background:#e5484d' : ''}">⏱️ ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}</span><span class="chip">🚪 ${ri + 1}/3</span>`); }
     function render() {
@@ -707,9 +1047,11 @@ GAMES.push({
       if (o.msg) { toast(o.msg); return; }
       if (found[o.k]) { toast(`This clue gave the digit ${found[o.k]}.`); return; }
       if (o.locked && !haveKey) { btn.classList.add('shake'); setTimeout(() => btn.classList.remove('shake'), 300); c.sfx('bad'); toast('🔒 Locked! Look around for a key.', 'bad'); return; }
-      const p = MathGen.problemFor(g, o.d);
+      if (o.link && o.need.some(x => !found[x.k])) { c.sfx('bad'); toast(`📜 This note uses the digits from the ${o.need.map(x => x.e + ' ' + x.l).join(' and the ')}. Solve those first!`, 'bad', 2800); return; }
+      const lvl = ['easy', 'avg', 'chal'][ri];
+      const p = o.link ? { html: `<div style="font-size:.8em">${o.link}</div><div style="font-size:.45em;color:#555;margin-top:6px">${o.need.map(x => `${x.e} = your ${x.l} digit`).join(' · ')}</div>`, a: o.d, level: lvl } : MathGen.problemFor(g, o.d, lvl);
       asking = true;
-      ask({ icon: o.e, onCancel: () => asking = false, title: `${o.l} clue`, body: 'A secret note! Solve it to reveal one digit of the door code.', p,
+      ask({ icon: o.e, onCancel: () => asking = false, title: `${o.l} clue`, body: o.link ? 'This clue is CONNECTED to two other clues. Use the digits you already found!' : 'A secret note! Solve it to reveal one digit of the door code.', p,
         onRight: tries => { asking = false; found[o.k] = o.d; solvedObjs.add(o.k); const pts = tries ? 25 : 50; if (!tries) firstTry++; c.add(pts); toast(`✨ Digit <b>${o.d}</b> revealed! +${pts}`, 'good'); render(); },
         onWrong: () => { t = Math.max(1, t - 5); wrong++; hud(); toast('−5 seconds', 'bad', 900); } });
     }
@@ -719,7 +1061,7 @@ GAMES.push({
       const code = order.map(o => found[o.k]).join('');
       asking = true;
       ask({ icon: '🔐', onCancel: () => asking = false, title: 'Door lock', body: 'Enter the digits in the order shown on the door (top to bottom).',
-        p: { html: order.map(o => `${o.e}`).join(' → '), a: Number(code) }, wrongText: 'BZZT! Wrong code. Check the order on the door.',
+        p: { html: order.map(o => `${o.e}`).join(' → '), a: Number(code) }, noReveal: true, wrongText: 'BZZT! Wrong code. Check the order on the door.',
         onWrong: () => { t = Math.max(1, t - 10); hud(); },
         onRight: () => {
           asking = false;
@@ -748,11 +1090,11 @@ GAMES.push({
   how: ['Monsters walk along the dirt path toward your castle 🏰.',
     'Pick a tower, then tap a grass tile to build it. Towers cost coins 🪙 and shoot by themselves.',
     '🏹 Archer: fast & cheap. 💣 Cannon: splash damage. ❄️ Ice: slows enemies.',
-    'Need coins? Tap ⛏️ Math Mine and solve a problem. Streaks give bigger rewards!',
-    '☄️ Meteor hits every monster — but only if you solve a harder problem.',
+    'Need coins? Tap ⛏️ Math Mine and pick an Easy, Average or Challenging rock. Harder problems pay more, and streaks add a bonus!',
+    '☄️ Meteor hits every monster — but only if you solve a Challenging problem.',
     'Press ▶ Start wave when you are ready.'],
   controls: 'Click/tap a tower button, then a grass tile. The game pauses while you solve.',
-  skills: g => g <= 2 ? 'Addition & subtraction' : g <= 4 ? 'Multiplication & division facts' : g <= 6 ? 'Multi-digit operations, percents, squares' : g <= 8 ? 'Integers & equations' : 'Exponents, roots, functions',
+  skills: g => 'Your whole grade-level mix (' + (g <= 2 ? 'place value, patterns, word problems' : g <= 4 ? 'multiplication, fractions, measurement' : g <= 6 ? 'fractions, decimals, percents, ratios' : g <= 8 ? 'integers, equations, proportions' : 'quadratics, functions, probability') + '). YOU choose the difficulty: harder = more coins.',
   start(c) {
     const W = 800, H = 480, T = 40, COLS = 20, ROWS = 12, g = c.grade;
     c.stage.innerHTML = `<div class="td"><canvas width="${W}" height="${H}" id="tdcv"></canvas>
@@ -774,7 +1116,7 @@ GAMES.push({
     const TY = { archer: { e: '🏹', cost: 30, range: 2.7 * T, dmg: 7, rate: .5, col: '#74c0fc' }, cannon: { e: '💣', cost: 60, range: 2.3 * T, dmg: 18, rate: 1.4, splash: 1.1 * T, col: '#ffa94d' }, ice: { e: '❄️', cost: 45, range: 2.2 * T, dmg: 3, rate: .7, slow: 1.6, col: '#99e9f2' } };
     const EN = { slime: { e: '👾', hp: 26, spd: 48, gold: 5 }, runner: { e: '🦊', hp: 16, spd: 95, gold: 5 }, tank: { e: '🐢', hp: 90, spd: 32, gold: 12 }, boss: { e: '🐲', hp: 650, spd: 24, gold: 80 } };
     const WAVES = [[['slime', 8]], [['slime', 8], ['runner', 5]], [['slime', 10], ['tank', 3]], [['runner', 12], ['tank', 4]], [['slime', 10], ['runner', 8], ['tank', 6]], [['tank', 6], ['runner', 10], ['boss', 1]]];
-    let coins = 70, lives = 10, wave = 0, active = false, queue = [], spawnT = 0, sel = 'archer', streak = 0, meteorCD = 0, flash = 0, hover = null, kills = 0, mined = 0;
+    let coins = 70, lives = 10, wave = 0, active = false, queue = [], spawnT = 0, sel = 'archer', streak = 0, meteorCD = 0, flash = 0, hover = null, kills = 0, mined = 0, hardMined = 0;
     const towers = [], enemies = [], shots = [], booms = [];
     const hud = () => c.hud(`<span class="chip">🪙 ${coins}</span><span class="chip">❤️ ${lives}</span><span class="chip">🌊 ${wave}/6</span>`);
     hud();
@@ -787,17 +1129,23 @@ GAMES.push({
       queue = wave === 6 ? [...shuffle(queue.filter(k => k !== 'boss')), 'boss'] : shuffle(queue);
       queue = queue.map(k => ({ k, mult })); spawnT = 0; waveBtn.disabled = true; waveBtn.textContent = '🌊 Wave ' + wave; c.sfx('whoosh'); toast(`🌊 Wave ${wave} incoming!`, 'info'); hud();
     };
+    const PAY = { easy: 15, avg: 25, chal: 40 };
     c.stage.querySelector('#mine').onclick = () => {
-      const p = MathGen.problem(g);
-      ask({ icon: '⛏️', title: 'Math Mine', body: `Solve to dig up ${25 + streak * 5} coins! (streak ×${streak})`, p,
-        onRight: tries => { const gain = tries ? 15 : 25 + streak * 5; coins += gain; mined += gain; streak = tries ? 0 : Math.min(streak + 1, 5); c.add(10); c.sfx('coin'); toast(`+${gain} 🪙`, 'good'); hud(); },
-        onWrong: () => { streak = 0; } });
+      const card = openModal(`<div class="intro-ic">⛏️</div><h2 style="text-align:center">Math Mine</h2><p style="text-align:center;color:var(--muted)">Harder rocks hold more gold! Streak bonus: +${streak * 5} 🪙</p>
+        <div class="row" style="flex-direction:column">${['easy', 'avg', 'chal'].map(l => `<button class="btn ${l === 'easy' ? 'go' : l === 'avg' ? 'yellow' : 'red'}" data-l="${l}">${LEVEL_NAME[l]} rock · +${PAY[l] + streak * 5} 🪙</button>`).join('')}<button class="btn ghost" data-l="x">Cancel</button></div>`);
+      card.querySelectorAll('[data-l]').forEach(b => b.onclick = () => {
+        const l = b.dataset.l; if (l === 'x') return closeModal();
+        const p = MathGen.problem(g, l);
+        ask({ icon: '⛏️', title: `Math Mine — ${LEVEL_NAME[l]}`, body: `Solve to dig up ${PAY[l] + streak * 5} coins!`, p,
+          onRight: tries => { const gain = tries ? Math.round(PAY[l] / 2) : PAY[l] + streak * 5; coins += gain; mined += gain; if (l === 'chal' && !tries) hardMined++; streak = tries ? 0 : Math.min(streak + 1, 5); c.add(l === 'chal' ? 20 : l === 'avg' ? 12 : 8); c.sfx('coin'); toast(`+${gain} 🪙`, 'good'); hud(); },
+          onWrong: () => { streak = 0; } });
+      });
     };
     meteorBtn.onclick = () => {
       if (meteorCD > 0) { toast(`☄️ Recharging… ${Math.ceil(meteorCD)}s`); return; }
       if (!enemies.length) { toast('No monsters to hit right now!'); return; }
-      const p = MathGen.problem(Math.min(10, g + 1));
-      ask({ icon: '☄️', title: 'Summon a Meteor!', body: 'A harder problem. Solve it to strike every monster!', p, maxTries: 2,
+      const p = MathGen.problem(g, 'chal');
+      ask({ icon: '☄️', title: 'Summon a Meteor!', body: 'A CHALLENGING problem. Solve it to strike every monster!', p, maxTries: 2,
         onRight: () => { enemies.forEach(e => e.hp -= 60 + wave * 8); flash = 1; meteorCD = 25; c.sfx('boom'); c.add(20); toast('☄️ METEOR STRIKE!', 'good'); },
         onFail: () => { meteorCD = 10; toast('The meteor fizzled… try again in 10s', 'bad'); } });
     };
@@ -868,7 +1216,7 @@ GAMES.push({
       c.end({ win, title: win ? 'Castle defended!' : 'The castle fell…', stars: win ? (lives >= 8 ? 3 : lives >= 4 ? 2 : 1) : (wave >= 4 ? 1 : 0),
         msg: win ? 'Great strategy, commander!' : `You reached wave ${wave}. Build towers earlier and mine more coins!`,
         stats: [['Waves survived', `${win ? 6 : wave - 1}/6`], ['Monsters defeated', kills], ['Coins mined with math', mined], ['Hearts left', Math.max(0, lives)]],
-        achievements: [win && lives === 10 ? '🛡️ Flawless defense' : '', mined >= 150 ? '⛏️ Master miner' : '', towers.length >= 10 ? '🏗️ Tower tycoon' : ''].filter(Boolean) });
+        achievements: [win && lives === 10 ? '🛡️ Flawless defense' : '', mined >= 150 ? '⛏️ Master miner' : '', hardMined >= 4 ? '💎 Challenge-rock champion' : '', towers.length >= 10 ? '🏗️ Tower tycoon' : ''].filter(Boolean) });
     }
     draw();
   }
@@ -879,13 +1227,13 @@ GAMES.push({
   cardBg: 'linear-gradient(135deg,#2b2440,#f6c445)', bg: '#120f19',
   desc: 'Visit crime scenes, measure the evidence with math, compare it with the suspect files, and catch the real culprit.',
   goal: 'Solve 3 mysteries by eliminating suspects using evidence!',
-  how: ['Read the case. Something was stolen and one suspect did it.',
+  how: ['Read the case. Something was stolen and one suspect did it. From Case 2, suspects leave notes with WRONG math to trick you!',
     'Tap a location 🔍 to examine evidence. Solve its math to learn a fact about the culprit.',
     'Compare the fact with each suspect file. Tap ✖ Clear to eliminate a suspect who does NOT match.',
     'You can only clear someone if the evidence proves it — think carefully!',
     'When you are sure, tap 👉 Accuse on the culprit. A wrong accusation costs points.'],
   controls: 'Tap locations, then tap buttons on the suspect cards.',
-  skills: g => g <= 2 ? 'Addition & subtraction' : g <= 4 ? 'Multiplication & division' : g <= 6 ? 'Order of operations' : 'Equations — find x',
+  skills: g => 'Case 1: solve the evidence. Cases 2–3: ERROR ANALYSIS — spot the wrong answer in a suspect\'s note and find the correct one. Plus logical elimination.',
   start(c) {
     const g = c.grade;
     const PEOPLE = [['🧑‍🍳', 'Chef Carla'], ['👨‍🎨', 'Painter Paolo'], ['👩‍🔬', 'Dr. Lin'], ['🧔', 'Gardener Gus'], ['👵', 'Granny Rosa'], ['🤵', 'Butler Ben'], ['👩‍🚀', 'Captain Maya'], ['🧑‍🏫', 'Teacher Tom']];
@@ -934,7 +1282,7 @@ GAMES.push({
       c.sfx('click');
       if (cs.known[a.k] !== undefined) { toast('Already examined. ' + a.fact(cs.known[a.k]).replace(/<\/?b>/g, '')); return; }
       const v = cs.sus.find(s => s.culprit).v[a.k];
-      ask({ icon: a.loc.split(' ')[0], title: a.loc.slice(a.loc.indexOf(' ') + 1), body: `You found a measurement ${a.where}. Solve it to find the culprit's <b>${a.n.toLowerCase()}</b>.`, p: MathGen.problemFor(g, v),
+      ask({ icon: a.loc.split(' ')[0], title: a.loc.slice(a.loc.indexOf(' ') + 1), body: ci >= 1 ? `A suspect left a note ${a.where} with a WRONG calculation to fool you! Find the correct answer to learn the culprit's <b>${a.n.toLowerCase()}</b>.` : `You found a measurement ${a.where}. Solve it to find the culprit's <b>${a.n.toLowerCase()}</b>.`, p: MathGen.problemFor(g, v, ['easy', 'avg', 'chal'][ci], { error: ci >= 1 }),
         onRight: tries => { cs.known[a.k] = v; const p = tries ? 15 : 30; c.add(p); if (!tries) evidenceRight++; toast('🔍 New fact in your notebook!', 'good'); render(); },
         onWrong: () => c.add(-5) });
     }
@@ -973,34 +1321,37 @@ GAMES.push({
     'Press ▶ RUN to watch the crate change. Hit the TARGET exactly to pass the level.',
     'Some gears are decoys. Fewer failed runs = more points.'],
   controls: 'Drag & drop (mouse or finger), or tap gear → tap slot. Tap a gear in a slot to remove it.',
-  skills: g => g <= 2 ? 'Adding & subtracting' : g <= 4 ? 'Add, subtract, multiply' : g <= 6 ? 'All four operations' : g <= 8 ? 'Integers & negative numbers' : 'Squares, integers, inverse operations',
+  skills: g => (g <= 2 ? 'Adding & subtracting, counting by tens' : g <= 4 ? 'All four operations, inverse operations' : g <= 6 ? 'Order of operations, exponents' : g <= 8 ? 'Integers, squares' : 'Squares & square roots, integers') + ' — and planning the ORDER of steps (working backwards from the target).',
   start(c) {
     const g = c.grade, LEVELS = 8;
     let lvl = 0, puzzle, slots, palette, selChip = null, fails = 0, totalFails = 0, perfect = 0, running = false;
     const opsFor = () => {
-      if (g <= 2) return [['+', 1, g === 1 ? 5 : 9], ['−', 1, g === 1 ? 5 : 9]];
-      if (g <= 4) return [['+', 1, 12], ['−', 1, 9], ['×', 2, 5]];
-      if (g <= 6) return [['+', 2, 20], ['−', 2, 15], ['×', 2, 9], ['÷', 2, 6]];
-      if (g <= 8) return [['+', -9, 12], ['−', -9, 12], ['×', -4, 6], ['÷', 2, 5]];
-      return [['+', -12, 15], ['−', -9, 12], ['×', -5, 6], ['²', 0, 0], ['÷', 2, 5]];
+      if (g === 1) return [['+', 1, 5], ['−', 1, 5]];
+      if (g === 2) return [['+', 2, 9], ['−', 2, 9], ['+', 10, 10], ['−', 10, 10], ['×', 2, 2]];
+      if (g === 3) return [['+', 1, 12], ['−', 1, 9], ['×', 2, 5], ['÷', 2, 5]];
+      if (g === 4) return [['+', 5, 25], ['−', 3, 15], ['×', 2, 9], ['÷', 2, 9]];
+      if (g <= 6) return [['+', 2, 30], ['−', 2, 20], ['×', 2, 12], ['÷', 2, 9], ...(g === 6 ? [['²', 0, 0]] : [])];
+      if (g <= 8) return [['+', -12, 12], ['−', -9, 12], ['×', -5, 6], ['÷', 2, 5], ['²', 0, 0]];
+      return [['+', -15, 15], ['−', -12, 12], ['×', -6, 6], ['²', 0, 0], ['√', 0, 0], ['÷', 2, 6]];
     };
-    const apply = (v, op) => { const [o, n] = op; if (o === '+') return v + n; if (o === '−') return v - n; if (o === '×') return v * n; if (o === '÷') return v % n === 0 ? v / n : null; if (o === '²') return v * v; };
-    const label = op => op[0] === '²' ? 'x²' : `${op[0]}${op[1] < 0 ? '(' + op[1] + ')' : op[1]}`.replace('-', '−');
+    const apply = (v, op) => { const [o, n] = op; if (o === '+') return v + n; if (o === '−') return v - n; if (o === '×') return v * n; if (o === '÷') return v % n === 0 ? v / n : null; if (o === '²') return v * v; if (o === '√') { const r = Math.sqrt(v); return v >= 0 && Number.isInteger(r) ? r : null; } };
+    const label = op => op[0] === '²' ? 'x²' : op[0] === '√' ? '√x' : `${op[0]}${op[1] < 0 ? '(' + op[1] + ')' : op[1]}`.replace('-', '−');
     function makePuzzle() {
       const nSlots = Math.min(1 + Math.floor((lvl + 1) / 2), 4) + (lvl >= 6 && g >= 5 ? 0 : 0);
       for (let tries = 0; tries < 300; tries++) {
-        const kinds = opsFor(); let v = g <= 2 ? rand(1, 10) : g <= 6 ? rand(2, 20) : rand(-6, 12); const start = v, seq = []; let ok = true;
+        const kinds = opsFor(); let v = g === 1 ? rand(1, 10) : g === 2 ? rand(5, 40) : g <= 6 ? rand(2, 20) : rand(-6, 12); const start = v, seq = []; let ok = true;
         for (let i = 0; i < nSlots; i++) {
-          const k = pick(kinds); let n = k[0] === '²' ? 0 : rand(k[1], k[2]); if (n === 0 && k[0] !== '²') n = k[0] === '×' ? 2 : 1;
+          const k = pick(kinds); let n = k[0] === '²' || k[0] === '√' ? 0 : rand(k[1], k[2]); if (n === 0 && k[0] !== '²') n = k[0] === '×' ? 2 : 1;
           if (k[0] === '÷') { const ds = [2, 3, 4, 5, 6].filter(d => d <= k[2] && v % d === 0 && v !== 0); if (!ds.length) { ok = false; break; } n = pick(ds); }
           if (k[0] === '²' && (Math.abs(v) > 9 || seq.some(s => s[0] === '²'))) { ok = false; break; }
+          if (k[0] === '√' && !(v > 1 && Number.isInteger(Math.sqrt(v)))) { ok = false; break; }
           if (k[0] === '×' && n === 1) n = 2;
           const op = [k[0], n], nv = apply(v, op);
-          if (nv === null || (g <= 2 && (nv < 0 || nv > 20)) || (g <= 6 && nv < 0) || Math.abs(nv) > 200) { ok = false; break; }
+          if (nv === null || (g <= 2 && (nv < 0 || nv > (g === 1 ? 20 : 100))) || (g <= 6 && nv < 0) || Math.abs(nv) > 200) { ok = false; break; }
           seq.push(op); v = nv;
         }
         if (!ok || v === start) continue;
-        const decoys = []; while (decoys.length < 2 + Math.min(2, Math.floor(lvl / 3))) { const k = pick(kinds); let n = k[0] === '²' ? 0 : rand(Math.max(1, k[1]), k[2]); if (k[0] === '×' && n < 2) n = 2; if (k[0] === '÷') n = rand(2, Math.max(2, k[2])); decoys.push([k[0], n]); }
+        const decoys = []; while (decoys.length < 2 + Math.min(2, Math.floor(lvl / 3))) { const k = pick(kinds); let n = k[0] === '²' || k[0] === '√' ? 0 : rand(Math.max(1, k[1]), k[2]); if (k[0] === '×' && n < 2) n = 2; if (k[0] === '÷') n = rand(2, Math.max(2, k[2])); decoys.push([k[0], n]); }
         return { start, target: v, seq, chips: shuffle([...seq, ...decoys].map((op, i) => ({ op, id: i }))) };
       }
       return { start: 3, target: 8, seq: [['+', 5]], chips: [{ op: ['+', 5], id: 0 }, { op: ['+', 2], id: 1 }] };
@@ -1073,7 +1424,7 @@ GAMES.push({
         const s = slotEls[i]; [px, py] = posOf(s); crate.style.left = px + 'px'; crate.style.top = py + 'px';
         c.after(() => {
           const nv = apply(v, slots[i].op);
-          if (nv === null) { s.classList.add('jam'); c.sfx('boom'); val.textContent = '💥'; toast(`💥 JAM! ${v} can't be split evenly by ${slots[i].op[1]}.`, 'bad', 2400); return c.after(() => done(null), 1100); }
+          if (nv === null) { s.classList.add('jam'); c.sfx('boom'); val.textContent = '💥'; toast(slots[i].op[0] === '√' ? `💥 JAM! ${v} is not a perfect square.` : `💥 JAM! ${v} can't be split evenly by ${slots[i].op[1]}.`, 'bad', 2400); return c.after(() => done(null), 1100); }
           v = nv; val.textContent = v; s.classList.add('ok'); c.sfx('click'); i++; c.after(step, 450);
         }, 550);
       };
@@ -1111,7 +1462,7 @@ GAMES.push({
     'From level 3, long spans sag. Tap a joint ⚪ to add a support pillar 🏛️ so no span is longer than the limit.',
     'Press 🚶 TEST to send the walker across!'],
   controls: 'Tap beam buttons to add; tap a beam on the bridge to remove it; tap joints for pillars.',
-  skills: g => g <= 2 ? 'Adding lengths' : g <= 4 ? 'Multiplication, measuring, money' : g <= 6 ? 'Mixed operations, budgets' : g <= 8 ? 'Equations, cost per unit' : 'Pythagorean theorem (ramps), budgets',
+  skills: g => (g <= 2 ? 'Adding lengths, cm ↔ m' : g <= 4 ? 'Perimeter, area, unit conversion' : g <= 6 ? 'Scale drawings, fractions & percents of lengths, area of squares' : g <= 8 ? 'Equations for lengths, Pythagorean ramps' : 'Pythagorean theorem, 30° trigonometry, distance on a coordinate plane') + '. Plus: exact sums of beam lengths, budgets, and span limits.',
   start(c) {
     const g = c.grade, LEVELS = 6, PX = 50; // px per meter in svg units (scaled)
     const BEAMS = [{ L: 1, cost: 3 }, { L: 2, cost: 5 }, { L: 3, cost: 7 }, { L: 5, cost: 10 }];
@@ -1120,8 +1471,8 @@ GAMES.push({
     const TRIPLES = [[4, 3, 5], [8, 6, 10], [12, 5, 13], [12, 9, 15]];
     function newLevel() {
       rise = 0;
-      if (g >= 9 && lvl % 2 === 1) { const [d, h, hyp] = pick(TRIPLES.filter(t => t[2] <= 13)); L = hyp; rise = h; survey = { d, h, html: `The far cliff is <b>${h} m</b> higher. Horizontal gap = <b>${d} m</b>.<br>How long is the slanted bridge?`, a: hyp }; }
-      else { L = rand(4, lvl < 2 ? 8 : 13); survey = { p: MathGen.problemFor(g, L) }; }
+      if (g >= 8 && lvl % 2 === 1) { const [d, h, hyp] = pick(TRIPLES.filter(t => t[2] <= 13)); L = hyp; rise = h; survey = { d, h, html: `The far cliff is <b>${h} m</b> higher. Horizontal gap = <b>${d} m</b>.<br>How long is the slanted bridge?`, a: hyp }; }
+      else { L = rand(4, lvl < 2 ? 8 : 13); survey = { p: MathGen.measureFor(g, L, lvl < 2 ? 'easy' : lvl < 4 ? 'avg' : 'chal') }; }
       maxSpan = lvl < 2 ? 99 : lvl < 4 ? 6 : 5;
       // budget: cheapest exact combo + slack
       const best = cheapest(L); budget = best + (maxSpan < 99 ? PILLAR * Math.ceil(L / maxSpan) : 0) + rand(2, 6);
@@ -1132,7 +1483,7 @@ GAMES.push({
     function cheapest(n) { const dp = Array(n + 1).fill(Infinity); dp[0] = 0; for (let i = 1; i <= n; i++) BEAMS.forEach(b => { if (b.L <= i) dp[i] = Math.min(dp[i], dp[i - b.L] + b.cost); }); return dp[n]; }
     function askSurvey() {
       const p = survey.p || { html: survey.html, a: survey.a };
-      ask({ icon: '📐', title: `Surveyor's note — Bridge ${lvl + 1}`, body: survey.p ? 'The canyon length (in meters) is the answer to:' : 'Use a² + b² = c²', p, cancel: false,
+      ask({ icon: '📐', title: `Surveyor's note — Bridge ${lvl + 1}`, body: survey.p ? 'Work out the canyon length in meters:' : 'Use the Pythagorean theorem: a² + b² = c²', p, cancel: false,
         onRight: () => { L_known = true; c.add(20); toast(`📏 The bridge must be ${L} m long!`, 'good'); render(); }, onWrong: () => c.add(-3) });
     }
     const used = () => beams.reduce((s, b) => s + b.L, 0);
@@ -1233,7 +1584,7 @@ GAMES.push({
     'Wrong gates and crashes into 🚧 cones or 🛢️ oil cost fuel.',
     'Collect ⭐ stars for bonus points. Reach the 🏁 finish line!'],
   controls: '⬅️ ➡️ arrow keys (or A/D) to steer, ⬆️/⬇️ for speed. On phones use the big buttons or swipe.',
-  skills: g => g <= 2 ? 'Quick addition & subtraction' : g <= 4 ? 'Multiplication & division facts' : g <= 6 ? 'Mental math & percents' : g <= 8 ? 'Integers & equations' : 'Powers, roots & functions',
+  skills: g => 'Fast mental math, comparing and estimating — Track 1 is Easy, Track 2 Average, Track 3 Challenging (' + (g <= 2 ? 'place value, patterns' : g <= 4 ? 'facts, fractions, decimals' : g <= 6 ? 'fractions, percents, exponents' : g <= 8 ? 'integers, equations, slope' : 'quadratics, sequences, probability') + ').',
   start(c) {
     const W = 420, H = 640, g = c.grade, LANES = [95, 210, 325];
     const TRACKS = [{ n: 'Sunny Valley', grass: '#69db7c', side: '#40c057', speed: 230, len: 5200 }, { n: 'Desert Dunes', grass: '#ffd8a8', side: '#f59f00', speed: 280, len: 6200 }, { n: 'Night City', grass: '#364fc7', side: '#1c2a7a', speed: 330, len: 7200 }];
@@ -1257,10 +1608,20 @@ GAMES.push({
       toast(`🏁 Track ${ti + 1}: ${tr.n}`, 'info');
     }
     function spawnGate(y) {
-      const p = MathGen.problem(g); const opts = new Set([p.a]); let guard = 0;
-      while (opts.size < 3 && guard++ < 50) { const d = rand(1, Math.max(3, Math.ceil(Math.abs(p.a) * .25))); opts.add(p.a + (Math.random() < .5 ? -d : d)); }
-      const vals = shuffle([...opts]); gate = { p, y, vals, done: false };
-      vals.forEach((v, i) => objs.push({ t: 'gate', lane: i, y, v, ok: v === p.a, ref: gate }));
+      const p = MathGen.problem(g, ['easy', 'avg', 'chal'][ti], { short: true });
+      const opts = [p.a]; let guard = 0;
+      while (opts.length < 3 && guard++ < 80) {
+        let d;
+        if (p.fd > 1) d = (Math.random() < .5 ? -1 : 1) * rand(1, 2) / p.fd;
+        else if (!Number.isInteger(p.a)) d = (Math.random() < .5 ? -1 : 1) * pick([0.1, 0.2, 0.5, 1, 0.01]);
+        else d = (Math.random() < .5 ? -1 : 1) * rand(1, Math.max(3, Math.ceil(Math.abs(p.a) * .2)));
+        const v = Math.round((p.a + d) * 1e6) / 1e6;
+        if (g <= 6 && v < 0) continue;
+        if (!opts.some(o => sameNum(o, v))) opts.push(v);
+      }
+      while (opts.length < 3) opts.push(p.a + opts.length * 7);
+      const vals = shuffle(opts); gate = { p, y, vals, done: false, q: qPlain(p) };
+      vals.forEach((v, i) => objs.push({ t: 'gate', lane: i, y, v, label: showAns(p, v), ok: sameNum(v, p.a), ref: gate }));
     }
     function spawn() {
       const y = -60;
@@ -1288,8 +1649,8 @@ GAMES.push({
         if (o.t === 'gate') {
           if (!o.ref.done && o.y >= carY - 10) {
             o.ref.done = true; const mine = objs.find(q => q.ref === o.ref && q.lane === lane);
-            if (mine && mine.ok) { fuel = Math.min(100, fuel + 28); boost = 1.8; correct++; c.add(50); c.sfx('coin'); toast(`✅ ${o.ref.p.t} = ${o.ref.p.a}  ⛽+28 🚀`, 'good', 1300); }
-            else { fuel -= 12; wrongG++; c.sfx('bad'); shake = .3; toast(`❌ ${o.ref.p.t.replace(/ = .*/, '')} → ${o.ref.p.a}  ⛽−12`, 'bad', 1500); }
+            if (mine && mine.ok) { fuel = Math.min(100, fuel + 28); boost = 1.8; correct++; c.add(50); c.sfx('coin'); toast(`✅ ${showAns(o.ref.p)}! ⛽+28 🚀`, 'good', 1300); }
+            else { fuel -= 12; wrongG++; c.sfx('bad'); shake = .3; toast(`❌ The answer was ${showAns(o.ref.p)}  ⛽−12`, 'bad', 1700); }
             objs.forEach(q => { if (q.ref === o.ref) q.passed = true; });
           }
         } else if (o.t !== 'finish' && !o.hit && o.lane === lane && Math.abs(o.y - carY) < 40) {
@@ -1339,7 +1700,7 @@ GAMES.push({
         if (o.t === 'gate') {
           x.fillStyle = o.passed ? (o.ok ? '#2f9e44' : '#868e96') : ['#4263eb', '#ae3ec9', '#f08c00'][o.lane];
           x.beginPath(); x.roundRect(ox - 50, o.y - 26, 100, 52, 12); x.fill();
-          x.fillStyle = '#fff'; x.font = 'bold 24px sans-serif'; x.fillText(o.v, ox, o.y + 1);
+          x.fillStyle = '#fff'; x.font = 'bold 24px sans-serif'; x.fillText(o.label, ox, o.y + 1, 92);
         } else { x.font = '36px serif'; x.fillText(o.t === 'cone' ? '🚧' : o.t === 'oil' ? '🛢️' : '⭐', ox, o.y); }
       });
       car(carX, H - 110);
@@ -1348,9 +1709,15 @@ GAMES.push({
       x.fillStyle = '#fff'; x.font = 'bold 13px sans-serif'; x.textAlign = 'left'; x.fillText('⛽', 22, 32);
       x.fillStyle = '#343a40'; x.fillRect(44, 24, 120, 14); x.fillStyle = fuel > 50 ? '#51cf66' : fuel > 25 ? '#fcc419' : '#ff6b6b'; x.fillRect(44, 24, 120 * Math.max(0, fuel) / 100, 14);
       x.fillStyle = '#fff'; x.fillText('🏁', 22, 56); x.fillStyle = '#343a40'; x.fillRect(44, 49, 120, 14); x.fillStyle = '#4dabf7'; x.fillRect(44, 49, 120 * Math.min(1, dist / tr.len), 14);
-      x.textAlign = 'center'; x.fillStyle = '#ffd43b'; x.font = 'bold 21px sans-serif';
-      const live = gate && !gate.done ? gate.p : null;
-      x.fillText(live ? (live.eq ? live.t + ' → x?' : live.t + ' = ?') : '🏎️ ' + tr.n, 290, 42, 230);
+      x.textAlign = 'center'; x.fillStyle = '#ffd43b';
+      const live = gate && !gate.done ? gate.q : null;
+      if (!live) { x.font = 'bold 21px sans-serif'; x.fillText('🏎️ ' + tr.n, 290, 42, 230); }
+      else {   // wrap long questions onto up to 3 lines
+        const words = live.split(' '), lines = []; let ln = ''; x.font = 'bold 15px sans-serif';
+        words.forEach(w => { const t2 = ln ? ln + ' ' + w : w; if (x.measureText(t2).width > 226 && ln) { lines.push(ln); ln = w; } else ln = t2; }); lines.push(ln);
+        const fsz = lines.length === 1 ? 21 : lines.length === 2 ? 16 : 13; x.font = `bold ${fsz}px sans-serif`;
+        lines.slice(0, 3).forEach((l, i) => x.fillText(l, 290, 42 + (i - (Math.min(3, lines.length) - 1) / 2) * (fsz + 2), 232));
+      }
       if (boost > 0) { x.fillStyle = '#ffa94d'; x.font = 'bold 26px sans-serif'; x.fillText('🚀 BOOST!', W / 2, 110); }
       x.restore();
     }
@@ -1370,7 +1737,7 @@ GAMES.push({
     'Press 🛎️ Serve! Equivalent fractions count too (2/4 = 1/2).',
     'Be quick — the green patience bar runs down!'],
   controls: 'Tap a cut button, then tap slices or cupcakes. Tap again to un-pick.',
-  skills: g => g <= 2 ? 'Halves, thirds, fourths' : g <= 4 ? 'Fractions & equivalent fractions, fraction of a group' : g <= 6 ? 'Adding & subtracting fractions' : g <= 8 ? 'Decimals, percents & multiplying fractions' : 'Fraction operations, percents & ratios',
+  skills: g => (g <= 2 ? 'Halves, thirds, fourths; half of a group' : g <= 4 ? 'Equivalent fractions, fraction of a group' : g <= 6 ? 'Adding & subtracting unlike fractions' : g <= 8 ? 'Decimals ↔ fractions ↔ percents, fraction of a fraction' : 'Fraction operations, percents & ratios') + ' — shown with real pizza, cake and cupcake models.',
   start(c) {
     const g = c.grade, N = 8, CUTS = [1, 2, 3, 4, 5, 6, 8, 10, 12];
     const FACES = ['🧒', '👩', '👨‍🦱', '👵', '🧑‍🎤', '👮', '🧕', '🤠', '👩‍🍳', '🧙', '🦸', '🐼'];
@@ -1509,21 +1876,21 @@ GAMES.push({
     'Exact matches give +1 energy. Read the enemy\'s next move before you act!',
     'Win a battle to level up your hero.'],
   controls: 'Tap runes to select them, then tap an action.',
-  skills: g => g <= 2 ? 'Adding 2–3 numbers' : g <= 4 ? 'Adding larger numbers' : g <= 6 ? 'Multiplication facts & factors' : g <= 8 ? 'Adding positive and negative integers' : 'Squares: a² + b²',
+  skills: g => (g <= 2 ? 'Number combinations that make a sum' : g <= 4 ? 'Factor pairs of a product' : g <= 6 ? 'Order of operations (a × b − c)' : g <= 8 ? 'Adding positive and negative integers' : 'Squares: a² + b²') + '. Strategy: plan which runes to save for the next turn!',
   start(c) {
     const g = c.grade;
-    const mode = g <= 4 ? 'sum' : g <= 6 ? 'prod' : g <= 8 ? 'int' : 'sq';
-    const RULE = { sum: 'Add the runes you pick (2 or 3 runes)', prod: 'Multiply exactly 2 runes', int: 'Add the runes you pick — watch the signs!', sq: 'Pick exactly 2 runes: square each, then add (a² + b²)' }[mode];
-    const runeVal = () => mode === 'sum' ? (g <= 2 ? rand(1, 9) : rand(3, 25)) : mode === 'prod' ? rand(2, 12) : mode === 'int' ? (rand(1, 15) * (Math.random() < .45 ? -1 : 1)) : rand(1, 10);
-    const combine = vs => mode === 'prod' ? vs.reduce((a, b) => a * b, 1) : mode === 'sq' ? vs.reduce((a, b) => a + b * b, 0) : vs.reduce((a, b) => a + b, 0);
-    const show = vs => vs.length ? (mode === 'prod' ? vs.join(' × ') : mode === 'sq' ? vs.map(v => v + '²').join(' + ') : vs.map((v, i) => i && v < 0 ? `(${v})` : v).join(' + ')).replace(/-/g, '−') + ' = ' + String(combine(vs)).replace('-', '−') : '';
-    const needCount = mode === 'prod' || mode === 'sq' ? [2, 2] : [2, 3];
+    const mode = g <= 2 ? 'sum' : g <= 4 ? 'prod' : g <= 6 ? 'ops' : g <= 8 ? 'int' : 'sq';
+    const RULE = { sum: 'Add the runes you pick (2 or 3 runes)', prod: 'Multiply exactly 2 runes', ops: 'Pick 3 runes IN ORDER: 1st × 2nd − 3rd (order of operations!)', int: 'Add the runes you pick — watch the signs!', sq: 'Pick exactly 2 runes: square each, then add (a² + b²)' }[mode];
+    const runeVal = () => mode === 'sum' ? (g === 1 ? rand(1, 9) : rand(3, 30)) : mode === 'prod' ? rand(2, g === 3 ? 10 : 12) : mode === 'ops' ? rand(2, 12) : mode === 'int' ? (rand(1, 15) * (Math.random() < .45 ? -1 : 1)) : rand(1, 10);
+    const combine = vs => mode === 'ops' ? (vs.length === 3 ? vs[0] * vs[1] - vs[2] : NaN) : mode === 'prod' ? vs.reduce((a, b) => a * b, 1) : mode === 'sq' ? vs.reduce((a, b) => a + b * b, 0) : vs.reduce((a, b) => a + b, 0);
+    const show = vs => vs.length ? (mode === 'ops' ? (vs.length < 3 ? vs.join(' × ') + ' − …' : `${vs[0]} × ${vs[1]} − ${vs[2]}`) : mode === 'prod' ? vs.join(' × ') : mode === 'sq' ? vs.map(v => v + '²').join(' + ') : vs.map((v, i) => i && v < 0 ? `(${v})` : v).join(' + ')).replace(/-/g, '−') + ' = ' + String(combine(vs)).replace('-', '−') : '';
+    const needCount = mode === 'prod' || mode === 'sq' ? [2, 2] : mode === 'ops' ? [3, 3] : [2, 3];
     const FOES = [{ n: 'Slime Knight', e: '🦠', hp: 50, atk: [5, 8] }, { n: 'Stone Golem', e: '🗿', hp: 70, atk: [6, 10] }, { n: 'Shadow Wolf', e: '🐺', hp: 85, atk: [8, 12] }, { n: 'Number Dragon', e: '🐉', hp: 150, atk: [10, 16], boss: 1 }];
     const hero = { hp: 60, max: 60, en: 2, maxEn: 6, crit: 20, lvl: 1 };
     let fi = 0, foe, hand, sel, weak, block, intent, turn, busy, crits = 0, blocks = 0, turns = 0, log = '';
     function makeTargets() {
       const pickSet = () => { const k = rand(needCount[0], needCount[1]); return shuffle(hand.map((_, i) => i)).slice(0, k).map(i => hand[i]); };
-      weak = combine(pickSet()); let guard = 0; do { block = combine(pickSet()); } while (block === weak && guard++ < 20);
+      let guard = 0; do { weak = combine(pickSet()); } while (weak < 1 && guard++ < 40); guard = 0; do { block = combine(pickSet()); } while ((block === weak || block < 1) && guard++ < 40);
       intent = rand(foe.atk[0], foe.atk[1]) + (foe.boss && Math.random() < .3 ? 6 : 0);
     }
     function newFoe() { const f = FOES[fi]; foe = { ...f, hp: f.hp + (g >= 5 ? 10 : 0), max: f.hp + (g >= 5 ? 10 : 0) }; hand = Array.from({ length: 6 }, runeVal); sel = []; turn = 1; busy = false; makeTargets(); log = `A wild <b>${foe.n}</b> appears!`; render(); toast(`⚔️ Battle ${fi + 1}: ${foe.n}${foe.boss ? ' (BOSS!)' : ''}`, 'info'); }
@@ -1537,7 +1904,7 @@ GAMES.push({
       </div>
       <div class="ba-rule">🔮 ${RULE}</div>
       <div class="ba-hand">${hand.map((v, i) => `<button class="rune ${sel.includes(i) ? 'on' : ''}" data-r="${i}">${String(v).replace('-', '−')}</button>`).join('')}</div>
-      <div class="ba-combo">${picked.length ? '✨ ' + show(picked) : 'Pick runes…'}</div>
+      <div class="ba-combo">${picked.length ? '✨ ' + (picked.length < needCount[0] ? show(picked).replace(/ = .*$/, '') + ' …' : show(picked)) : 'Pick runes…'}</div>
       <div class="ba-acts">
         <button class="btn red" data-a="strike">⚔️ Strike<small>match 🎯 for crit</small></button>
         <button class="btn" data-a="guard">🛡️ Guard<small>match 🔒 to block</small></button>
@@ -1605,10 +1972,10 @@ GAMES.push({
     'Every building costs coins. Your budget is limited — plan before you build!',
     'Houses 🏠 must touch a road 🛣️ or the people are unhappy 😟.',
     'Complete the city goals on the right to finish each stage.',
-    'At the end of each stage the City Council asks you to calculate your spending. Use the receipt!',
+    'At the end of each stage the City Council audits you: add up your receipt, then answer a grade-level money or growth question (change left, percent of budget, tax, or population growth).',
     '🚜 Bulldoze gives back half the price.'],
   controls: 'Tap a shop item, then tap a map tile. Use 🚜 to remove buildings.',
-  skills: g => g <= 2 ? 'Adding & subtracting small amounts' : g <= 4 ? 'Adding money, multiplication' : g <= 6 ? 'Multi-digit addition, budgeting' : g <= 8 ? 'Large numbers, area & planning' : 'Budget optimization, large sums',
+  skills: g => (g <= 2 ? 'Adding & subtracting money' : g <= 4 ? 'Multiplying groups on a receipt, finding change' : g <= 6 ? 'Budgeting with large numbers, percent of a budget' : g <= 8 ? 'Large-number budgeting, percent tax' : 'Budget optimization, exponential growth') + ', plus area and space planning on the map.',
   start(c) {
     const g = c.grade, COLS = 10, ROWS = 7;
     const M = g <= 2 ? 1 : g <= 4 ? 5 : g <= 6 ? 25 : g <= 8 ? 125 : 250;
@@ -1699,8 +2066,20 @@ GAMES.push({
       audits++;
       c.after(() => ask({ icon: '🏛️', title: 'City Council Audit', body: `Stage complete! Use the receipt to calculate how many coins you <b>spent in total</b> this stage${receipt.some(r => r[1] < 0) ? ' (refunds are negative)' : ''}.<table style="margin:8px auto;text-align:left;font-size:.95rem">${rec}</table>`,
         p: { html: 'Total spent = ?', a: spent }, cancel: false,
-        onRight: tries => { if (!tries) auditFirst++; const b = tries ? 40 : 100; c.add(b); toast(`✅ Audit passed! +${b}`, 'good'); si++; if (si >= STAGES.length) finish(); else startStage(); },
+        onRight: tries => { const b = tries ? 40 : 100; c.add(b); toast(`✅ Total checked! +${b}`, 'good'); second(spent, tries); },
         onWrong: () => c.add(-5) }), 600);
+    }
+    // a second, grade-level audit question (Grades 3–10)
+    function second(spent, t1) {
+      const grant = STAGES[si].grant, done = ok => { if (ok && !t1) auditFirst++; si++; if (si >= STAGES.length) finish(); else startStage(); };
+      let q = null;
+      if (g >= 3 && g <= 4 && grant >= spent) q = { body: `The city gave you a grant of <b>${grant.toLocaleString()}</b> coins for this stage. You spent <b>${spent.toLocaleString()}</b>.`, html: 'How many coins of the grant are LEFT?', a: grant - spent };
+      if (g >= 5 && g <= 6 && spent > 0) q = { body: `The grant for this stage was <b>${grant.toLocaleString()}</b> coins and you spent <b>${spent.toLocaleString()}</b>.`, html: 'What PERCENT of the grant did you spend?<div style="font-size:.5em;color:#868e96">Round to the nearest whole percent.</div>', a: Math.round(spent / grant * 100) };
+      if (g >= 7 && g <= 8 && spent > 0) q = { body: `A 12% tax is charged on everything you spent (<b>${spent.toLocaleString()}</b> coins).`, html: 'How much is the TAX?<div style="font-size:.5em;color:#868e96">Decimals are OK.</div>', a: Math.round(spent * 0.12 * 100) / 100 };
+      if (g >= 9) { const P0 = pop(); if (P0 > 0) q = { body: `Your city has <b>${P0}</b> people. The population grows by <b>10% every year</b> (P = ${P0} × 1.1ⁿ).`, html: 'What will the population be after 2 years?<div style="font-size:.5em;color:#868e96">Round to the nearest whole person.</div>', a: Math.round(P0 * 1.21) }; }
+      if (!q) return done(true);
+      ask({ icon: '📊', title: 'Audit — Part 2', body: q.body, p: { html: q.html, a: q.a, level: 'chal' }, cancel: false,
+        onRight: tries => { const b = tries ? 30 : 80; c.add(b); toast(`✅ Audit passed! +${b}`, 'good'); done(!tries); }, onWrong: () => c.add(-5) });
     }
     function finish() {
       c.end({ win: true, title: 'Mayor of the Year!', stars: auditFirst === 3 ? 3 : auditFirst >= 2 ? 2 : 1, msg: `Your city has ${pop()} people and is ${happy()}% happy.`,
@@ -1722,7 +2101,7 @@ GAMES.push({
     'Avoid the spikes ▲. If you get hurt you return to the last checkpoint 🏳️.',
     'Collect ⭐ stars for bonus points.'],
   controls: 'Keyboard: arrows / WASD + Space. Phone: ◀ ▶ and ⤒ buttons.',
-  skills: g => g <= 2 ? 'Addition & subtraction' : g <= 4 ? 'Multiplication & division' : g <= 6 ? 'Order of operations & percents' : g <= 8 ? 'Integers & equations' : 'Powers, roots & functions',
+  skills: g => 'Station Alpha = Easy, Beta = Average, Gamma = Challenging problems from your grade (' + (g <= 2 ? 'number sense & word problems' : g <= 4 ? 'multiplication, fractions, measurement' : g <= 6 ? 'ratios, percents, geometry' : g <= 8 ? 'equations, integers, slope' : 'quadratics, trigonometry, probability') + ').',
   start(c) {
     const T = 30, W = 960, H = 540, g = c.grade;
     const LV = [
@@ -1826,7 +2205,7 @@ GAMES.push({
     function openTerm(t) {
       const L = LV[li];
       const info = { bridge: ['🟦', 'Bridge builder', 'Solve to build a bridge of light!'], door: ['🟥', 'Force-field door', 'Solve to switch off the force field!'], gravity: ['🟪', 'Gravity control', 'Solve to FLIP GRAVITY!'] }[t.type];
-      ask({ icon: '💻' + info[0], title: info[1], body: info[2], p: MathGen.problem(g), cancelText: 'Walk away',
+      ask({ icon: '💻' + info[0], title: info[1], body: info[2], p: MathGen.problem(g, ['easy', 'avg', 'chal'][li]), cancelText: 'Walk away',
         onRight: tries => { solved[t.k] = true; solvedCount++; c.add(tries ? 15 : 30); c.sfx('whoosh');
           if (t.type === 'gravity') { unlocked[t.k] = true; flip(); toast('🙃 Gravity flipped!', 'good'); } else toast(t.type === 'bridge' ? '🌉 Bridge activated!' : '🔓 Door opened!', 'good'); },
         onWrong: () => c.add(-3) });
@@ -1919,17 +2298,7 @@ GAMES.push({
 });
 if ('ontouchstart' in window || navigator.maxTouchPoints > 0) document.body.classList.add('touch');
 /* ===== BOOT ===== */
-try {
-  for (const key of Object.keys(localStorage).filter(k => k.startsWith(pendingPrefix))) {
-    const round = JSON.parse(localStorage.getItem(key));
-    if (round && key === pendingPrefix + round.id) pendingRounds.set(round.id, round);
-  }
-} catch {}
-renderHub(); syncMute(); refreshTotals(); retryRounds();
-$('#retryRounds').onclick = retryRounds;
-window.addEventListener('online', () => { refreshTotals(); retryRounds(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshTotals(); });
-setInterval(() => { if (!document.hidden) refreshTotals(); }, 30000);
+renderWho(); renderHub(); syncMute();
 document.addEventListener('visibilitychange', () => { if (document.hidden && App.ctx && !App.modalOpen && !App.ctx.over && App.game) { const card = openModal(introHTML(App.game, true)); card.querySelector('#startBtn').onclick = () => closeModal(); } });
 </script>
 </body>
