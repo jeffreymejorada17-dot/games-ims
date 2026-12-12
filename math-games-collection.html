@@ -114,6 +114,14 @@ body.touch .touchpad.auto{display:flex!important}
 .rotate-tip{display:none;text-align:center;color:#c5cae9;font-weight:700;font-size:.9rem}
 @media (orientation:portrait) and (max-width:700px){.rotate-tip{display:block}}
 @media(max-width:600px){.topbar .ttl{font-size:.95rem}.chip{font-size:.8rem;padding:5px 8px}#stage{padding:8px}}
+.walkthrough {width:min(38rem,100%);text-align:left}
+.walkthrough h2 {text-align:center}
+.walkthrough figure {margin:1rem 0}
+.walkthrough img {display:block;width:100%;height:clamp(9rem,32vh,18rem);object-fit:contain;background:#f0f3fa;border-radius:12px}
+.walkthrough figcaption {margin-top:.7rem;font-weight:700;line-height:1.45}
+.walkthrough .step-nav {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.walkthrough .step-nav button {min-height:44px}
+.walkthrough details {margin-top:.7rem}
 </style>
 <style>
 /* ===== per-game themes ===== */
@@ -545,13 +553,83 @@ function cleanupGame() {
   $('#stage').innerHTML = ''; $('#hudExtra').innerHTML = ''; $('#toasts').innerHTML = '';
 }
 
-function introHTML(game, resume) {
-  return `<div class="intro-ic">${game.emoji}</div><h2 style="text-align:center">${game.name}</h2>
-  <p style="text-align:center;color:var(--muted)">${game.goal}</p>
-  <ul>${game.how.map(h => `<li>${h}</li>`).join('')}</ul>
-  <div class="ctrl">🎮 <b>Controls:</b> ${game.controls}</div>
-  <div class="ctrl">📚 <b>Grade ${App.grade} math:</b> ${game.skills(App.grade)}</div>
-  <div class="row"><button class="btn go" id="startBtn">${resume ? '▶ Resume' : '▶ Start game'}</button>${resume ? '' : '<button class="btn ghost" id="cancelBtn">Back</button>'}</div>`;
+const walkthroughs = {
+  escape: [
+    'Tap an object, like the bookshelf, to look for a clue. Search the room for a key to open locked objects.',
+    'Solve the clue with the keypad. Keep the digit you earn. Some clues use two earlier digits.',
+    'Tap the door. Enter your digits in the order of the pictures on your door to unlock the next room.'
+  ],
+  tower: [
+    'Choose a tower you can afford. Start with the Archer for 30 coins.',
+    'Tap grass beside the path to place it. Monsters follow the path and your tower fires automatically.',
+    'Tap Start wave when you are ready. Use Math Mine to earn coins for more towers.'
+  ],
+  detective: [
+    'Tap a location to examine a piece of evidence.',
+    'Solve the question to add a fact to your notebook. Use it to check each suspect’s file.',
+    'Tap Clear when a fact rules someone out. Tap Accuse when the evidence points to the culprit.'
+  ],
+  factory: [
+    'Read the input and the target. Which operation will change the number on the left into the one on the right?',
+    'Pick a gear, then tap an empty slot. You can also drag the gear into place.',
+    'Tap Run Machine. Follow the crate from left to right and check whether it reaches the target.'
+  ],
+  bridge: [
+    'Solve the surveyor’s question to discover the length your bridge needs.',
+    'Add beams to span the canyon exactly. Tap a beam on the bridge to remove it.',
+    'Check the length and cost, then tap Test Bridge. Later bridges also need pillars at the joints.'
+  ],
+  racing: [
+    'Read the question above the road. Look for its answer in one of the three lanes.',
+    'Line your car up with the correct answer gate to earn fuel and a boost. Steer around cones and oil.',
+    'Use left and right to steer and up or down to change speed. On a keyboard, use the arrow keys.'
+  ],
+  cafe: [
+    'Read the customer’s order. Which fraction or number of treats do they want?',
+    'For pizza or cake, choose equal cuts and tap the pieces to serve. For cupcakes, tap the treats to pack.',
+    'Check the selected amount, then tap Serve. Tap a selected piece again to take it out before serving.'
+  ],
+  battle: [
+    'Read the enemy’s weak spot and block code before choosing your move.',
+    'Tap number runes that combine to make your target. Follow the rule shown for your grade.',
+    'Tap Strike to attack the weak spot, or Guard to match the block code. Save energy for Heal or Special.'
+  ],
+  world: [
+    'Choose a building from the shop. Check its cost and how many tiles it needs.',
+    'Tap an open space on the map to build. Place houses beside a road to keep residents happy.',
+    'Check the city goals. Once you meet them, use your receipt to answer the council’s audit.'
+  ],
+  gravity: [
+    'Walk to a glowing computer terminal. Solve its puzzle to change the path ahead.',
+    'Use the arrows to move and the jump button to clear gaps. On a keyboard, press Space to jump.',
+    'Head for the flag. Blue terminals build bridges, red ones open doors, and purple ones flip gravity.'
+  ]
+};
+
+function showWalkthrough(game, resume, onStart) {
+  const steps = walkthroughs[game.id];
+  const card = openModal(`<h2>${game.emoji} ${game.name}</h2>
+    <p>${game.goal}</p>
+    <figure><img id="stepImage" alt=""><figcaption id="stepCaption" aria-live="polite"></figcaption></figure>
+    <div class="step-nav"><button class="btn ghost" id="prevStep">← Previous</button>
+      <span id="stepCount"></span><button class="btn" id="nextStep">Next →</button></div>
+    <details><summary>Controls and grade ${App.grade} skills</summary><p>${game.controls}</p><p>${game.skills(App.grade)}</p></details>
+    <div class="row"><button class="btn go" id="startBtn">${resume ? 'Resume game' : 'Start game'}</button>
+    ${resume ? '' : '<button class="btn ghost" id="cancelBtn">Other games</button>'}</div>`, 'walkthrough');
+  let index = 0;
+  function drawStep() {
+    card.querySelector('#stepImage').src = `tutorial-images/${game.id}-${index + 1}.webp`;
+    card.querySelector('#stepCount').textContent = `${index + 1} of ${steps.length}`;
+    card.querySelector('#stepCaption').textContent = steps[index];
+    card.querySelector('#prevStep').disabled = index === 0;
+    card.querySelector('#nextStep').disabled = index === steps.length - 1;
+  }
+  card.querySelector('#prevStep').onclick = () => { index--; drawStep(); };
+  card.querySelector('#nextStep').onclick = () => { index++; drawStep(); };
+  card.querySelector('#startBtn').onclick = () => { closeModal(); if (onStart) onStart(); };
+  if (!resume) card.querySelector('#cancelBtn').onclick = showHub;
+  drawStep();
+  card.querySelector('#nextStep').focus({preventScroll:true});
 }
 
 function runGame(game, withIntro = true) {
@@ -565,9 +643,7 @@ function runGame(game, withIntro = true) {
   const ctx = makeCtx(game); App.ctx = ctx;
   const go = () => { try { game.start(ctx); } catch (e) { console.error(e); toast('Oops, something went wrong. Restarting…', 'bad'); } };
   if (withIntro) {
-    const card = openModal(introHTML(game));
-    card.querySelector('#startBtn').onclick = () => { Sound.play('click'); closeModal(); go(); };
-    card.querySelector('#cancelBtn').onclick = () => { closeModal(); showHub(); };
+    showWalkthrough(game, false, () => { Sound.play('click'); go(); });
   } else go();
 }
 
@@ -582,8 +658,7 @@ $('#backBtn').onclick = () => { Sound.play('click'); closeModal(); showHub(); };
 $('#restartBtn').onclick = () => { if (App.game) { Sound.play('click'); closeModal(); runGame(App.game, false); } };
 $('#helpBtn').onclick = () => {
   if (!App.game || App.modalOpen) return;
-  const card = openModal(introHTML(App.game, true));
-  card.querySelector('#startBtn').onclick = () => closeModal();
+  showWalkthrough(App.game, true);
 };
 
 function renderHub() {
@@ -1040,11 +1115,6 @@ GAMES.push({
   cardBg: 'linear-gradient(135deg,#5f3dc4,#b197fc)', bg: '#1b1230',
   desc: 'Search a mysterious room, find hidden clues in books, clocks and drawers, and crack the door code before time runs out.',
   goal: 'Escape 3 locked rooms before the timer reaches zero!',
-  how: ['Tap objects in the room to search them. Some hide math clues, some hide nothing… and one hides a key!',
-    'Solve a clue to reveal a secret digit.',
-    'Locked things (🔒) need the key first. Their clue is CONNECTED: you must use the digits from two other clues!',
-    'The door shows the order of the clues. Type the digits in that order to escape.',
-    'Wrong answers cost time. An hourglass ⏳ somewhere gives you bonus time.'],
   controls: 'Click or tap objects and the door. Type answers or use the on-screen keypad.',
   skills: g => (g <= 2 ? 'Missing numbers, place value, word problems' : g <= 4 ? 'Multiplication, division, missing factors' : g <= 6 ? 'Fractions & percents of numbers, order of operations' : g <= 8 ? 'Linear equations, integers' : 'Quadratics, systems, sequences') + '. Rooms get harder: Easy → Average → Challenging, and connected clues combine two answers.',
   start(c) {
@@ -1145,12 +1215,6 @@ GAMES.push({
   cardBg: 'linear-gradient(135deg,#2b8a3e,#8ce99a)', bg: '#16301a',
   desc: 'Build archer, cannon and ice towers along the path. Mine coins with math and call down meteors to protect your castle.',
   goal: 'Survive all 6 waves without losing your 10 castle hearts!',
-  how: ['Monsters walk along the dirt path toward your castle 🏰.',
-    'Pick a tower, then tap a grass tile to build it. Towers cost coins 🪙 and shoot by themselves.',
-    '🏹 Archer: fast & cheap. 💣 Cannon: splash damage. ❄️ Ice: slows enemies.',
-    'Need coins? Tap ⛏️ Math Mine and pick an Easy, Average or Challenging rock. Harder problems pay more, and streaks add a bonus!',
-    '☄️ Meteor hits every monster — but only if you solve a Challenging problem.',
-    'Press ▶ Start wave when you are ready.'],
   controls: 'Click/tap a tower button, then a grass tile. The game pauses while you solve.',
   skills: g => 'Your whole grade-level mix (' + (g <= 2 ? 'place value, patterns, word problems' : g <= 4 ? 'multiplication, fractions, measurement' : g <= 6 ? 'fractions, decimals, percents, ratios' : g <= 8 ? 'integers, equations, proportions' : 'quadratics, functions, probability') + '). YOU choose the difficulty: harder = more coins.',
   start(c) {
@@ -1285,11 +1349,6 @@ GAMES.push({
   cardBg: 'linear-gradient(135deg,#2b2440,#f6c445)', bg: '#120f19',
   desc: 'Visit crime scenes, measure the evidence with math, compare it with the suspect files, and catch the real culprit.',
   goal: 'Solve 3 mysteries by eliminating suspects using evidence!',
-  how: ['Read the case. Something was stolen and one suspect did it. From Case 2, suspects leave notes with WRONG math to trick you!',
-    'Tap a location 🔍 to examine evidence. Solve its math to learn a fact about the culprit.',
-    'Compare the fact with each suspect file. Tap ✖ Clear to eliminate a suspect who does NOT match.',
-    'You can only clear someone if the evidence proves it — think carefully!',
-    'When you are sure, tap 👉 Accuse on the culprit. A wrong accusation costs points.'],
   controls: 'Tap locations, then tap buttons on the suspect cards.',
   skills: g => 'Case 1: solve the evidence. Cases 2–3: ERROR ANALYSIS — spot the wrong answer in a suspect\'s note and find the correct one. Plus logical elimination.',
   start(c) {
@@ -1373,11 +1432,6 @@ GAMES.push({
   cardBg: 'linear-gradient(135deg,#343a40,#ffd43b)', bg: '#22262c',
   desc: 'Drag operation gears onto the conveyor machines so the number crate turns into the exact target output.',
   goal: 'Program the factory machines to make the target number in 8 levels!',
-  how: ['A crate with an INPUT number rolls through the machines ⚙️.',
-    'Drag operation gears (like +3 or ×2) into the empty machine slots. On a phone you can also tap a gear, then tap a slot.',
-    'Order matters! The crate goes left to right through each machine.',
-    'Press ▶ RUN to watch the crate change. Hit the TARGET exactly to pass the level.',
-    'Some gears are decoys. Fewer failed runs = more points.'],
   controls: 'Drag & drop (mouse or finger), or tap gear → tap slot. Tap a gear in a slot to remove it.',
   skills: g => (g <= 2 ? 'Adding & subtracting, counting by tens' : g <= 4 ? 'All four operations, inverse operations' : g <= 6 ? 'Order of operations, exponents' : g <= 8 ? 'Integers, squares' : 'Squares & square roots, integers') + ' — and planning the ORDER of steps (working backwards from the target).',
   start(c) {
@@ -1514,11 +1568,6 @@ GAMES.push({
   cardBg: 'linear-gradient(135deg,#1971c2,#a5d8ff)', bg: '#d0ebff',
   desc: 'Work out how wide the canyon is, buy beams within budget, add support pillars, then test your bridge with a real walker.',
   goal: 'Build 6 bridges that are the exact length, strong enough, and on budget!',
-  how: ['Solve the surveyor\'s note to find the canyon length in meters.',
-    'Tap beams to add them to your bridge. Beam lengths must add up EXACTLY to the gap.',
-    'Watch your budget! Longer beams are cheaper per meter.',
-    'From level 3, long spans sag. Tap a joint ⚪ to add a support pillar 🏛️ so no span is longer than the limit.',
-    'Press 🚶 TEST to send the walker across!'],
   controls: 'Tap beam buttons to add; tap a beam on the bridge to remove it; tap joints for pillars.',
   skills: g => (g <= 2 ? 'Adding lengths, cm ↔ m' : g <= 4 ? 'Perimeter, area, unit conversion' : g <= 6 ? 'Scale drawings, fractions & percents of lengths, area of squares' : g <= 8 ? 'Equations for lengths, Pythagorean ramps' : 'Pythagorean theorem, 30° trigonometry, distance on a coordinate plane') + '. Plus: exact sums of beam lengths, budgets, and span limits.',
   start(c) {
@@ -1636,11 +1685,6 @@ GAMES.push({
   cardBg: 'linear-gradient(135deg,#c92a2a,#ffa8a8)', bg: '#2b2f36',
   desc: 'Steer your race car, dodge cones and oil, collect stars, and drive through the correct answer gate to refuel and boost.',
   goal: 'Finish 3 race tracks before your fuel runs out!',
-  how: ['Your car drives forward automatically. Fuel ⛽ goes down as you drive.',
-    'Steer left and right to change lanes. Hold ▲ to go faster, ▼ to brake.',
-    'Look at the challenge at the top. Drive through the gate with the CORRECT answer for ⛽ fuel + 🚀 boost!',
-    'Wrong gates and crashes into 🚧 cones or 🛢️ oil cost fuel.',
-    'Collect ⭐ stars for bonus points. Reach the 🏁 finish line!'],
   controls: '⬅️ ➡️ arrow keys (or A/D) to steer, ⬆️/⬇️ for speed. On phones use the big buttons or swipe.',
   skills: g => 'Fast mental math, comparing and estimating — Track 1 is Easy, Track 2 Average, Track 3 Challenging (' + (g <= 2 ? 'place value, patterns' : g <= 4 ? 'facts, fractions, decimals' : g <= 6 ? 'fractions, percents, exponents' : g <= 8 ? 'integers, equations, slope' : 'quadratics, sequences, probability') + ').',
   start(c) {
@@ -1788,12 +1832,6 @@ GAMES.push({
   cardBg: 'linear-gradient(135deg,#e8590c,#ffd8a8)', bg: '#fff4e6',
   desc: 'Slice real pizzas and cakes, pick the right number of pieces, and serve hungry customers their fraction orders before they lose patience.',
   goal: 'Serve 8 customers the exact fraction they ordered!',
-  how: ['Read the customer\'s order in the speech bubble.',
-    'Choose how many equal slices to cut 🔪 (for pizza or cake).',
-    'Tap slices to pick them. The picked slices pop out.',
-    'For cupcake trays, tap the cupcakes to put in the box.',
-    'Press 🛎️ Serve! Equivalent fractions count too (2/4 = 1/2).',
-    'Be quick — the green patience bar runs down!'],
   controls: 'Tap a cut button, then tap slices or cupcakes. Tap again to un-pick.',
   skills: g => (g <= 2 ? 'Halves, thirds, fourths; half of a group' : g <= 4 ? 'Equivalent fractions, fraction of a group' : g <= 6 ? 'Adding & subtracting unlike fractions' : g <= 8 ? 'Decimals ↔ fractions ↔ percents, fraction of a fraction' : 'Fraction operations, percents & ratios') + ' — shown with real pizza, cake and cupcake models.',
   start(c) {
@@ -1927,12 +1965,6 @@ GAMES.push({
   cardBg: 'linear-gradient(135deg,#2b1055,#9775fa)', bg: '#1a0f33',
   desc: 'Combine magic number runes to hit the enemy\'s weak spot, block attacks, heal, and level up your hero to defeat the Number Dragon.',
   goal: 'Win 4 battles in a row — including the boss!',
-  how: ['Each turn you get 6 magic runes with numbers.',
-    'Pick runes and combine them (the rule is shown). Match the enemy\'s 🎯 WEAK SPOT for a critical hit!',
-    '🛡️ Guard: match the 🔒 BLOCK CODE to block the whole attack and strike back.',
-    '💚 Heal costs 2 energy ⚡. ✨ Special costs 4 energy and hits 2× harder.',
-    'Exact matches give +1 energy. Read the enemy\'s next move before you act!',
-    'Win a battle to level up your hero.'],
   controls: 'Tap runes to select them, then tap an action.',
   skills: g => (g <= 2 ? 'Number combinations that make a sum' : g <= 4 ? 'Factor pairs of a product' : g <= 6 ? 'Order of operations (a × b − c)' : g <= 8 ? 'Adding positive and negative integers' : 'Squares: a² + b²') + '. Strategy: plan which runes to save for the next turn!',
   start(c) {
@@ -2026,12 +2058,6 @@ GAMES.push({
   cardBg: 'linear-gradient(135deg,#087f5b,#96f2d7)', bg: '#e6fcf5',
   desc: 'Plan your own city on a map. Buy houses, roads, schools and parks with a limited budget, complete city goals, and pass the money audit.',
   goal: 'Grow your town through 3 stages and pass every City Council audit!',
-  how: ['Pick a building from the shop, then tap the map to place it. Buildings take up space (1×1, 2×1, 2×2).',
-    'Every building costs coins. Your budget is limited — plan before you build!',
-    'Houses 🏠 must touch a road 🛣️ or the people are unhappy 😟.',
-    'Complete the city goals on the right to finish each stage.',
-    'At the end of each stage the City Council audits you: add up your receipt, then answer a grade-level money or growth question (change left, percent of budget, tax, or population growth).',
-    '🚜 Bulldoze gives back half the price.'],
   controls: 'Tap a shop item, then tap a map tile. Use 🚜 to remove buildings.',
   skills: g => (g <= 2 ? 'Adding & subtracting money' : g <= 4 ? 'Multiplying groups on a receipt, finding change' : g <= 6 ? 'Budgeting with large numbers, percent of a budget' : g <= 8 ? 'Large-number budgeting, percent tax' : 'Budget optimization, exponential growth') + ', plus area and space planning on the map.',
   start(c) {
@@ -2153,11 +2179,6 @@ GAMES.push({
   cardBg: 'linear-gradient(135deg,#1c2a7a,#748ffc)', bg: '#0b1030',
   desc: 'Run and jump through space stations. Solve terminal puzzles to build bridges, open force-field doors, and flip gravity upside down!',
   goal: 'Reach the 🚩 flag in all 3 space stations!',
-  how: ['Move with ⬅️ ➡️ and jump with ⬆️ / Space (or the on-screen buttons).',
-    'Walk into a 💻 terminal to get a math puzzle.',
-    '🟦 Blue terminals build bridges. 🟥 Red terminals open doors. 🟪 Purple terminals FLIP GRAVITY!',
-    'Avoid the spikes ▲. If you get hurt you return to the last checkpoint 🏳️.',
-    'Collect ⭐ stars for bonus points.'],
   controls: 'Keyboard: arrows / WASD + Space. Phone: ◀ ▶ and ⤒ buttons.',
   skills: g => 'Station Alpha = Easy, Beta = Average, Gamma = Challenging problems from your grade (' + (g <= 2 ? 'number sense & word problems' : g <= 4 ? 'multiplication, fractions, measurement' : g <= 6 ? 'ratios, percents, geometry' : g <= 8 ? 'equations, integers, slope' : 'quadratics, trigonometry, probability') + ').',
   start(c) {
@@ -2369,7 +2390,7 @@ window.addEventListener('online', () => { refreshTotals(); retryRounds(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshTotals(); });
 setInterval(() => { if (!document.hidden) refreshTotals(); }, 30000);
 
-document.addEventListener('visibilitychange', () => { if (document.hidden && App.ctx && !App.modalOpen && !App.ctx.over && App.game) { const card = openModal(introHTML(App.game, true)); card.querySelector('#startBtn').onclick = () => closeModal(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && App.ctx && !App.modalOpen && !App.ctx.over && App.game) showWalkthrough(App.game, true); });
 </script>
 </body>
 </html>
