@@ -283,6 +283,7 @@ function readAll(name, head) {
   }).filter(Boolean);
 }
 </script>
+<script src="scores-config.js"></script>
 <script>
 /* ================= SETTINGS ================= */
 // Quizzes and results live in each TEACHER'S OWN Google Sheet (connected from the Teacher page).
@@ -400,10 +401,11 @@ function applyGrades(a, grades) {
 /* ================= DATA LAYER: the teacher's Google Sheet (Apps Script web app) ================= */
 const sheetIdFrom = u => { const m = String(u || '').trim().match(/script\.google\.com\/macros\/s\/([\w-]{20,})\//) || String(u || '').trim().match(/^([\w-]{20,})$/); return m ? m[1] : ''; };
 const apiUrl = id => `https://script.google.com/macros/s/${id}/exec`;
-(() => { const s = new URLSearchParams(location.search).get('s'); if (s && /^[\w-]{20,}$/.test(s)) { sess.set('api', s); local.set('lastApi', s); } })();
-// teacher (logged in on this device) → their sheet; student → sheet from the quiz link
-const currentApi = () => (isTeacher() && local.get('teacherApi', '')) || sess.get('api', '') || local.get('lastApi', '') || local.get('teacherApi', '');
-const studentLink = quizId => `${location.origin}${location.pathname}?s=${encodeURIComponent(local.get('teacherApi', ''))}#/quiz/${encodeURIComponent(quizId)}`;
+const sharedApi = sheetIdFrom(resultsEndpoint);
+const linkedApi = new URLSearchParams(location.search).get('s') || '';
+const studentApi = /^[\w-]{20,}$/.test(linkedApi) ? linkedApi : sharedApi;
+const currentApi = () => isTeacher() ? sess.get('authenticatedApi', sharedApi) : studentApi;
+const studentLink = quizId => `${location.origin}${location.pathname}?s=${encodeURIComponent(currentApi())}#/quiz/${encodeURIComponent(quizId)}`;
 async function cloud(action, data = {}, teacher = false, apiId = currentApi()) {
   if (!apiId) throw Error('No quiz sheet is connected. Open the quiz link from your teacher.');
   const body = { action, ...data }; if (teacher) body.password = sess.get('tpw', '');
@@ -431,10 +433,10 @@ const DB = {
   async deleteAttempt(id) { return cloud('deleteAttempt', { id }, true); },
   async login(pw, apiId) {
     sess.set('tpw', pw);
-    try { await cloud('login', {}, true, apiId); local.set('teacherApi', apiId); return true; } catch (e) { sess.set('tpw', null); throw e; }
+    try { const receipt = await cloud('login', {}, true, apiId); if (receipt.ok !== true) throw Error('Quiz login was not confirmed.'); sess.set('authenticatedApi', apiId); if (apiId !== sharedApi) local.set('teacherApi', apiId); return true; } catch (e) { sess.set('tpw', null); throw e; }
   }
 };
-const isTeacher = () => !!sess.get('tpw', '');
+const isTeacher = () => !!sess.get('tpw', '') && !!sess.get('authenticatedApi', '');
 /* ================= ROUTER ================= */
 const app = $('#app');
 let timerId = null;
@@ -809,10 +811,9 @@ function barChart(items, max = 100, suffix = '%') {
 }
 /* ================= TEACHER: SHEET SETUP, LOGIN + DASHBOARD ================= */
 async function teacher() {
-  if (!local.get('teacherApi', '')) return teacherSetup();
   if (!isTeacher()) return teacherLogin();
   const tab = sess.get('ttab', 'quizzes');
-  app.innerHTML = `<section class="hero"><div class="row"><div class="grow"><h2>🧑‍🏫 Teacher Dashboard</h2><p>📗 Connected to your Google Sheet. Quizzes and student results are saved there (tabs <b>Quizzes</b> and <b>Results</b>).</p></div><button class="btn sec" id="logout">🔒 Log out</button></div></section>
+  app.innerHTML = `<section class="hero"><div class="row"><div class="grow"><h2>🧑‍🏫 Teacher Dashboard</h2><p>📗 Connected to your Google Sheet. Quizzes and student results are saved in <b>${currentApi() === sharedApi ? 'Teacher Quizzes and Quiz Results' : 'your connected quiz tabs'}</b>.</p></div><button class="btn sec" id="logout">🔒 Log out</button></div></section>
     <div class="tabs" role="tablist">${[['quizzes', '📚 My quizzes'], ['results', '📊 Results'], ['grade', '📝 To check'], ['summary', '📈 Class summary']].map(([k, n]) => `<button role="tab" data-tab="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}</div><div id="tabBody"><div class="panel empty">Loading from your Google Sheet…</div></div>`;
   $('#logout').onclick = () => { sess.set('tpw', null); toast('Logged out.'); router(); };
   $$('[data-tab]').forEach(b => b.onclick = () => { sess.set('ttab', b.dataset.tab); teacher(); });
@@ -864,15 +865,15 @@ function teacherSetup() {
 }
 function teacherLogin() {
   app.innerHTML = `<form class="panel" id="lg" style="max-width:460px;margin:30px auto" autocomplete="off"><h2>🔒 Teacher log in</h2>
-    <p class="muted" style="margin:6px 0 14px">Enter the teacher password you put in your Google Sheet’s code.</p>
+    <p class="muted" style="margin:6px 0 14px">Enter the teacher password for the shared class spreadsheet.</p>
     <label class="f">Password<input type="password" id="pw" required autocomplete="current-password"></label>
-    <div class="row" style="margin-top:14px"><button class="btn">Log in</button><button type="button" class="btn sec" id="chg">Use a different Google Sheet</button></div></form>`;
+    <div class="row" style="margin-top:14px"><button class="btn">Log in</button><button type="button" class="btn sec" id="chg">Open an existing quiz sheet</button></div></form>`;
   $('#lg').onsubmit = async e => {
     e.preventDefault();
-    try { await DB.login($('#pw').value, local.get('teacherApi', '')); toast('✅ Welcome, teacher!', 'good'); teacher(); }
+    try { await DB.login($('#pw').value, sharedApi); toast('✅ Welcome, teacher!', 'good'); teacher(); }
     catch (err) { toast('⚠️ ' + esc(err.message), 'bad', 3000); $('#pw').select(); }
   };
-  $('#chg').onclick = async () => { if (await confirmBox('Connect a different Sheet?', 'This device will forget the current Sheet. Your quizzes stay safe inside that Sheet.', 'Continue')) { local.set('teacherApi', ''); sess.set('setupStep', 1); teacherSetup(); } };
+  $('#chg').onclick = () => { sess.set('setupStep', 3); sess.set('setupUrl', local.get('teacherApi', '') ? apiUrl(local.get('teacherApi', '')) : ''); teacherSetup(); };
 }
 
 /* ---------- Quizzes tab ---------- */

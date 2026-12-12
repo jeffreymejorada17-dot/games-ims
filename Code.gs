@@ -66,6 +66,20 @@ function doPost(e) {
   } catch (err) {
     return reply({error: "Data could not be read"});
   }
+  if (!r || typeof r !== "object") return reply({error: "Invalid request"});
+  if (typeof r.action === "string") {
+    const quizLock = LockService.getScriptLock();
+    try {
+      quizLock.waitLock(20000);
+      const result = routeTeacherQuiz(r);
+      SpreadsheetApp.flush();
+      return reply(result);
+    } catch (err) {
+      return reply({error: String(err.message || err)});
+    } finally {
+      if (quizLock.hasLock()) quizLock.releaseLock();
+    }
+  }
   const validText = v => typeof v === "string" && v.trim().length > 0 && v.length <= 80;
   if (!/^[a-f0-9]{32}$/.test(r.id)) return reply({error: "Bad attempt ID"});
   const collection = r.kind === "collection";
