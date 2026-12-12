@@ -2,216 +2,1845 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Math Games Collection | Games IMs</title>
 <style>
-:root{--blue:#1769aa;--navy:#123b63;--yellow:#ffd34e;--bg:#f3f7fc;--ink:#203044;--muted:#66788a;--green:#198754;--red:#c0392b}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(120deg,#145a9e,#258bd0);color:white;padding:28px 18px;text-align:center}
-header h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.5rem)}header p{margin:0;opacity:.95}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px;background:#fff;box-shadow:0 2px 8px #0001}
-nav a{color:var(--blue);text-decoration:none;font-weight:bold;padding:8px 12px;border-radius:20px}nav a:hover{background:#e8f2fc}
-main{max-width:1100px;margin:24px auto;padding:0 16px}
-.panel{background:#fff;border-radius:18px;padding:22px;box-shadow:0 5px 20px #193b5a12;margin-bottom:20px}
-h2{margin:0 0 8px;color:var(--navy)}.muted{color:var(--muted)}
-.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:16px}
-label{font-weight:bold;font-size:.9rem;display:block;margin-bottom:6px}
-select,input{padding:11px;border:1px solid #ccd8e4;border-radius:10px;font-size:1rem;background:white}
-button{border:0;border-radius:11px;padding:11px 16px;font-weight:bold;cursor:pointer;background:var(--blue);color:white;font-size:.96rem}
-button:hover{filter:brightness(1.08)}button.secondary{background:#e8f1f9;color:var(--navy)}button.yellow{background:var(--yellow);color:#493700}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.game-card{border:1px solid #e1eaf2;border-radius:15px;padding:17px;background:#fff;display:flex;flex-direction:column;gap:9px;min-height:185px}
-.game-card .emoji{font-size:2rem}.game-card h3{margin:0;color:var(--navy)}.game-card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
-.game-card button{width:100%}
-#playArea{display:none}.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:15px}
-.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#edf5fc;padding:8px 12px;border-radius:10px;font-weight:bold}
-.question{background:#f4f8fc;border:1px solid #e0eaf3;border-radius:15px;padding:22px;text-align:center;margin:16px 0}
-.question .big{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:bold;color:var(--navy);margin:10px 0}
-.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:15px}
-.answers button{background:#fff;color:var(--navy);border:2px solid #d7e4ef;font-size:1.05rem}.answers button:hover{border-color:var(--blue);background:#edf6ff}
-.feedback{min-height:28px;font-weight:bold;text-align:center;margin:14px 0}.good{color:var(--green)}.bad{color:var(--red)}
-.progress{height:10px;background:#e8eef4;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:#25a56a;width:0;transition:width .2s}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}
-footer{text-align:center;color:var(--muted);padding:25px}
-.small{font-size:.85rem}.mission{font-size:1.05rem;line-height:1.5}
-.tile{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:2px solid #cbd9e6;border-radius:10px;padding:12px;min-width:54px;margin:4px;font-weight:bold}
-#visual{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
-@media(max-width:600px){.panel{padding:16px}.controls>*{width:100%}.controls button{width:100%}}
+:root{--ink:#1f2a44;--muted:#66748c;--bg:#eef3ff;--card:#fff;--good:#1fa463;--bad:#e5484d;--accent:#3155c9;--yellow:#ffcf4a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--accent);color:#fff;font-weight:700;padding:10px 16px;border-radius:12px;box-shadow:0 3px 0 #0003;transition:transform .1s,filter .15s;touch-action:manipulation}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0003}
+.btn.go{background:var(--good)}.btn.warn{background:#f08c00}.btn.red{background:var(--bad)}.btn.ghost{background:#e9eefb;color:var(--ink)}.btn.yellow{background:var(--yellow);color:#4a3600}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+/* site header */
+.site{background:#3155c9;color:#fff;display:flex;align-items:center;gap:12px;padding:14px 5%;flex-wrap:wrap}
+.site a{color:#fff;text-decoration:none;font-weight:700;background:#ffffff22;padding:8px 12px;border-radius:20px}
+.site h1{font-size:clamp(1.1rem,3vw,1.5rem);flex:1}
+.iconbtn{background:#ffffff26;color:#fff;border-radius:50%;width:42px;height:42px;font-size:1.2rem}
+/* hub */
+#hub{max-width:1150px;margin:0 auto;padding:20px 16px 40px}
+.hero{background:linear-gradient(135deg,#3155c9,#7798ff);color:#fff;border-radius:22px;padding:24px;display:grid;gap:14px}
+.hero h2{font-size:clamp(1.4rem,4vw,2.1rem)}
+.hero p{opacity:.95}
+.grades{display:flex;flex-wrap:wrap;gap:8px}
+.grades button{background:#ffffff2b;color:#fff;font-weight:700;border-radius:12px;padding:9px 13px;min-width:48px}
+.grades button.on{background:var(--yellow);color:#3d2d00;box-shadow:0 3px 0 #0003}
+.hero input{padding:10px 12px;border-radius:10px;border:0;font-size:1rem;max-width:260px;width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:20px}
+.gcard{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 6px 20px #2a3d7a1a;display:flex;flex-direction:column;transition:transform .2s}
+.gcard:hover{transform:translateY(-5px) rotate(-.4deg)}
+.gcard .art{height:110px;display:flex;align-items:center;justify-content:center;font-size:58px;position:relative}
+.gcard .art .num{position:absolute;top:10px;left:12px;background:#fff9;border-radius:10px;padding:2px 8px;font-size:.8rem;font-weight:800;color:#222}
+.gcard .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gcard h3{font-size:1.1rem}
+.gcard .tag{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.gcard p{font-size:.9rem;color:var(--muted);flex:1}
+.gcard .best{font-size:.82rem;color:var(--muted)}
+.gcard .btn{margin-top:6px}
+/* play screen */
+#play{min-height:100vh;display:flex;flex-direction:column}
+#play[hidden]{display:none}
+.topbar{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1f2a44;color:#fff;flex-wrap:wrap}
+.topbar .ttl{font-weight:800;font-size:1.05rem;flex:1;min-width:140px}
+.chip{background:#ffffff1f;border-radius:10px;padding:6px 10px;font-weight:700;font-size:.9rem;white-space:nowrap;display:inline-block}
+#hudExtra{display:flex;gap:6px;flex-wrap:wrap}
+.topbar .btn{padding:8px 12px}
+#stage{flex:1;position:relative;overflow:hidden;padding:12px;display:flex;flex-direction:column;align-items:center}
+#stage>*{width:100%;max-width:1050px}
+/* overlay */
+.overlay{position:fixed;inset:0;background:#0b1020a8;display:flex;align-items:center;justify-content:center;padding:14px;z-index:50;animation:fade .2s}
+.overlay[hidden]{display:none}
+.ov-card{background:#fff;border-radius:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 20px 60px #0006;animation:pop .25s}
+.ov-card h2{margin-bottom:8px}
+.ov-card ul{padding-left:20px;margin:10px 0;display:grid;gap:6px}
+.ov-card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ov-card .row .btn{flex:1}
+.intro-ic{font-size:60px;text-align:center}
+.ctrl{background:#f1f4fb;border-radius:12px;padding:10px;font-size:.92rem;margin-top:6px}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.shake{animation:shake .3s}
+/* ask */
+.ask{text-align:center}
+.ask-ic{font-size:46px}
+.ask h3{margin:4px 0}
+.ask p{color:var(--muted);font-size:.95rem}
+.ask-q{font-size:clamp(1.4rem,5vw,2.1rem);font-weight:800;margin:14px 0;color:#24306b;background:#f1f4ff;border-radius:14px;padding:12px}
+.ask-in{display:flex;gap:8px;justify-content:center}
+.ask-in input{font-size:1.6rem;width:160px;text-align:center;border:3px solid #cdd6f2;border-radius:12px;padding:6px;font-weight:800}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:300px;margin:12px auto 0}
+.pad button{background:#eef2fd;border-radius:10px;padding:11px 0;font-size:1.2rem;font-weight:800;color:#24306b}
+.pad button:active{background:#d8e1fb}
+.ask-fb{min-height:24px;font-weight:800;margin-top:8px}
+.fb-good{color:var(--good)}.fb-bad{color:var(--bad)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 2px;font-weight:800}
+.frac b{display:block;padding:0 3px}.frac b:first-child{border-bottom:2.5px solid currentColor}
+/* results */
+.stars{font-size:46px;text-align:center;letter-spacing:4px}
+.stars .off{filter:grayscale(1);opacity:.3}
+.res-score{text-align:center;font-size:2.4rem;font-weight:900;color:var(--accent)}
+.res-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.res-stats div{background:#f1f4fb;border-radius:12px;padding:8px 10px;font-size:.9rem}
+.res-stats b{display:block;font-size:1.1rem}
+.ach{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ach span{background:#fff4cc;border-radius:20px;padding:5px 10px;font-size:.85rem;font-weight:700}
+/* toasts */
+#toasts{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;display:grid;gap:6px;pointer-events:none;width:min(92vw,420px)}
+.toast{background:#1f2a44;color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;text-align:center;box-shadow:0 8px 24px #0005;animation:pop .2s}
+.toast.good{background:var(--good)}.toast.bad{background:var(--bad)}.toast.info{background:#3155c9}
+.confetti{position:fixed;top:-20px;font-size:22px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.float{position:absolute;font-weight:900;pointer-events:none;animation:floatUp 1s forwards;z-index:5;text-shadow:0 2px 0 #0004}
+@keyframes floatUp{to{transform:translateY(-50px);opacity:0}}
+.touchpad{display:flex;justify-content:space-between;gap:10px;margin-top:10px;user-select:none;-webkit-user-select:none}
+.touchpad button{width:74px;height:64px;border-radius:18px;font-size:1.7rem;background:#ffffffd9;color:#1f2a44;box-shadow:0 4px 0 #0003;touch-action:none}
+.touchpad button.held{background:var(--yellow)}
+.touchpad .grp{display:flex;gap:10px}
+canvas{display:block;width:100%;height:auto;border-radius:16px;touch-action:none}
+@media (hover:hover) and (pointer:fine){.touchpad.auto{display:none}}
+body.touch .touchpad.auto{display:flex!important}
+.rotate-tip{display:none;text-align:center;color:#c5cae9;font-weight:700;font-size:.9rem}
+@media (orientation:portrait) and (max-width:700px){.rotate-tip{display:block}}
+@media(max-width:600px){.topbar .ttl{font-size:.95rem}.chip{font-size:.8rem;padding:5px 8px}#stage{padding:8px}}
+</style>
+<style>
+/* ===== per-game themes ===== */
+/* Escape room */
+.er{display:grid;gap:10px}
+.er-room{position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 80px #0008,0 8px 24px #0004}
+.er-room .er-shelfline{position:absolute;left:0;right:0;top:62%;height:6px;background:#0004}
+.er-obj{position:absolute;transform:translate(-50%,-50%);background:none;font-size:clamp(30px,7vw,70px);filter:drop-shadow(0 6px 4px #0006);transition:transform .2s}
+.er-obj:hover{transform:translate(-50%,-50%) scale(1.15) rotate(-4deg)}
+.er-obj .lbl{display:block;font-size:clamp(9px,1.6vw,13px);font-weight:800;color:#fff;background:#0007;border-radius:8px;padding:2px 6px;margin-top:-4px}
+.er-obj .badge{position:absolute;top:-6px;right:-10px;background:#ffd43b;color:#222;font-size:clamp(14px,2.5vw,22px);font-weight:900;border-radius:50%;width:1.6em;height:1.6em;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0006}
+.er-obj.done{animation:glow 1.5s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 14px #ffe066)}}
+.er-door{position:absolute;right:4%;top:18%;width:16%;height:72%;background:linear-gradient(90deg,#6b3e1f,#8d5a32);border:6px solid #3d2210;border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font-weight:900;transition:transform .8s;transform-origin:left;box-shadow:0 0 30px #0008}
+.er-door .lock{font-size:clamp(18px,4vw,40px)}
+.er-door .order{background:#0007;border-radius:8px;padding:4px;font-size:clamp(12px,2.4vw,22px)}
+.er-door.open{transform:perspective(600px) rotateY(-75deg)}
+.er-inv{display:flex;gap:8px;flex-wrap:wrap;background:#2b1d3a;color:#fff;padding:10px;border-radius:14px;align-items:center;font-weight:700}
+.er-inv .slot{background:#ffffff1a;border-radius:10px;padding:6px 10px;min-width:64px;text-align:center}
+/* Tower defense */
+.td{display:grid;gap:10px}
+.td-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#203b1f;padding:10px;border-radius:14px}
+.td-bar .tw{background:#ffffff1c;color:#fff;border-radius:12px;padding:8px 10px;font-weight:800;border:3px solid transparent;text-align:center;line-height:1.1}
+.td-bar .tw small{display:block;font-size:.72rem;opacity:.85}
+.td-bar .tw.on{border-color:#ffd43b;background:#ffffff33}
+.td-bar .sp{flex:1}
+/* Detective */
+.dt{display:grid;gap:12px;color:#f3ead7}
+.dt-wrap{background:radial-gradient(circle at 30% 0,#3b3552,#16131f);border-radius:20px;padding:14px;display:grid;gap:12px}
+.dt-case{font-size:1.05rem;background:#00000040;border-left:5px solid #f6c445;padding:10px 12px;border-radius:10px}
+.dt-locs{display:flex;gap:10px;flex-wrap:wrap}
+.dt-loc{flex:1;min-width:130px;background:#2a2538;color:#f3ead7;border:2px dashed #f6c44588;border-radius:14px;padding:10px;text-align:center;font-weight:700}
+.dt-loc .e{font-size:34px;display:block}
+.dt-loc.done{border-style:solid;border-color:#5fd38d;background:#1f3a2c}
+.dt-sus{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sus{background:#f5ecd6;color:#2b2233;border-radius:12px;padding:10px;position:relative;box-shadow:0 6px 0 #0005;transform:rotate(var(--r,0deg));transition:.3s}
+.sus .face{font-size:40px;text-align:center}
+.sus h4{text-align:center;margin-bottom:4px}
+.sus table{width:100%;font-size:.85rem;border-collapse:collapse}
+.sus td{padding:2px 0;border-bottom:1px dotted #0003}
+.sus td:last-child{text-align:right;font-weight:800}
+.sus .acts{display:flex;gap:6px;margin-top:8px}
+.sus .acts .btn{flex:1;padding:7px 4px;font-size:.82rem}
+.sus.out{opacity:.45;filter:grayscale(1)}
+.sus.out::after{content:"✖";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:110px;color:#c92a2a;animation:pop .3s}
+.dt-notes{background:#fffbe6;color:#3d3220;border-radius:12px;padding:10px 12px;font-family:"Comic Sans MS","Chalkboard SE",cursive}
+.dt-notes li{margin-left:18px}
+/* Factory */
+.fa{display:grid;gap:12px}
+.fa-floor{background:repeating-linear-gradient(45deg,#3a4350 0 14px,#333b47 14px 28px);border-radius:20px;padding:16px;color:#fff;position:relative;overflow:hidden}
+.fa-line{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap;position:relative}
+.fa-box{background:#c8873a;border:4px solid #8a5520;border-radius:10px;min-width:74px;padding:10px 8px;text-align:center;font-size:1.5rem;font-weight:900;color:#fff;text-shadow:0 2px 0 #0005}
+.fa-box small{display:block;font-size:.7rem;opacity:.9}
+.fa-target{background:#1fa463;border-color:#11683e}
+.fa-slot{width:84px;height:84px;border-radius:14px;border:3px dashed #ffd43b;display:flex;align-items:center;justify-content:center;background:#0003;position:relative}
+.fa-slot::before{content:"⚙️";position:absolute;top:-14px;font-size:20px}
+.fa-slot.hot{background:#ffd43b44}
+.fa-arrow{font-size:1.4rem;opacity:.8}
+.fa-chip{background:linear-gradient(#ffe066,#f4b400);color:#3d2d00;font-weight:900;font-size:1.25rem;border-radius:12px;padding:12px 10px;min-width:70px;box-shadow:0 4px 0 #a37800;touch-action:none;user-select:none;-webkit-user-select:none}
+.fa-chip.sel{outline:4px solid #fff;transform:scale(1.07)}
+.fa-chip.ghost{position:fixed;pointer-events:none;z-index:80;transform:translate(-50%,-50%) scale(1.1);opacity:.9}
+.fa-palette{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;background:#222831;border-radius:16px;padding:12px;min-height:80px}
+.fa-crate{position:absolute;font-size:36px;transition:left .5s ease,top .5s;z-index:3}
+.fa-belt{height:14px;background:repeating-linear-gradient(90deg,#111 0 10px,#555 10px 20px);border-radius:8px;margin-top:12px;animation:belt 1s linear infinite;background-size:20px 100%}
+@keyframes belt{to{background-position:20px 0}}
+.fa-ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fa-val{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:#fff;color:#222;border-radius:8px;padding:1px 8px;font-weight:900;font-size:1rem;white-space:nowrap}
+.fa-slot.jam{animation:shake .3s 2;background:#e5484d66}
+.fa-slot.ok{background:#1fa46355}
+/* Bridge */
+.bb{display:grid;gap:10px}
+.bb-sky{border-radius:20px;overflow:hidden;background:linear-gradient(#8ed1fc,#d9f2ff)}
+.bb-panel{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border-radius:16px;padding:10px;box-shadow:0 4px 14px #0001}
+.bb-beam{background:linear-gradient(#d69a5a,#a86b33);color:#fff;font-weight:900;border-radius:8px;padding:8px 10px;text-shadow:0 1px 0 #0006;box-shadow:0 3px 0 #6b3f15}
+.bb-beam small{display:block;font-size:.72rem}
+.bb-info{flex:1;min-width:200px;font-weight:700}
+.bb-goal{background:#fff7d6;border-radius:12px;padding:10px 12px;font-weight:800;text-align:center;font-size:1.1rem}
+/* Racing */
+.rc{display:grid;gap:8px;justify-items:center}
+.rc canvas{max-width:440px;box-shadow:0 10px 30px #0005}
+.rc .touchpad{width:100%;max-width:440px}
+/* Fraction cafe */
+.fc{display:grid;gap:12px}
+.fc-shop{background:linear-gradient(#ffe3c2,#ffd09b);border-radius:22px;padding:14px;display:grid;gap:12px;border:4px solid #e8a35b}
+.fc-awning{height:22px;background:repeating-linear-gradient(90deg,#e8590c 0 30px,#fff 30px 60px);border-radius:12px 12px 0 0;margin:-14px -14px 0}
+.fc-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.fc-cust{font-size:64px;animation:walkIn .5s}
+@keyframes walkIn{from{transform:translateX(-80px);opacity:0}}
+.fc-bubble{flex:1;min-width:210px;background:#fff;border-radius:18px;padding:12px 16px;font-size:1.2rem;font-weight:800;position:relative;box-shadow:0 4px 0 #0001}
+.fc-bubble::before{content:"";position:absolute;left:-12px;top:24px;border:8px solid transparent;border-right:12px solid #fff}
+.fc-bubble .frac{font-size:1.3em;color:#d9480f}
+.fc-pat{height:10px;background:#0001;border-radius:10px;overflow:hidden;margin-top:8px}
+.fc-pat span{display:block;height:100%;background:#2f9e44;transition:width .25s linear}
+.fc-main{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;align-items:center}
+.fc-board{background:radial-gradient(#fff,#f1e3d3);border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:4%;box-shadow:inset 0 0 0 10px #c58b55,0 8px 20px #0003;max-width:420px;width:100%;justify-self:center}
+.fc-board.tray{border-radius:22px;aspect-ratio:auto;padding:14px;background:#c9d6e3;box-shadow:inset 0 0 0 8px #8aa0b6}
+.fc-board svg{width:100%;height:auto;overflow:visible}
+.fc-slice{cursor:pointer;transition:transform .2s}
+.fc-tools{display:grid;gap:10px;background:#fff8;border-radius:16px;padding:12px}
+.fc-cut{display:flex;flex-wrap:wrap;gap:6px}
+.fc-cut button{background:#fff;border:3px solid #e8a35b;border-radius:12px;padding:6px 10px;font-weight:900;color:#8a4b14}
+.fc-cut button.on{background:#e8590c;color:#fff;border-color:#e8590c}
+.fc-cut button:disabled{opacity:.4}
+.fc-sel{font-size:1.4rem;font-weight:900;text-align:center;color:#8a4b14}
+.cup{font-size:clamp(26px,6vw,44px);background:#fff;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:3px solid #fff;transition:.2s;cursor:pointer;box-shadow:0 3px 0 #0002}
+.cup.on{background:#ffe066;border-color:#e8590c;transform:translateY(-6px)}
+.cupgrid{display:grid;gap:8px;width:100%}
+@media(max-width:700px){.fc-main{grid-template-columns:1fr}}
+/* Battle */
+.ba{display:grid;gap:10px}
+.ba-arena{background:linear-gradient(#2b1055,#7597de 70%,#c9a66b 70%);border-radius:22px;padding:14px;color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px;min-height:240px;position:relative;overflow:hidden}
+.fighter{text-align:center;position:relative}
+.fighter .av{font-size:clamp(60px,13vw,110px);display:inline-block;transition:transform .2s;filter:drop-shadow(0 8px 4px #0006)}
+.fighter.enemy .av{transform:scaleX(-1)}
+.bar{height:14px;background:#0005;border-radius:10px;overflow:hidden;margin:4px auto;max-width:200px;border:2px solid #fff6}
+.bar span{display:block;height:100%;transition:width .4s}
+.hp span{background:linear-gradient(90deg,#ff6b6b,#51cf66)}
+.en span{background:#4dabf7}
+.ba-nm{font-weight:900}
+.intent{background:#000a;border-radius:12px;padding:6px 10px;font-weight:800;font-size:.9rem;display:inline-block;margin-bottom:6px}
+.weak{background:#ffd43b;color:#3d2d00;border-radius:12px;padding:5px 10px;font-weight:900;display:inline-block;margin-bottom:6px}
+.ba-vs{font-size:2rem;font-weight:900;align-self:center;opacity:.7}
+.lunge{animation:lunge .4s}
+@keyframes lunge{50%{transform:translateX(60px) scale(1.1)}}
+.lungeL{animation:lungeL .4s}
+@keyframes lungeL{50%{transform:scaleX(-1) translateX(60px) scale(1.1)}}
+.hurt{animation:shake .35s;filter:drop-shadow(0 0 12px red)!important}
+.ba-rule{background:#1f2a44;color:#fff;border-radius:14px;padding:10px 12px;font-weight:800;text-align:center}
+.ba-hand{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rune{width:68px;height:76px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(#9775fa,#5f3dc4);color:#fff;font-size:1.5rem;font-weight:900;transition:transform .15s}
+.rune.on{background:linear-gradient(#ffe066,#f59f00);color:#3d2d00;transform:translateY(-8px) scale(1.08)}
+.ba-combo{text-align:center;font-weight:900;font-size:1.15rem;min-height:28px}
+.ba-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ba-acts .btn{padding:10px 4px;line-height:1.15}
+.ba-acts .btn small{display:block;font-size:.7rem;opacity:.9;font-weight:600}
+.ba-log{background:#fff;border-radius:12px;padding:8px 12px;min-height:40px;font-weight:700;text-align:center}
+@media(max-width:560px){.ba-acts{grid-template-columns:repeat(2,1fr)}.rune{width:56px;height:64px;font-size:1.25rem}}
+/* World builder */
+.wb{display:grid;gap:10px}
+.wb-main{display:grid;grid-template-columns:1fr 270px;gap:10px}
+.wb-map{position:relative;background:#7cc576;border-radius:16px;padding:0;aspect-ratio:10/7;box-shadow:inset 0 0 0 6px #5b9c55;overflow:hidden;touch-action:manipulation}
+.wb-cell{position:absolute;border:1px solid #ffffff2a;cursor:pointer}
+.wb-cell.pv-ok{background:#ffffff66}.wb-cell.pv-bad{background:#ff000055}
+.wb-b{position:absolute;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:clamp(16px,3.6vw,36px);border-radius:8px;animation:pop .25s}
+.wb-b.road{background:#6c757d;border-radius:2px;font-size:0;box-shadow:inset 0 0 0 2px #495057}
+.wb-b.road::after{content:"";width:60%;height:3px;background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 12px)}
+.wb-b.house,.wb-b.shop{background:#fff3}
+.wb-b.park{background:#40c05799}
+.wb-b.school,.wb-b.hospital{background:#fff5}
+.wb-b.sad::before{content:"😟";position:absolute;top:0;right:0;font-size:clamp(9px,1.6vw,14px)}
+.wb-b.lake{background:#4dabf7;border-radius:40%}
+.wb-b.tree{font-size:clamp(14px,3vw,28px)}
+.wb-side{display:grid;gap:10px;align-content:start}
+.wb-pal{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wb-pal button{background:#fff;border-radius:12px;padding:6px;font-weight:800;border:3px solid transparent;box-shadow:0 2px 0 #0002;font-size:.85rem;line-height:1.15}
+.wb-pal button .e{font-size:1.4rem;display:block}
+.wb-pal button.on{border-color:#3155c9;background:#e7edff}
+.wb-box{background:#fff;border-radius:14px;padding:10px 12px;font-size:.9rem}
+.wb-box h4{margin-bottom:6px}
+.wb-mis li{list-style:none;padding:3px 0}
+.wb-meter{height:12px;background:#e9ecef;border-radius:10px;overflow:hidden;margin:3px 0 6px}
+.wb-meter span{display:block;height:100%;background:linear-gradient(90deg,#fab005,#40c057);transition:width .4s}
+.wb-money{font-size:1.4rem;font-weight:900;color:#2b8a3e}
+@media(max-width:760px){.wb-main{grid-template-columns:1fr}.wb-pal{grid-template-columns:repeat(4,1fr)}}
+/* Gravity */
+.gv{display:grid;gap:8px}
+.gv canvas{box-shadow:0 10px 30px #0006}
 </style>
 </head>
 <body>
-<header>
-<h1>🎮 Math Games Collection</h1>
-<p>Learn Mathematics through play, challenges, and discovery!</p>
+<header class="site">
+  <a href="index.html">← Games IMs</a>
+  <h1>🎮 Math Games Collection</h1>
+  <button class="iconbtn" id="muteBtn" title="Sound on/off" aria-label="Sound on/off">🔊</button>
 </header>
-<nav><a href="index.html">← Main Website</a><a href="#games">All Games</a><a href="#how">How to Play</a></nav>
-<main>
-<section class="panel">
-<h2>Welcome, Math Explorer!</h2>
-<p class="muted">Choose a game, select your grade level, and complete the challenges. Each game has a different way of using Mathematics.</p>
-<div class="controls">
-<div><label for="grade">Grade level</label><select id="grade">
-<option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3" selected>Grade 3</option><option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option>
-</select></div>
-<div><label for="player">Player name (optional)</label><input id="player" maxlength="24" placeholder="Enter your name"></div>
-</div>
-</section>
-<section class="panel" id="games">
-<h2>Choose Your Game</h2><p class="muted">Select any game below to start playing.</p>
-<div class="grid" id="gameGrid"></div>
-</section>
-<section class="panel" id="playArea">
-<div class="topline"><div><h2 id="gameTitle">Game</h2><div class="muted small" id="gameSubtitle"></div></div><button class="secondary" onclick="backToGames()">← All games</button></div>
-<div class="stats"><div class="stat">⭐ Score: <span id="score">0</span></div><div class="stat">Challenge: <span id="round">1</span>/10</div><div class="stat">🏆 Best: <span id="best">0</span></div></div>
-<div class="progress"><span id="progressBar"></span></div>
-<div class="question"><div id="mission" class="mission"></div><div id="visual"></div><div id="prompt" class="big"></div><div id="answerArea"></div></div>
-<div class="feedback" id="feedback" aria-live="polite"></div>
-<div class="tools"><button id="checkBtn" onclick="checkAnswer()">Check answer</button><button class="yellow hidden" id="nextBtn" onclick="nextQuestion()">Next challenge →</button><button class="secondary" onclick="restartGame()">Restart game</button></div>
-</section>
-<section class="panel" id="how"><h2>How to Play</h2><ol><li>Select your grade level.</li><li>Choose one of the ten games.</li><li>Read the mission and solve the challenge.</li><li>Submit your answer to earn points.</li><li>Complete all ten challenges and try to beat your best score!</li></ol><p class="muted small">This is a browser-based learning prototype. Scores are kept in this browser only and are not automatically sent to a teacher or online database.</p></section>
+
+<main id="hub">
+  <section class="hero">
+    <h2>Welcome, Math Explorer! 🚀</h2>
+    <p>Pick your grade, then choose a game. Every game is a different adventure: escape rooms, towers, mysteries, factories, bridges, races, a café, battles, cities, and space platforms.</p>
+    <div>
+      <div style="font-weight:800;margin-bottom:6px">Your grade</div>
+      <div class="grades" id="grades"></div>
+    </div>
+    <div>
+      <div style="font-weight:800;margin-bottom:6px">Your name (optional)</div>
+      <input id="pname" maxlength="24" placeholder="Math Explorer">
+    </div>
+  </section>
+  <section class="cards" id="cards"></section>
 </main>
-<footer>Games IMs • Mathematics for Grades 1–10</footer>
+
+<section id="play" hidden>
+  <div class="topbar">
+    <button class="btn ghost" id="backBtn">← Games</button>
+    <div class="ttl" id="gTitle"></div>
+    <span class="chip">Grade <b id="hGrade"></b></span>
+    <span class="chip">⭐ <b id="hScore">0</b></span>
+    <span id="hudExtra"></span>
+    <button class="btn ghost" id="restartBtn" title="Restart">↺</button>
+    <button class="btn ghost" id="helpBtn" title="How to play">❓</button>
+    <button class="btn ghost" id="mute2" title="Sound">🔊</button>
+  </div>
+  <div id="stage"></div>
+</section>
+<div class="overlay" id="ov" hidden><div class="ov-card" id="ovCard"></div></div>
+<div id="toasts" aria-live="polite"></div>
 <script>
-const games=[
-{id:'escape',emoji:'🚪',name:'Math Escape Room',desc:'Unlock doors by solving puzzles and secret codes.'},
-{id:'tower',emoji:'🏰',name:'Math Tower Defense',desc:'Defend your castle by choosing the correct answers.'},
-{id:'detective',emoji:'🕵️',name:'Math Detective',desc:'Study clues and solve the mystery using numbers.'},
-{id:'factory',emoji:'🏭',name:'Math Factory',desc:'Choose the correct machine rule to produce the output.'},
-{id:'build',emoji:'🏗️',name:'Math Construction Master',desc:'Complete measurement and geometry missions.'},
-{id:'racing',emoji:'🏎️',name:'Math Racing',desc:'Answer correctly to move forward on the race track.'},
-{id:'cafe',emoji:'🍕',name:'Fraction Café',desc:'Prepare customer orders using fractions and arithmetic.'},
-{id:'battle',emoji:'⚔️',name:'Math Battle Arena',desc:'Use correct answers as attacks against a challenger.'},
-{id:'world',emoji:'🏙️',name:'Math World Builder',desc:'Earn resources by solving real-life math problems.'},
-{id:'gravity',emoji:'🪐',name:'Math Gravity Challenge',desc:'Use mathematical reasoning to guide the ball to its goal.'}
-];
-const $=id=>document.getElementById(id);
-let current=null,round=0,score=0,answer=null,locked=false,questionData=null,enemy=100,position=0;
-const bestKey=id=>'mathims_best_'+id;
-function renderGames(){
-$('gameGrid').innerHTML=games.map(g=>`<article class="game-card"><div class="emoji">${g.emoji}</div><h3>${g.name}</h3><p>${g.desc}</p><button onclick="startGame('${g.id}')">Play game</button></article>`).join('');
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); return this; };
+/* ================= CORE ENGINE ================= */
+const $ = s => document.querySelector(s);
+const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fracHTML = (n, d) => `<span class="frac"><b>${n}</b><b>${d}</b></span>`;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('gims_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('gims_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+const sup = n => String(n).split('').map(c => SUP[c] || c).join('');
+const neg = x => x < 0 ? `(−${-x})` : `${x}`;
+const sgn = (c) => c < 0 ? `− ${-c}` : `+ ${c}`;
+
+/* ---------- Sound (Web Audio, no files needed) ---------- */
+const Sound = {
+  ctx: null, muted: store.get('muted', false),
+  play(type) {
+    if (this.muted) return;
+    try {
+      this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const c = this.ctx; if (c.state === 'suspended') c.resume();
+      const S = {
+        good: [[660, .08], [880, .14]], bad: [[230, .14], [170, .2]], click: [[600, .04]], coin: [[988, .05], [1319, .12]],
+        win: [[523, .1], [659, .1], [784, .1], [1047, .3]], hit: [[150, .09]], jump: [[420, .05], [640, .07]], boom: [[80, .25]],
+        lose: [[392, .15], [330, .15], [262, .3]], whoosh: [[300, .05], [500, .05], [700, .05]], place: [[440, .05], [660, .06]]
+      }[type] || [[440, .05]];
+      let t = c.currentTime;
+      const wave = ['bad', 'hit', 'boom', 'lose'].includes(type) ? 'sawtooth' : 'triangle';
+      S.forEach(([f, d]) => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = wave; o.frequency.value = f;
+        g.gain.setValueAtTime(.14, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+        o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .02); t += d * .9;
+      });
+    } catch (e) {}
+  }
+};
+function syncMute() { ['#muteBtn', '#mute2'].forEach(s => $(s).textContent = Sound.muted ? '🔇' : '🔊'); }
+['#muteBtn', '#mute2'].forEach(s => $(s).onclick = () => { Sound.muted = !Sound.muted; store.set('muted', Sound.muted); syncMute(); Sound.play('click'); });
+
+/* ---------- Toasts / effects ---------- */
+function toast(msg, type = '', ms = 1700) {
+  const t = document.createElement('div'); t.className = 'toast ' + type; t.innerHTML = msg;
+  $('#toasts').appendChild(t);
+  while ($('#toasts').children.length > 3) $('#toasts').firstChild.remove();
+  setTimeout(() => t.remove(), ms);
 }
-function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
-function level(){return +$('grade').value}
-function topicProblem(){
- let g=level(),a,b,op,ans;
- if(g<=2){a=rand(1,20);b=rand(1,10);op=Math.random()<.5?'+':'-';if(op==='-'&&b>a)[a,b]=[b,a];}
- else if(g<=4){a=rand(2,12);b=rand(2,10);op=Math.random()<.5?'×':'+';}
- else if(g<=6){a=rand(10,60);b=rand(2,12);op=['×','÷','-'][rand(0,2)];if(op==='÷')a=b*rand(2,12);if(op==='-'&&b>a)[a,b]=[b,a];}
- else if(g<=8){a=rand(2,15);b=rand(2,15);op=['×','+','-'][rand(0,2)];}
- else{a=rand(2,12);b=rand(2,12);op=Math.random()<.5?'×':'+';}
- ans=op==='+'?a+b:op==='-'?a-b:op==='×'?a*b:a/b;
- return {prompt:`${a} ${op} ${b} = ?`,answer:ans,choices:makeChoices(ans),explain:`${a} ${op} ${b} = ${ans}.`};
+function confetti(n = 40) {
+  const em = ['🎉', '⭐', '✨', '🎊', '💫'];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div'); c.className = 'confetti'; c.textContent = pick(em);
+    c.style.left = Math.random() * 100 + 'vw'; c.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    c.style.animationDelay = Math.random() * .6 + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 4500);
+  }
 }
-function makeChoices(ans){let s=new Set([ans]);while(s.size<4)s.add(ans+rand(-Math.max(5,Math.ceil(Math.abs(ans)*.3)),Math.max(5,Math.ceil(Math.abs(ans)*.3))));return [...s].sort(()=>Math.random()-.5)}
-function customProblem(){
- const g=level(),id=current;
- if(id==='factory'){
-  let n=rand(2,9),m=rand(2,5),add=rand(1,8),ans=n*m+add;
-  return {mission:'The factory machine multiplies the input, then adds a number. Find the output.',prompt:`(${n} × ${m}) + ${add} = ?`,answer:ans,choices:makeChoices(ans),explain:`Multiply first: ${n} × ${m} = ${n*m}; then add ${add}. Output = ${ans}.`};
- }
- if(id==='build'){
-  if(g<=3){let l=rand(2,10),w=rand(2,8),ans=l+w;return{mission:'A rectangular garden has the side lengths shown. Find the sum of the two side lengths.',prompt:`Length ${l} units; width ${w} units. What is length + width?`,answer:ans,choices:makeChoices(ans),explain:`${l} + ${w} = ${ans}.`}}
-  let l=rand(3,15),w=rand(2,12),ans=2*(l+w);
-  return{mission:'Construction mission: calculate the perimeter of this rectangular site.',prompt:`Length = ${l} m, Width = ${w} m. Perimeter = ?`,answer:ans,choices:makeChoices(ans),explain:`Perimeter = 2 × (${l} + ${w}) = ${ans} m.`};
- }
- if(id==='cafe'){
-  let den=[2,3,4,5,6,8][rand(0,5)],num=rand(1,den-1),ans=num;
-  return{mission:'A customer ordered a pizza portion. Choose how many equal slices should be served.',prompt:`What is the numerator in ${num}/${den} of a pizza?`,answer:ans,choices:[...new Set([ans,rand(1,den),rand(1,den),den])].slice(0,4),explain:`In ${num}/${den}, ${num} is the numerator (the number of parts selected).`};
- }
- if(id==='detective'){
-  let a=rand(5,30),b=rand(2,15),ans=a+b;
-  return{mission:'Detective clue: The suspect collected '+a+' blue tokens and '+b+' red tokens. How many tokens were collected altogether?',prompt:'Total number of tokens = ?',answer:ans,choices:makeChoices(ans),explain:`${a} + ${b} = ${ans} tokens.`};
- }
- if(id==='racing'){
-  let p=topicProblem();p.mission='🏁 Race checkpoint! Solve correctly to move your car forward.';return p;
- }
- if(id==='tower'){
-  let p=topicProblem();p.mission='Enemies are approaching! Solve the problem to activate your defense tower.';return p;
- }
- if(id==='battle'){
-  let p=topicProblem();p.mission='Your opponent is preparing an attack. Solve correctly to strike back!';return p;
- }
- if(id==='world'){
-  let p=topicProblem();p.mission='City-building task: solve the problem to earn building materials.';return p;
- }
- if(id==='gravity'){
-  let a=rand(2,9),b=rand(2,9),ans=a*b;
-  return{mission:'The ball needs the correct energy value to reach the goal. Solve the multiplication challenge.',prompt:`${a} × ${b} = ?`,answer:ans,choices:makeChoices(ans),explain:`${a} × ${b} = ${ans}. Correct calculations guide the ball to the goal.`};
- }
- if(id==='escape'){
-  let p=topicProblem();p.mission='A locked door blocks your way. Solve the mathematical code to unlock it!';return p;
- }
- return topicProblem();
+function floatText(parent, text, color, x, y) {
+  const f = document.createElement('div'); f.className = 'float'; f.textContent = text; f.style.color = color;
+  f.style.left = x; f.style.top = y; parent.appendChild(f); setTimeout(() => f.remove(), 1000);
 }
-function startGame(id){
- current=id;round=0;score=0;enemy=100;position=0;
- $('games').classList.add('hidden');$('how').classList.add('hidden');$('playArea').style.display='block';
- let g=games.find(x=>x.id===id);$('gameTitle').textContent=g.emoji+' '+g.name;
- $('gameSubtitle').textContent=`${$('grade').value} • ${$('player').value.trim()||'Math Explorer'}`;
- $('best').textContent=localStorage.getItem(bestKey(id))||0;
- nextQuestion();$('playArea').scrollIntoView({behavior:'smooth'});
+
+/* ---------- Math generator, grade-aware ---------- */
+const MathGen = {
+  // A random problem for the grade. Returns {t, a, eq}
+  problem(g) {
+    const r = rand;
+    if (g <= 1) { let a = r(1, 10), b = r(1, 9); if (Math.random() < .55) return { t: `${a} + ${b}`, a: a + b }; if (b > a) [a, b] = [b, a]; return { t: `${a} − ${b}`, a: a - b }; }
+    if (g === 2) { let a = r(10, 60), b = r(3, 30); if (Math.random() < .5) return { t: `${a} + ${b}`, a: a + b }; if (b > a) [a, b] = [b, a]; return { t: `${a} − ${b}`, a: a - b }; }
+    if (g === 3) { if (Math.random() < .6) { const a = r(2, 5), b = r(2, 10); return { t: `${a} × ${b}`, a: a * b }; } const a = r(100, 500), b = r(10, 99); return Math.random() < .5 ? { t: `${a} + ${b}`, a: a + b } : { t: `${a} − ${b}`, a: a - b }; }
+    if (g === 4) { if (Math.random() < .55) { const a = r(3, 12), b = r(3, 12); return { t: `${a} × ${b}`, a: a * b }; } const b = r(2, 9), q = r(2, 12); return { t: `${b * q} ÷ ${b}`, a: q }; }
+    if (g === 5) { const k = r(0, 2); if (k === 0) { const a = r(12, 45), b = r(3, 9); return { t: `${a} × ${b}`, a: a * b }; } if (k === 1) { const b = r(3, 12), q = r(11, 30); return { t: `${b * q} ÷ ${b}`, a: q }; } const a = r(2, 20), b = r(2, 9), c = r(2, 9); return { t: `${a} + ${b} × ${c}`, a: a + b * c }; }
+    if (g === 6) { const k = r(0, 2); if (k === 0) { const a = r(2, 9), b = r(2, 9), c = r(2, 6); return { t: `(${a} + ${b}) × ${c}`, a: (a + b) * c }; } if (k === 1) { const a = r(2, 13); return { t: `${a}²`, a: a * a }; } const p = pick([10, 20, 25, 50, 75]), n = pick([20, 40, 60, 80, 100, 200]); return { t: `${p}% of ${n}`, a: p * n / 100 }; }
+    if (g === 7) { const k = r(0, 2); let a = r(-15, 15), b = r(-12, 12); if (k === 0) return { t: `${a < 0 ? '−' + (-a) : a} + ${neg(b)}`, a: a + b }; if (k === 1) return { t: `${a < 0 ? '−' + (-a) : a} − ${neg(b)}`, a: a - b }; a = r(-9, 9); b = r(-9, 9); return { t: `${neg(a)} × ${neg(b)}`, a: a * b }; }
+    if (g === 8) { const x = r(-6, 12), m = r(2, 7); let c = r(-12, 15); if (!c) c = 4; return { t: `${m}x ${sgn(c)} = ${m * x + c}`, a: x, eq: 1 }; }
+    if (g === 9) { const k = r(0, 2); if (k === 0) { const b = r(2, 5), e = b <= 3 ? r(2, 4) : 2; return { t: `${b}${sup(e)}`, a: b ** e }; } if (k === 1) { const n = r(2, 15); return { t: `√${n * n}`, a: n }; } const x = r(-8, 8), k2 = r(2, 5); let c = r(-9, 9); if (!c) c = 3; return { t: `${k2}(x ${sgn(c)}) = ${k2 * (x + c)}`, a: x, eq: 1 }; }
+    // grade 10
+    const k = r(0, 2);
+    if (k === 0) { const a = r(1, 3), b = r(-9, 9), x = r(-4, 5); return { t: `f(x) = ${a === 1 ? '' : a}x² ${sgn(b)}. Find f(${x})`, a: a * x * x + b, f: 1 }; }
+    if (k === 1) { const x = r(2, 12); return { t: `x² = ${x * x}, x > 0`, a: x, eq: 1 }; }
+    const m = r(-4, 6) || 2, x1 = r(-3, 3), b = r(-5, 5), dx = r(1, 4); return { t: `Slope through (${x1}, ${m * x1 + b}) and (${x1 + dx}, ${m * (x1 + dx) + b})`, a: m, f: 1 };
+  },
+  // A problem whose answer is exactly v (v is a non-negative integer, usually small)
+  problemFor(g, v) {
+    const r = rand;
+    if (g <= 2) { const lim = g === 1 ? 9 : 25; if (v > 1 && Math.random() < .5) { const b = r(1, v - 1); return { t: `${v - b} + ${b}`, a: v }; } const b = r(1, lim); return { t: `${v + b} − ${b}`, a: v }; }
+    if (g <= 4) { const a = r(2, 5), b = Math.floor(v / a); if (b >= 1 && Math.random() < .6) { const c = v - a * b; return { t: c ? `${a} × ${b} + ${c}` : `${a} × ${b}`, a: v }; } return { t: `${v * a} ÷ ${a}`, a: v }; }
+    if (g <= 6) { const a = r(2, 9); if (Math.random() < .4) return { t: `${v * a} ÷ ${a}`, a: v }; const b = r(2, 9), c = a * b - v; return c >= 0 ? { t: `${a} × ${b} − ${c}`, a: v } : { t: `${a} × ${b} + ${-c}`, a: v }; }
+    if (g >= 9 && Math.random() < .5) { const k = r(2, 4); let c = r(-9, 9); if (!c) c = 2; return { t: `${k}(x ${sgn(c)}) = ${k * (v + c)}`, a: v, eq: 1 }; }
+    const m = r(2, g >= 9 ? 9 : 6); let c = r(-12, 15); if (!c) c = 5;
+    return { t: `${m}x ${sgn(c)} = ${m * v + c}`, a: v, eq: 1 };
+  },
+  fmt(p) { if (p.html) return p.html; if (p.eq) return `${p.t}<div style="font-size:.7em;color:#5c6bc0;margin-top:4px">x = ?</div>`; if (p.f) return `${p.t} = ?`; return `${p.t} = ?`; }
+};
+
+/* ---------- Game registry & runtime ---------- */
+const GAMES = [];
+const App = {
+  grade: store.get('grade', 3), game: null, ctx: null,
+  cleanups: [], modalOpen: false
+};
+
+function openModal(html, cls = '') {
+  const ov = $('#ov'), card = $('#ovCard');
+  card.className = 'ov-card ' + cls; card.innerHTML = html; ov.hidden = false; App.modalOpen = true;
+  if (App.ctx) App.ctx.paused = true;
+  return card;
 }
-function nextQuestion(){
- if(round>=10){finishGame();return}
- round++;locked=false;questionData=customProblem();answer=null;
- $('round').textContent=round;$('score').textContent=score;
- $('progressBar').style.width=((round-1)*10)+'%';
- $('mission').textContent=questionData.mission;$('prompt').textContent=questionData.prompt;
- $('visual').innerHTML=visualForGame();
- $('feedback').textContent='';$('feedback').className='feedback';
- $('nextBtn').classList.add('hidden');$('checkBtn').classList.remove('hidden');
- $('answerArea').innerHTML='';
- let choices=questionData.choices||makeChoices(questionData.answer);
- choices.forEach(c=>{let b=document.createElement('button');b.textContent=c;b.type='button';b.onclick=()=>selectAnswer(c,b);$('answerArea').appendChild(b)});
+function closeModal() {
+  $('#ov').hidden = true; App.modalOpen = false;
+  if (App.ctx) App.ctx.paused = false;
 }
-function visualForGame(){
- if(current==='tower')return '🛡️ 🏰 🛡️';
- if(current==='racing')return `🏎️ <span class="tile">Track ${round}/10</span> 🏁`;
- if(current==='battle')return '🧙‍♂️ ⚔️ 👾';
- if(current==='cafe')return '🍕 🍽️ 🥤';
- if(current==='factory')return '📦 ➜ ⚙️ ➜ 📦';
- if(current==='build')return '🧱 📐 🏠';
- if(current==='detective')return '🔎 🗂️ 🕵️';
- if(current==='escape')return '🔐 🚪 🗝️';
- if(current==='world')return '🌳 🏫 🏘️';
- return '🪐 ⚽ 🎯';
+
+/* Number question panel with on-screen keypad. */
+function ask(o) {
+  const card = openModal(`<div class="ask">
+    <div class="ask-ic">${o.icon || '🧩'}</div><h3>${o.title || 'Solve it!'}</h3>${o.body ? `<p>${o.body}</p>` : ''}
+    <div class="ask-q">${MathGen.fmt(o.p)}</div>
+    <div class="ask-in"><input id="askIn" inputmode="${o.text ? 'text' : 'numeric'}" autocomplete="off" aria-label="Your answer"><button class="btn go" id="askOk">✔</button></div>
+    <div class="pad">${['7', '8', '9', '⌫', '4', '5', '6', '−', '1', '2', '3', '0'].map(k => `<button type="button" data-k="${k}">${k}</button>`).join('')}</div>
+    <div class="ask-fb" id="askFb"></div>
+    ${o.cancel === false ? '' : `<button class="btn ghost" id="askX" style="margin-top:8px">${o.cancelText || 'Close'}</button>`}</div>`);
+  const inp = card.querySelector('#askIn'), fb = card.querySelector('#askFb');
+  if (matchMedia('(pointer:fine)').matches) setTimeout(() => inp.focus(), 50);
+  card.querySelectorAll('.pad button').forEach(b => b.onclick = () => {
+    Sound.play('click'); const k = b.dataset.k;
+    if (k === '⌫') inp.value = inp.value.slice(0, -1);
+    else if (k === '−') inp.value = inp.value.startsWith('-') ? inp.value.slice(1) : '-' + inp.value;
+    else inp.value += k;
+  });
+  let tries = 0;
+  const submit = () => {
+    const raw = inp.value.trim().replace(/[−–]/g, '-').replace(/,/g, '');
+    if (raw === '' || isNaN(Number(raw))) { fb.textContent = 'Type a number first.'; fb.className = 'ask-fb fb-bad'; return; }
+    const v = Number(raw);
+    if (Math.abs(v - o.p.a) < 1e-9) {
+      Sound.play('good'); closeModal(); o.onRight && o.onRight(tries);
+    } else {
+      tries++; Sound.play('bad'); card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      fb.textContent = o.wrongText || 'Not yet — check your work and try again!'; fb.className = 'ask-fb fb-bad'; inp.select();
+      o.onWrong && o.onWrong(v, tries);
+      if (o.maxTries && tries >= o.maxTries) { setTimeout(() => { closeModal(); o.onFail && o.onFail(); }, 700); }
+    }
+  };
+  card.querySelector('#askOk').onclick = submit;
+  inp.onkeydown = e => { if (e.key === 'Enter') submit(); };
+  const x = card.querySelector('#askX'); if (x) x.onclick = () => { closeModal(); o.onCancel && o.onCancel(); };
 }
-function selectAnswer(c,btn){
- if(locked)return;answer=c;
- [...$('answerArea').children].forEach(x=>{x.style.borderColor='#d7e4ef';x.style.background='#fff'});
- btn.style.borderColor='#1769aa';btn.style.background='#e8f4ff';
+
+function makeCtx(game) {
+  const ctx = {
+    grade: App.grade, stage: $('#stage'), score: 0, paused: false, over: false,
+    add(n) { ctx.score = Math.max(0, Math.round(ctx.score + n)); $('#hScore').textContent = ctx.score; const s = $('#hScore'); s.style.color = n >= 0 ? '#8ce99a' : '#ff8787'; setTimeout(() => s.style.color = '', 400); },
+    hud(html) { $('#hudExtra').innerHTML = html; },
+    every(fn, ms) { const id = setInterval(() => { if (!ctx.over) fn(); }, ms); App.cleanups.push(() => clearInterval(id)); return id; },
+    after(fn, ms) { const id = setTimeout(() => { if (!ctx.over) fn(); }, ms); App.cleanups.push(() => clearTimeout(id)); return id; },
+    loop(fn) {
+      let last = performance.now(), alive = true, id;
+      const step = t => { if (!alive) return; const dt = Math.min(.05, (t - last) / 1000); last = t; if (!ctx.paused && !ctx.over) fn(dt); id = requestAnimationFrame(step); };
+      id = requestAnimationFrame(step); App.cleanups.push(() => { alive = false; cancelAnimationFrame(id); });
+    },
+    on(t, ev, fn, opt) { t.addEventListener(ev, fn, opt); App.cleanups.push(() => t.removeEventListener(ev, fn, opt)); },
+    sfx: t => Sound.play(t), toast, ask,
+    // hold-buttons helper for touch controls; returns state object
+    holdButtons(container, map) {
+      const state = {};
+      container.querySelectorAll('[data-hold]').forEach(b => {
+        const k = b.dataset.hold;
+        const down = e => { e.preventDefault(); state[k] = true; b.classList.add('held'); map && map[k] && map[k](); };
+        const up = e => { state[k] = false; b.classList.remove('held'); };
+        ctx.on(b, 'pointerdown', down); ctx.on(b, 'pointerup', up); ctx.on(b, 'pointerleave', up); ctx.on(b, 'pointercancel', up);
+      });
+      return state;
+    },
+    end(res) {
+      if (ctx.over) return; ctx.over = true;
+      const score = ctx.score, key = 'best_' + game.id, best = store.get(key, 0);
+      const isBest = score > best; if (isBest) store.set(key, score);
+      const plays = store.get('plays_' + game.id, 0) + 1; store.set('plays_' + game.id, plays);
+      const stars = clamp(res.stars ?? 0, 0, 3);
+      const ach = (res.achievements || []).slice(); if (isBest && score > 0) ach.unshift('🏆 New personal best!');
+      if (stars >= 1) { Sound.play('win'); confetti(stars * 15); } else Sound.play('lose');
+      const card = openModal(`<div class="intro-ic">${res.win ? '🏆' : '💪'}</div>
+        <h2 style="text-align:center">${res.title || (res.win ? 'You did it!' : 'Good try!')}</h2>
+        <div class="stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? '' : 'off'}">⭐</span>`).join('')}</div>
+        <div class="res-score">${score} pts</div>
+        <p style="text-align:center;color:var(--muted)">${res.msg || ''}</p>
+        <div class="res-stats">${(res.stats || []).map(([k, v]) => `<div>${k}<b>${v}</b></div>`).join('')}<div>Best score<b>${Math.max(best, score)}</b></div><div>Grade<b>${App.grade}</b></div></div>
+        ${ach.length ? `<div class="ach">${ach.map(a => `<span>${a}</span>`).join('')}</div>` : ''}
+        <div class="row"><button class="btn go" id="again">↺ Play again</button><button class="btn ghost" id="toHub">Other games</button></div>`);
+      card.querySelector('#again').onclick = () => { closeModal(); runGame(game, false); };
+      card.querySelector('#toHub').onclick = () => { closeModal(); showHub(); };
+    }
+  };
+  return ctx;
 }
-function checkAnswer(){
- if(locked)return;
- if(answer===null){$('feedback').textContent='Please choose an answer first.';$('feedback').className='feedback bad';return}
- locked=true;
- const correct=Number(answer)===Number(questionData.answer);
- if(correct){
-  score+=10;$('feedback').textContent='Correct! +10 points. '+questionData.explain;$('feedback').className='feedback good';
-  if(current==='racing')position+=10;
-  if(current==='battle')enemy=Math.max(0,enemy-20);
- }else{
-  $('feedback').textContent='Not quite. '+questionData.explain;$('feedback').className='feedback bad';
- }
- $('score').textContent=score;
- $('progressBar').style.width=(round*10)+'%';
- $('checkBtn').classList.add('hidden');$('nextBtn').classList.remove('hidden');
- $('nextBtn').textContent=round===10?'See results →':'Next challenge →';
- [...$('answerArea').children].forEach(x=>{if(Number(x.textContent)===Number(questionData.answer)){x.style.borderColor='#198754';x.style.background='#e8f7ef'}});
+
+function cleanupGame() {
+  App.cleanups.forEach(f => { try { f(); } catch (e) {} }); App.cleanups = [];
+  if (App.ctx) App.ctx.over = true;
+  $('#stage').innerHTML = ''; $('#hudExtra').innerHTML = ''; $('#toasts').innerHTML = '';
 }
-function finishGame(){
- $('mission').textContent='🎉 Challenge completed!';$('prompt').textContent=`Your final score: ${score}/100`;
- $('visual').textContent=score>=80?'🏆 Excellent work!':score>=50?'⭐ Good effort!':'💪 Keep practicing!';
- $('answerArea').innerHTML='';$('feedback').textContent='You completed all 10 challenges. Play again to improve your score!';$('feedback').className='feedback good';
- $('checkBtn').classList.add('hidden');$('nextBtn').classList.add('hidden');
- $('progressBar').style.width='100%';
- let old=+(localStorage.getItem(bestKey(current))||0);if(score>old){localStorage.setItem(bestKey(current),score);$('best').textContent=score;$('feedback').textContent+=' New personal best!';}
+
+function introHTML(game, resume) {
+  return `<div class="intro-ic">${game.emoji}</div><h2 style="text-align:center">${game.name}</h2>
+  <p style="text-align:center;color:var(--muted)">${game.goal}</p>
+  <ul>${game.how.map(h => `<li>${h}</li>`).join('')}</ul>
+  <div class="ctrl">🎮 <b>Controls:</b> ${game.controls}</div>
+  <div class="ctrl">📚 <b>Grade ${App.grade} math:</b> ${game.skills(App.grade)}</div>
+  <div class="row"><button class="btn go" id="startBtn">${resume ? '▶ Resume' : '▶ Start game'}</button>${resume ? '' : '<button class="btn ghost" id="cancelBtn">Back</button>'}</div>`;
 }
-function restartGame(){if(current)startGame(current)}
-function backToGames(){
- $('playArea').style.display='none';$('games').classList.remove('hidden');$('how').classList.remove('hidden');$('games').scrollIntoView({behavior:'smooth'});
+
+function runGame(game, withIntro = true) {
+  cleanupGame();
+  App.game = game;
+  $('#hub').hidden = true; $('#play').hidden = false; window.scrollTo(0, 0);
+  $('#gTitle').textContent = game.emoji + ' ' + game.name;
+  $('#hGrade').textContent = App.grade; $('#hScore').textContent = 0;
+  document.body.style.background = game.bg || '';
+  const ctx = makeCtx(game); App.ctx = ctx;
+  const go = () => { try { game.start(ctx); } catch (e) { console.error(e); toast('Oops, something went wrong. Restarting…', 'bad'); } };
+  if (withIntro) {
+    const card = openModal(introHTML(game));
+    card.querySelector('#startBtn').onclick = () => { Sound.play('click'); closeModal(); go(); };
+    card.querySelector('#cancelBtn').onclick = () => { closeModal(); showHub(); };
+  } else go();
 }
-renderGames();
+
+function showHub() {
+  closeModal();
+  cleanupGame(); App.ctx = null; App.game = null;
+  $('#play').hidden = true; $('#hub').hidden = false; document.body.style.background = '';
+  renderHub();
+}
+
+$('#backBtn').onclick = () => { Sound.play('click'); closeModal(); showHub(); };
+$('#restartBtn').onclick = () => { if (App.game) { Sound.play('click'); closeModal(); runGame(App.game, false); } };
+$('#helpBtn').onclick = () => {
+  if (!App.game || App.modalOpen) return;
+  const card = openModal(introHTML(App.game, true));
+  card.querySelector('#startBtn').onclick = () => closeModal();
+};
+
+function renderHub() {
+  $('#grades').innerHTML = Array.from({ length: 10 }, (_, i) => i + 1).map(g => `<button class="${g === App.grade ? 'on' : ''}" data-g="${g}">${g}</button>`).join('');
+  $('#grades').querySelectorAll('button').forEach(b => b.onclick = () => { App.grade = +b.dataset.g; store.set('grade', App.grade); Sound.play('click'); renderHub(); });
+  $('#cards').innerHTML = GAMES.map((g, i) => `<article class="gcard">
+    <div class="art" style="background:${g.cardBg}"><span class="num">#${i + 1}</span>${g.emoji}</div>
+    <div class="body"><div class="tag" style="color:${g.color}">${g.tag}</div><h3>${g.name}</h3><p>${g.desc}</p>
+    <div class="best">🏆 Best: ${store.get('best_' + g.id, 0)} · Played ${store.get('plays_' + g.id, 0)}×</div>
+    <button class="btn" style="background:${g.color}" data-id="${g.id}">▶ Play</button></div></article>`).join('');
+  $('#cards').querySelectorAll('[data-id]').forEach(b => b.onclick = () => { Sound.play('click'); runGame(GAMES.find(g => g.id === b.dataset.id)); });
+}
+const pn = $('#pname'); pn.value = store.get('name', ''); pn.oninput = () => store.set('name', pn.value.trim());
+const playerName = () => store.get('name', '') || 'Explorer';
+/* ===== 1. MATH ESCAPE ROOM ===== */
+GAMES.push({
+  id: 'escape', emoji: '🚪', name: 'Math Escape Room', tag: 'Explore · Discover', color: '#7048e8',
+  cardBg: 'linear-gradient(135deg,#5f3dc4,#b197fc)', bg: '#1b1230',
+  desc: 'Search a mysterious room, find hidden clues in books, clocks and drawers, and crack the door code before time runs out.',
+  goal: 'Escape 3 locked rooms before the timer reaches zero!',
+  how: ['Tap objects in the room to search them. Some hide math clues, some hide nothing… and one hides a key!',
+    'Solve a clue to reveal a secret digit.',
+    'Locked things (🔒) need the key first.',
+    'The door shows the order of the clues. Type the digits in that order to escape.',
+    'Wrong answers cost time. An hourglass ⏳ somewhere gives you bonus time.'],
+  controls: 'Click or tap objects and the door. Type answers or use the on-screen keypad.',
+  skills: g => g <= 2 ? 'Addition & subtraction' : g <= 4 ? 'Multiplication, division, mixed operations' : g <= 6 ? 'Order of operations' : 'Solving equations for x',
+  start(c) {
+    const ROOMS = [
+      { name: 'The Old Library', bg: 'linear-gradient(#4a2c1d 0 62%,#7a4b2e 62%)', objs: [
+        { k: 'book', e: '📚', x: 14, y: 44, l: 'Bookshelf', clue: 1 }, { k: 'clock', e: '🕰️', x: 38, y: 24, l: 'Clock', clue: 1 },
+        { k: 'drawer', e: '🗄️', x: 58, y: 68, l: 'Drawer', clue: 1, locked: 1 }, { k: 'rug', e: '🧶', x: 36, y: 84, l: 'Rug', key: 1 },
+        { k: 'plant', e: '🪴', x: 8, y: 78, l: 'Plant', time: 1 }, { k: 'candle', e: '🕯️', x: 62, y: 30, l: 'Candle', msg: 'Just a flickering candle… 🔥' }] },
+      { name: 'The Science Lab', bg: 'linear-gradient(#1f4e5f 0 62%,#3d6e7a 62%)', objs: [
+        { k: 'flask', e: '🧪', x: 16, y: 54, l: 'Flask', clue: 1 }, { k: 'scope', e: '🔭', x: 44, y: 26, l: 'Telescope', clue: 1 },
+        { k: 'tools', e: '🧰', x: 60, y: 72, l: 'Toolbox', clue: 1, locked: 1 }, { k: 'chair', e: '🪑', x: 30, y: 74, l: 'Chair', key: 1 },
+        { k: 'pc', e: '🖥️', x: 66, y: 34, l: 'Computer', time: 1 }, { k: 'magnet', e: '🧲', x: 8, y: 30, l: 'Magnet', msg: 'The magnet pulls nothing but paper clips. 📎' }] },
+      { name: 'The Art Gallery', bg: 'linear-gradient(#5c1e3a 0 62%,#8a3a5a 62%)', objs: [
+        { k: 'paint', e: '🖼️', x: 20, y: 28, l: 'Painting', clue: 1 }, { k: 'statue', e: '🗿', x: 46, y: 60, l: 'Statue', clue: 1 },
+        { k: 'chest', e: '🎁', x: 66, y: 76, l: 'Gift box', clue: 1, locked: 1 }, { k: 'vase', e: '🏺', x: 10, y: 68, l: 'Vase', key: 1 },
+        { k: 'cactus', e: '🌵', x: 30, y: 82, l: 'Cactus', time: 1 }, { k: 'violin', e: '🎻', x: 62, y: 26, l: 'Violin', msg: 'A sad little tune plays… 🎶' }] }
+    ];
+    const g = c.grade, TIME = g <= 3 ? 200 : 170;
+    let asking = false, ri = 0, room, t, found, haveKey, order, solvedObjs, totalLeft = 0, firstTry = 0, wrong = 0;
+    const st = c.stage;
+    function setup() {
+      room = ROOMS[ri]; t = TIME; found = {}; haveKey = false; solvedObjs = new Set();
+      room.objs.forEach(o => { if (o.clue) o.d = rand(1, 9); });
+      order = shuffle(room.objs.filter(o => o.clue));
+      render();
+      toast(`🚪 Room ${ri + 1}: ${room.name}`, 'info');
+    }
+    function hud() { c.hud(`<span class="chip" style="${t <= 20 ? 'background:#e5484d' : ''}">⏱️ ${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}</span><span class="chip">🚪 ${ri + 1}/3</span>`); }
+    function render() {
+      st.innerHTML = `<div class="er"><div class="er-room" style="background:${room.bg}"><div class="er-shelfline"></div>
+        ${room.objs.map(o => `<button class="er-obj ${solvedObjs.has(o.k) ? 'done' : ''}" data-k="${o.k}" style="left:${o.x}%;top:${o.y}%">${o.e}${o.locked && !haveKey && !found[o.k] ? '<span style="position:absolute;font-size:.4em;left:0;top:0">🔒</span>' : ''}${found[o.k] ? `<span class="badge">${found[o.k]}</span>` : ''}<span class="lbl">${o.l}</span></button>`).join('')}
+        <button class="er-door" id="door"><span class="lock">🔐</span><span style="font-size:clamp(9px,1.5vw,13px)">CODE ORDER</span><span class="order">${order.map(o => o.e).join('<br>')}</span></button>
+      </div>
+      <div class="er-inv"><span>🎒</span>${order.map(o => `<span class="slot">${o.e} ${found[o.k] ?? '?'}</span>`).join('')}<span class="slot">${haveKey ? '🗝️ Key' : '— no key —'}</span><span style="flex:1"></span><span>${room.name}</span></div></div>`;
+      st.querySelectorAll('.er-obj').forEach(b => b.onclick = () => interact(room.objs.find(o => o.k === b.dataset.k), b));
+      st.querySelector('#door').onclick = tryDoor; hud();
+    }
+    function interact(o, btn) {
+      c.sfx('click');
+      if (o.key) { if (!haveKey) { haveKey = true; c.sfx('coin'); toast('🗝️ You found a KEY under the ' + o.l.toLowerCase() + '!', 'good'); solvedObjs.add(o.k); render(); } else toast('Nothing else here.'); return; }
+      if (o.time) { if (!solvedObjs.has(o.k)) { solvedObjs.add(o.k); t += 25; c.sfx('coin'); toast('⏳ Hourglass found! +25 seconds', 'good'); render(); } else toast('Empty now.'); return; }
+      if (o.msg) { toast(o.msg); return; }
+      if (found[o.k]) { toast(`This clue gave the digit ${found[o.k]}.`); return; }
+      if (o.locked && !haveKey) { btn.classList.add('shake'); setTimeout(() => btn.classList.remove('shake'), 300); c.sfx('bad'); toast('🔒 Locked! Look around for a key.', 'bad'); return; }
+      const p = MathGen.problemFor(g, o.d);
+      asking = true;
+      ask({ icon: o.e, onCancel: () => asking = false, title: `${o.l} clue`, body: 'A secret note! Solve it to reveal one digit of the door code.', p,
+        onRight: tries => { asking = false; found[o.k] = o.d; solvedObjs.add(o.k); const pts = tries ? 25 : 50; if (!tries) firstTry++; c.add(pts); toast(`✨ Digit <b>${o.d}</b> revealed! +${pts}`, 'good'); render(); },
+        onWrong: () => { t = Math.max(1, t - 5); wrong++; hud(); toast('−5 seconds', 'bad', 900); } });
+    }
+    function tryDoor() {
+      const n = Object.keys(found).length;
+      if (n < 3) { c.sfx('bad'); toast(`🔐 The lock needs 3 digits. You have ${n}. Keep searching!`, 'bad'); return; }
+      const code = order.map(o => found[o.k]).join('');
+      asking = true;
+      ask({ icon: '🔐', onCancel: () => asking = false, title: 'Door lock', body: 'Enter the digits in the order shown on the door (top to bottom).',
+        p: { html: order.map(o => `${o.e}`).join(' → '), a: Number(code) }, wrongText: 'BZZT! Wrong code. Check the order on the door.',
+        onWrong: () => { t = Math.max(1, t - 10); hud(); },
+        onRight: () => {
+          asking = false;
+          const door = st.querySelector('#door'); door.classList.add('open'); c.sfx('win');
+          const bonus = 100 + t; totalLeft += t; c.add(bonus); toast(`🎉 Escaped with ${t}s left! +${bonus}`, 'good', 2200);
+          ri++; c.paused = true;
+          c.after(() => { c.paused = false; if (ri >= ROOMS.length) finish(true); else setup(); }, 1600);
+        } });
+    }
+    function finish(win) {
+      c.end({ win, title: win ? 'You escaped every room!' : "Time's up!", stars: win ? (totalLeft > 240 ? 3 : totalLeft > 120 ? 2 : 1) : (ri > 0 ? 1 : 0),
+        msg: win ? 'Master escape artist!' : `You escaped ${ri} of 3 rooms. Try again — clues change every game!`,
+        stats: [['Rooms escaped', `${ri}/3`], ['Clues solved first try', firstTry], ['Time left (total)', totalLeft + 's'], ['Wrong answers', wrong]],
+        achievements: [firstTry >= 6 ? '🎯 Sharp mind (6+ first-try clues)' : '', win && wrong === 0 ? '🧠 Perfect escape' : '', win ? '🗝️ Key master' : ''].filter(Boolean) });
+    }
+    c.every(() => { if (c.paused && !asking) return; t--; hud(); if (t === 30) toast('⚠️ 30 seconds left!', 'bad'); if (t <= 0) finish(false); }, 1000);
+    setup();
+  }
+});
+/* ===== 2. MATH TOWER DEFENSE ===== */
+GAMES.push({
+  id: 'tower', emoji: '🏰', name: 'Math Tower Defense', tag: 'Strategy · Resources', color: '#2f9e44',
+  cardBg: 'linear-gradient(135deg,#2b8a3e,#8ce99a)', bg: '#16301a',
+  desc: 'Build archer, cannon and ice towers along the path. Mine coins with math and call down meteors to protect your castle.',
+  goal: 'Survive all 6 waves without losing your 10 castle hearts!',
+  how: ['Monsters walk along the dirt path toward your castle 🏰.',
+    'Pick a tower, then tap a grass tile to build it. Towers cost coins 🪙 and shoot by themselves.',
+    '🏹 Archer: fast & cheap. 💣 Cannon: splash damage. ❄️ Ice: slows enemies.',
+    'Need coins? Tap ⛏️ Math Mine and solve a problem. Streaks give bigger rewards!',
+    '☄️ Meteor hits every monster — but only if you solve a harder problem.',
+    'Press ▶ Start wave when you are ready.'],
+  controls: 'Click/tap a tower button, then a grass tile. The game pauses while you solve.',
+  skills: g => g <= 2 ? 'Addition & subtraction' : g <= 4 ? 'Multiplication & division facts' : g <= 6 ? 'Multi-digit operations, percents, squares' : g <= 8 ? 'Integers & equations' : 'Exponents, roots, functions',
+  start(c) {
+    const W = 800, H = 480, T = 40, COLS = 20, ROWS = 12, g = c.grade;
+    c.stage.innerHTML = `<div class="td"><canvas width="${W}" height="${H}" id="tdcv"></canvas>
+      <div class="td-bar">
+        <button class="tw on" data-t="archer">🏹 Archer<small>30 🪙</small></button>
+        <button class="tw" data-t="cannon">💣 Cannon<small>60 🪙</small></button>
+        <button class="tw" data-t="ice">❄️ Ice<small>45 🪙</small></button>
+        <span class="sp"></span>
+        <button class="btn yellow" id="mine">⛏️ Math Mine</button>
+        <button class="btn warn" id="meteor">☄️ Meteor</button>
+        <button class="btn go" id="wave">▶ Start wave 1</button>
+      </div></div>`;
+    const cv = c.stage.querySelector('#tdcv'), x2 = cv.getContext('2d');
+    const WP = [[-1, 2], [4, 2], [4, 8], [9, 8], [9, 3], [14, 3], [14, 9], [18, 9], [18, 5], [20, 5]];
+    const pathCells = new Set(), pts = WP.map(([cx, cy]) => [cx * T + T / 2, cy * T + T / 2]);
+    for (let i = 0; i < WP.length - 1; i++) { let [ax, ay] = WP[i], [bx, by] = WP[i + 1]; const dx = Math.sign(bx - ax), dy = Math.sign(by - ay); while (ax !== bx || ay !== by) { pathCells.add(ax + ',' + ay); ax += dx; ay += dy; } pathCells.add(bx + ',' + by); }
+    const segLen = []; let totalLen = 0; for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); segLen.push(l); totalLen += l; }
+    const posAt = d => { for (let i = 0; i < segLen.length; i++) { if (d <= segLen[i]) { const f = d / segLen[i]; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; } d -= segLen[i]; } return pts[pts.length - 1]; };
+    const TY = { archer: { e: '🏹', cost: 30, range: 2.7 * T, dmg: 7, rate: .5, col: '#74c0fc' }, cannon: { e: '💣', cost: 60, range: 2.3 * T, dmg: 18, rate: 1.4, splash: 1.1 * T, col: '#ffa94d' }, ice: { e: '❄️', cost: 45, range: 2.2 * T, dmg: 3, rate: .7, slow: 1.6, col: '#99e9f2' } };
+    const EN = { slime: { e: '👾', hp: 26, spd: 48, gold: 5 }, runner: { e: '🦊', hp: 16, spd: 95, gold: 5 }, tank: { e: '🐢', hp: 90, spd: 32, gold: 12 }, boss: { e: '🐲', hp: 650, spd: 24, gold: 80 } };
+    const WAVES = [[['slime', 8]], [['slime', 8], ['runner', 5]], [['slime', 10], ['tank', 3]], [['runner', 12], ['tank', 4]], [['slime', 10], ['runner', 8], ['tank', 6]], [['tank', 6], ['runner', 10], ['boss', 1]]];
+    let coins = 70, lives = 10, wave = 0, active = false, queue = [], spawnT = 0, sel = 'archer', streak = 0, meteorCD = 0, flash = 0, hover = null, kills = 0, mined = 0;
+    const towers = [], enemies = [], shots = [], booms = [];
+    const hud = () => c.hud(`<span class="chip">🪙 ${coins}</span><span class="chip">❤️ ${lives}</span><span class="chip">🌊 ${wave}/6</span>`);
+    hud();
+    c.stage.querySelectorAll('.tw').forEach(b => b.onclick = () => { sel = b.dataset.t; c.stage.querySelectorAll('.tw').forEach(x => x.classList.toggle('on', x === b)); c.sfx('click'); });
+    const waveBtn = c.stage.querySelector('#wave'), meteorBtn = c.stage.querySelector('#meteor');
+    waveBtn.onclick = () => {
+      if (active) return; wave++; active = true; queue = [];
+      const mult = 1 + (wave - 1) * .18;
+      WAVES[wave - 1].forEach(([k, n]) => { for (let i = 0; i < n; i++) queue.push(k); });
+      queue = wave === 6 ? [...shuffle(queue.filter(k => k !== 'boss')), 'boss'] : shuffle(queue);
+      queue = queue.map(k => ({ k, mult })); spawnT = 0; waveBtn.disabled = true; waveBtn.textContent = '🌊 Wave ' + wave; c.sfx('whoosh'); toast(`🌊 Wave ${wave} incoming!`, 'info'); hud();
+    };
+    c.stage.querySelector('#mine').onclick = () => {
+      const p = MathGen.problem(g);
+      ask({ icon: '⛏️', title: 'Math Mine', body: `Solve to dig up ${25 + streak * 5} coins! (streak ×${streak})`, p,
+        onRight: tries => { const gain = tries ? 15 : 25 + streak * 5; coins += gain; mined += gain; streak = tries ? 0 : Math.min(streak + 1, 5); c.add(10); c.sfx('coin'); toast(`+${gain} 🪙`, 'good'); hud(); },
+        onWrong: () => { streak = 0; } });
+    };
+    meteorBtn.onclick = () => {
+      if (meteorCD > 0) { toast(`☄️ Recharging… ${Math.ceil(meteorCD)}s`); return; }
+      if (!enemies.length) { toast('No monsters to hit right now!'); return; }
+      const p = MathGen.problem(Math.min(10, g + 1));
+      ask({ icon: '☄️', title: 'Summon a Meteor!', body: 'A harder problem. Solve it to strike every monster!', p, maxTries: 2,
+        onRight: () => { enemies.forEach(e => e.hp -= 60 + wave * 8); flash = 1; meteorCD = 25; c.sfx('boom'); c.add(20); toast('☄️ METEOR STRIKE!', 'good'); },
+        onFail: () => { meteorCD = 10; toast('The meteor fizzled… try again in 10s', 'bad'); } });
+    };
+    const cellOf = e => { const r = cv.getBoundingClientRect(); return [Math.floor((e.clientX - r.left) * W / r.width / T), Math.floor((e.clientY - r.top) * H / r.height / T)]; };
+    c.on(cv, 'pointermove', e => hover = cellOf(e));
+    c.on(cv, 'pointerleave', () => hover = null);
+    c.on(cv, 'pointerdown', e => {
+      const [cx, cy] = cellOf(e); if (cx < 0 || cy < 0 || cx >= COLS || cy >= ROWS) return;
+      if (pathCells.has(cx + ',' + cy)) { toast("Can't build on the path!", 'bad'); c.sfx('bad'); return; }
+      if (cx >= 18 && cy >= 4 && cy <= 6) { toast('That is your castle!', 'bad'); return; }
+      if (towers.some(t => t.cx === cx && t.cy === cy)) { toast('A tower is already here.'); return; }
+      const ty = TY[sel]; if (coins < ty.cost) { toast(`Need ${ty.cost} 🪙 — you have ${coins}. Try the ⛏️ Math Mine!`, 'bad'); c.sfx('bad'); return; }
+      coins -= ty.cost; towers.push({ cx, cy, x: cx * T + T / 2, y: cy * T + T / 2, t: sel, cd: 0, pulse: 1 }); c.sfx('place'); hud();
+    });
+    function spawn(item) { const b = EN[item.k]; enemies.push({ ...b, k: item.k, hp: b.hp * item.mult, max: b.hp * item.mult, d: 0, slow: 0, x: pts[0][0], y: pts[0][1] }); }
+    c.loop(dt => {
+      if (meteorCD > 0) { meteorCD -= dt; meteorBtn.textContent = meteorCD > 0 ? `☄️ ${Math.ceil(meteorCD)}s` : '☄️ Meteor'; }
+      if (active && queue.length) { spawnT -= dt; if (spawnT <= 0) { spawn(queue.shift()); spawnT = wave >= 5 ? .7 : 1.0; } }
+      for (let i = enemies.length - 1; i >= 0; i--) {
+        const e = enemies[i]; e.slow = Math.max(0, e.slow - dt);
+        e.d += e.spd * (e.slow > 0 ? .45 : 1) * dt; [e.x, e.y] = posAt(e.d);
+        if (e.d >= totalLen) { enemies.splice(i, 1); lives -= e.k === 'boss' ? 5 : 1; c.sfx('hit'); flash = .4; hud(); if (lives <= 0) return finish(false); continue; }
+        if (e.hp <= 0) { enemies.splice(i, 1); coins += e.gold; kills++; c.add(e.gold); booms.push({ x: e.x, y: e.y, t: .4, txt: '+' + e.gold }); hud(); }
+      }
+      towers.forEach(t => {
+        const ty = TY[t.t]; t.cd -= dt; t.pulse = Math.max(0, t.pulse - dt * 2); if (t.cd > 0) return;
+        let target = null; enemies.forEach(e => { if (Math.hypot(e.x - t.x, e.y - t.y) <= ty.range && (!target || e.d > target.d)) target = e; });
+        if (target) { t.cd = ty.rate; shots.push({ x: t.x, y: t.y, tg: target, t: t.t }); }
+      });
+      for (let i = shots.length - 1; i >= 0; i--) {
+        const s = shots[i], tg = s.tg, dx = tg.x - s.x, dy = tg.y - s.y, d = Math.hypot(dx, dy), sp = 420 * dt;
+        if (d < sp || tg.hp <= 0 && !enemies.includes(tg)) {
+          const ty = TY[s.t]; shots.splice(i, 1);
+          if (!enemies.includes(tg)) continue;
+          if (ty.splash) { enemies.forEach(e => { if (Math.hypot(e.x - tg.x, e.y - tg.y) < ty.splash) e.hp -= ty.dmg; }); booms.push({ x: tg.x, y: tg.y, t: .3 }); }
+          else tg.hp -= ty.dmg;
+          if (ty.slow) tg.slow = ty.slow;
+        } else { s.x += dx / d * sp; s.y += dy / d * sp; }
+      }
+      booms.forEach(b => b.t -= dt); for (let i = booms.length - 1; i >= 0; i--) if (booms[i].t <= 0) booms.splice(i, 1);
+      if (flash > 0) flash -= dt;
+      if (active && !queue.length && !enemies.length) {
+        active = false; const bonus = 20 + wave * 5; coins += bonus; c.add(50); hud(); c.sfx('win');
+        if (wave >= 6) return finish(true);
+        toast(`✅ Wave ${wave} cleared! +${bonus} 🪙 bonus`, 'good'); waveBtn.disabled = false; waveBtn.textContent = `▶ Start wave ${wave + 1}`;
+      }
+      draw();
+    });
+    function draw() {
+      x2.fillStyle = '#69b34c'; x2.fillRect(0, 0, W, H);
+      for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { if ((x + y) % 2) { x2.fillStyle = '#61a846'; x2.fillRect(x * T, y * T, T, T); } }
+      pathCells.forEach(k => { const [x, y] = k.split(',').map(Number); x2.fillStyle = '#c99a5b'; x2.fillRect(x * T, y * T, T, T); x2.fillStyle = '#b8874a'; x2.fillRect(x * T + 6, y * T + 6, 6, 6); });
+      x2.font = '34px serif'; x2.textAlign = 'center'; x2.textBaseline = 'middle';
+      x2.fillText('🏰', 19 * T, 5 * T + T / 2); x2.font = '22px serif'; x2.fillText('🚩', 19 * T, 3.7 * T);
+      if (hover && !pathCells.has(hover.join(','))) { const ty = TY[sel]; x2.fillStyle = '#ffffff33'; x2.fillRect(hover[0] * T, hover[1] * T, T, T); x2.beginPath(); x2.arc(hover[0] * T + T / 2, hover[1] * T + T / 2, ty.range, 0, 7); x2.strokeStyle = '#fff8'; x2.setLineDash([5, 5]); x2.stroke(); x2.setLineDash([]); }
+      towers.forEach(t => { x2.fillStyle = '#5c5f66'; x2.beginPath(); x2.arc(t.x, t.y + 4, 16, 0, 7); x2.fill(); x2.fillStyle = TY[t.t].col; x2.beginPath(); x2.arc(t.x, t.y, 15 + t.pulse * 4, 0, 7); x2.fill(); x2.font = '22px serif'; x2.fillText(TY[t.t].e, t.x, t.y + 1); });
+      enemies.forEach(e => {
+        const s = e.k === 'boss' ? 40 : 26; x2.font = s + 'px serif'; x2.fillText(e.e, e.x, e.y);
+        if (e.slow > 0) { x2.fillStyle = '#99e9f288'; x2.beginPath(); x2.arc(e.x, e.y, s / 2 + 2, 0, 7); x2.fill(); }
+        x2.fillStyle = '#0008'; x2.fillRect(e.x - 16, e.y - s / 2 - 8, 32, 5); x2.fillStyle = e.hp / e.max > .4 ? '#51cf66' : '#ff6b6b'; x2.fillRect(e.x - 16, e.y - s / 2 - 8, 32 * Math.max(0, e.hp / e.max), 5);
+      });
+      shots.forEach(s => { x2.fillStyle = s.t === 'cannon' ? '#222' : s.t === 'ice' ? '#e3fafc' : '#fff3bf'; x2.beginPath(); x2.arc(s.x, s.y, s.t === 'cannon' ? 6 : 4, 0, 7); x2.fill(); });
+      booms.forEach(b => { x2.globalAlpha = b.t / .4; if (b.txt) { x2.fillStyle = '#ffd43b'; x2.font = 'bold 16px sans-serif'; x2.fillText(b.txt, b.x, b.y - 20 + b.t * 30); } else { x2.fillStyle = '#ff922b'; x2.beginPath(); x2.arc(b.x, b.y, 30 * (1 - b.t), 0, 7); x2.fill(); } x2.globalAlpha = 1; });
+      if (flash > 0) { x2.fillStyle = `rgba(255,200,80,${flash * .5})`; x2.fillRect(0, 0, W, H); }
+      if (!active && wave === 0) { x2.fillStyle = '#0009'; x2.fillRect(200, 190, 400, 90); x2.fillStyle = '#fff'; x2.font = 'bold 20px sans-serif'; x2.fillText('Build towers, then press ▶ Start wave', 400, 225); x2.font = '15px sans-serif'; x2.fillText('Low on coins? Use ⛏️ Math Mine!', 400, 255); }
+    }
+    function finish(win) {
+      c.end({ win, title: win ? 'Castle defended!' : 'The castle fell…', stars: win ? (lives >= 8 ? 3 : lives >= 4 ? 2 : 1) : (wave >= 4 ? 1 : 0),
+        msg: win ? 'Great strategy, commander!' : `You reached wave ${wave}. Build towers earlier and mine more coins!`,
+        stats: [['Waves survived', `${win ? 6 : wave - 1}/6`], ['Monsters defeated', kills], ['Coins mined with math', mined], ['Hearts left', Math.max(0, lives)]],
+        achievements: [win && lives === 10 ? '🛡️ Flawless defense' : '', mined >= 150 ? '⛏️ Master miner' : '', towers.length >= 10 ? '🏗️ Tower tycoon' : ''].filter(Boolean) });
+    }
+    draw();
+  }
+});
+/* ===== 3. MATH DETECTIVE ===== */
+GAMES.push({
+  id: 'detective', emoji: '🕵️', name: 'Math Detective', tag: 'Investigate · Deduce', color: '#e67700',
+  cardBg: 'linear-gradient(135deg,#2b2440,#f6c445)', bg: '#120f19',
+  desc: 'Visit crime scenes, measure the evidence with math, compare it with the suspect files, and catch the real culprit.',
+  goal: 'Solve 3 mysteries by eliminating suspects using evidence!',
+  how: ['Read the case. Something was stolen and one suspect did it.',
+    'Tap a location 🔍 to examine evidence. Solve its math to learn a fact about the culprit.',
+    'Compare the fact with each suspect file. Tap ✖ Clear to eliminate a suspect who does NOT match.',
+    'You can only clear someone if the evidence proves it — think carefully!',
+    'When you are sure, tap 👉 Accuse on the culprit. A wrong accusation costs points.'],
+  controls: 'Tap locations, then tap buttons on the suspect cards.',
+  skills: g => g <= 2 ? 'Addition & subtraction' : g <= 4 ? 'Multiplication & division' : g <= 6 ? 'Order of operations' : 'Equations — find x',
+  start(c) {
+    const g = c.grade;
+    const PEOPLE = [['🧑‍🍳', 'Chef Carla'], ['👨‍🎨', 'Painter Paolo'], ['👩‍🔬', 'Dr. Lin'], ['🧔', 'Gardener Gus'], ['👵', 'Granny Rosa'], ['🤵', 'Butler Ben'], ['👩‍🚀', 'Captain Maya'], ['🧑‍🏫', 'Teacher Tom']];
+    const CASES = [
+      { item: 'the Golden Calculator 🧮', place: 'the Museum of Numbers' },
+      { item: "the Mayor's prize cake 🎂", place: 'the Town Hall party' },
+      { item: 'the Diamond Ruler 📏💎', place: 'the School Science Fair' }];
+    const rng = g <= 2 ? [2, 12] : g <= 4 ? [4, 20] : g <= 6 ? [5, 30] : [2, 15];
+    const ATTRS = [
+      { k: 'shoe', n: 'Shoe size', loc: '👣 Muddy footprints', where: 'by the window', fact: v => `The culprit wears shoe size <b>${v}</b>.` },
+      { k: 'keys', n: 'Keys on keyring', loc: '🗝️ Key scratches', where: 'on the lock', fact: v => `The culprit carries <b>${v}</b> keys.` },
+      { k: 'candy', n: 'Candies in pocket', loc: '🍬 Candy wrappers', where: 'on the floor', fact: v => `The culprit had <b>${v}</b> candies.` },
+      { k: 'hour', n: 'Arrived at (hour)', loc: '🕰️ Stopped clock', where: 'on the wall', fact: v => `The culprit arrived at <b>${v}</b> o'clock.` }];
+    let ci = 0, cs, solvedCases = 0, wrongAcc = 0, goodElims = 0, badElims = 0, evidenceRight = 0;
+    function makeCase() {
+      const nSus = g <= 3 ? 4 : 5, nAttr = g <= 3 ? 3 : 4;
+      const attrs = ATTRS.slice(0, nAttr);
+      const ppl = shuffle(PEOPLE.slice()).slice(0, nSus);
+      const vals = () => { const o = {}; attrs.forEach(a => o[a.k] = a.k === 'hour' ? rand(1, 12) : rand(rng[0], rng[1])); return o; };
+      const culpritIdx = rand(0, nSus - 1); const cv = vals();
+      const sus = ppl.map(([e, n], i) => ({ e, n, v: i === culpritIdx ? cv : null, out: false, culprit: i === culpritIdx, r: (rand(-3, 3)) + 'deg' }));
+      // non-culprits: forced to differ on one attribute, randomly match on others (makes it tricky)
+      let j = 0;
+      sus.forEach(s => { if (s.culprit) return; const v = {}; const diffK = attrs[j % nAttr].k; j++;
+        attrs.forEach(a => { if (a.k === diffK) { let x; do { x = a.k === 'hour' ? rand(1, 12) : rand(rng[0], rng[1]); } while (x === cv[a.k]); v[a.k] = x; } else v[a.k] = Math.random() < .45 ? cv[a.k] : (a.k === 'hour' ? rand(1, 12) : rand(rng[0], rng[1])); });
+        s.v = v; });
+      return { ...CASES[ci], attrs, sus, known: {}, solved: false, pts: 0 };
+    }
+    function hud() { c.hud(`<span class="chip">📁 Case ${ci + 1}/3</span><span class="chip">🔍 ${Object.keys(cs.known).length}/${cs.attrs.length}</span>`); }
+    function render() {
+      const left = cs.sus.filter(s => !s.out).length;
+      c.stage.innerHTML = `<div class="dt"><div class="dt-wrap">
+        <div class="dt-case">🗞️ <b>CASE ${ci + 1}:</b> Someone stole ${cs.item} at ${cs.place}! Examine the evidence and find the thief, Detective ${playerName()}.</div>
+        <div class="dt-locs">${cs.attrs.map(a => `<button class="dt-loc ${cs.known[a.k] !== undefined ? 'done' : ''}" data-k="${a.k}"><span class="e">${a.loc.split(' ')[0]}</span>${a.loc.slice(a.loc.indexOf(' ') + 1)}<br><small>${cs.known[a.k] !== undefined ? '✅ ' + a.n + ' = ' + cs.known[a.k] : 'Tap to examine ' + a.where}</small></button>`).join('')}</div>
+        <div class="dt-notes"><b>📓 Notebook</b><ul>${Object.keys(cs.known).length ? cs.attrs.filter(a => cs.known[a.k] !== undefined).map(a => `<li>${a.fact(cs.known[a.k])}</li>`).join('') : '<li>No facts yet. Examine evidence first!</li>'}</ul><div style="margin-top:4px">Suspects left: <b>${left}</b></div></div>
+        <div class="dt-sus">${cs.sus.map((s, i) => `<div class="sus ${s.out ? 'out' : ''}" style="--r:${s.r}"><div class="face">${s.e}</div><h4>${s.n}</h4>
+          <table>${cs.attrs.map(a => `<tr><td>${a.n}</td><td style="${g <= 2 && cs.known[a.k] !== undefined ? (cs.known[a.k] === s.v[a.k] ? 'color:#2b8a3e' : 'color:#c92a2a') : ''}">${s.v[a.k]}</td></tr>`).join('')}</table>
+          ${s.out ? '' : `<div class="acts"><button class="btn red" data-x="${i}">✖ Clear</button><button class="btn" data-a="${i}">👉 Accuse</button></div>`}</div>`).join('')}</div>
+      </div></div>`;
+      c.stage.querySelectorAll('.dt-loc').forEach(b => b.onclick = () => examine(cs.attrs.find(a => a.k === b.dataset.k)));
+      c.stage.querySelectorAll('[data-x]').forEach(b => b.onclick = () => clear(+b.dataset.x));
+      c.stage.querySelectorAll('[data-a]').forEach(b => b.onclick = () => accuse(+b.dataset.a));
+      hud();
+    }
+    function examine(a) {
+      c.sfx('click');
+      if (cs.known[a.k] !== undefined) { toast('Already examined. ' + a.fact(cs.known[a.k]).replace(/<\/?b>/g, '')); return; }
+      const v = cs.sus.find(s => s.culprit).v[a.k];
+      ask({ icon: a.loc.split(' ')[0], title: a.loc.slice(a.loc.indexOf(' ') + 1), body: `You found a measurement ${a.where}. Solve it to find the culprit's <b>${a.n.toLowerCase()}</b>.`, p: MathGen.problemFor(g, v),
+        onRight: tries => { cs.known[a.k] = v; const p = tries ? 15 : 30; c.add(p); if (!tries) evidenceRight++; toast('🔍 New fact in your notebook!', 'good'); render(); },
+        onWrong: () => c.add(-5) });
+    }
+    function clear(i) {
+      const s = cs.sus[i];
+      const proof = cs.attrs.find(a => cs.known[a.k] !== undefined && cs.known[a.k] !== s.v[a.k]);
+      if (!proof) { badElims++; c.add(-10); c.sfx('bad'); toast(`🤔 No evidence clears ${s.n} yet! −10`, 'bad', 2200); return; }
+      s.out = true; goodElims++; c.add(20); c.sfx('good'); toast(`✔ ${s.n} is cleared: ${proof.n.toLowerCase()} is ${s.v[proof.k]}, not ${cs.known[proof.k]}. +20`, 'good', 2400);
+      render();
+    }
+    function accuse(i) {
+      const s = cs.sus[i], others = cs.sus.filter(x => !x.out && x !== s).length;
+      if (!s.culprit) { wrongAcc++; c.add(-30); c.sfx('bad'); toast(`❌ ${s.n} has an alibi! Wrong accusation −30`, 'bad', 2200);
+        const proof = cs.attrs.find(a => cs.known[a.k] !== undefined && cs.known[a.k] !== s.v[a.k]); if (proof) { s.out = true; render(); } return; }
+      const bonus = 100 + (others === 0 ? 50 : 0); c.add(bonus); solvedCases++; c.sfx('win'); confetti(20);
+      const card = openModal(`<div class="intro-ic">${s.e}🚔</div><h2 style="text-align:center">Case closed!</h2><p style="text-align:center">${s.n} took ${cs.item}!${others === 0 ? '<br>🧠 You proved it with evidence: +50 bonus!' : '<br>Lucky guess! Next time eliminate everyone else first for a bonus.'}</p><div class="row"><button class="btn go" id="nx">${ci < 2 ? 'Next case →' : 'See results'}</button></div>`);
+      card.querySelector('#nx').onclick = () => { closeModal(); ci++; if (ci >= 3) return finish(); cs = makeCase(); render(); };
+    }
+    function finish() {
+      c.end({ win: true, title: 'Master Detective!', stars: wrongAcc === 0 && badElims <= 1 ? 3 : wrongAcc <= 1 ? 2 : 1,
+        msg: 'All three mysteries solved!', stats: [['Cases solved', solvedCases + '/3'], ['Evidence solved first try', evidenceRight], ['Correct eliminations', goodElims], ['Wrong accusations', wrongAcc]],
+        achievements: [wrongAcc === 0 ? '🎯 No false accusations' : '', badElims === 0 ? '🧠 Pure logic' : '', evidenceRight >= 8 ? '🔬 Forensic expert' : ''].filter(Boolean) });
+    }
+    cs = makeCase(); render();
+  }
+});
+/* ===== 4. NUMBER FACTORY ===== */
+GAMES.push({
+  id: 'factory', emoji: '🏭', name: 'Number Factory', tag: 'Drag · Drop · Build', color: '#495057',
+  cardBg: 'linear-gradient(135deg,#343a40,#ffd43b)', bg: '#22262c',
+  desc: 'Drag operation gears onto the conveyor machines so the number crate turns into the exact target output.',
+  goal: 'Program the factory machines to make the target number in 8 levels!',
+  how: ['A crate with an INPUT number rolls through the machines ⚙️.',
+    'Drag operation gears (like +3 or ×2) into the empty machine slots. On a phone you can also tap a gear, then tap a slot.',
+    'Order matters! The crate goes left to right through each machine.',
+    'Press ▶ RUN to watch the crate change. Hit the TARGET exactly to pass the level.',
+    'Some gears are decoys. Fewer failed runs = more points.'],
+  controls: 'Drag & drop (mouse or finger), or tap gear → tap slot. Tap a gear in a slot to remove it.',
+  skills: g => g <= 2 ? 'Adding & subtracting' : g <= 4 ? 'Add, subtract, multiply' : g <= 6 ? 'All four operations' : g <= 8 ? 'Integers & negative numbers' : 'Squares, integers, inverse operations',
+  start(c) {
+    const g = c.grade, LEVELS = 8;
+    let lvl = 0, puzzle, slots, palette, selChip = null, fails = 0, totalFails = 0, perfect = 0, running = false;
+    const opsFor = () => {
+      if (g <= 2) return [['+', 1, g === 1 ? 5 : 9], ['−', 1, g === 1 ? 5 : 9]];
+      if (g <= 4) return [['+', 1, 12], ['−', 1, 9], ['×', 2, 5]];
+      if (g <= 6) return [['+', 2, 20], ['−', 2, 15], ['×', 2, 9], ['÷', 2, 6]];
+      if (g <= 8) return [['+', -9, 12], ['−', -9, 12], ['×', -4, 6], ['÷', 2, 5]];
+      return [['+', -12, 15], ['−', -9, 12], ['×', -5, 6], ['²', 0, 0], ['÷', 2, 5]];
+    };
+    const apply = (v, op) => { const [o, n] = op; if (o === '+') return v + n; if (o === '−') return v - n; if (o === '×') return v * n; if (o === '÷') return v % n === 0 ? v / n : null; if (o === '²') return v * v; };
+    const label = op => op[0] === '²' ? 'x²' : `${op[0]}${op[1] < 0 ? '(' + op[1] + ')' : op[1]}`.replace('-', '−');
+    function makePuzzle() {
+      const nSlots = Math.min(1 + Math.floor((lvl + 1) / 2), 4) + (lvl >= 6 && g >= 5 ? 0 : 0);
+      for (let tries = 0; tries < 300; tries++) {
+        const kinds = opsFor(); let v = g <= 2 ? rand(1, 10) : g <= 6 ? rand(2, 20) : rand(-6, 12); const start = v, seq = []; let ok = true;
+        for (let i = 0; i < nSlots; i++) {
+          const k = pick(kinds); let n = k[0] === '²' ? 0 : rand(k[1], k[2]); if (n === 0 && k[0] !== '²') n = k[0] === '×' ? 2 : 1;
+          if (k[0] === '÷') { const ds = [2, 3, 4, 5, 6].filter(d => d <= k[2] && v % d === 0 && v !== 0); if (!ds.length) { ok = false; break; } n = pick(ds); }
+          if (k[0] === '²' && (Math.abs(v) > 9 || seq.some(s => s[0] === '²'))) { ok = false; break; }
+          if (k[0] === '×' && n === 1) n = 2;
+          const op = [k[0], n], nv = apply(v, op);
+          if (nv === null || (g <= 2 && (nv < 0 || nv > 20)) || (g <= 6 && nv < 0) || Math.abs(nv) > 200) { ok = false; break; }
+          seq.push(op); v = nv;
+        }
+        if (!ok || v === start) continue;
+        const decoys = []; while (decoys.length < 2 + Math.min(2, Math.floor(lvl / 3))) { const k = pick(kinds); let n = k[0] === '²' ? 0 : rand(Math.max(1, k[1]), k[2]); if (k[0] === '×' && n < 2) n = 2; if (k[0] === '÷') n = rand(2, Math.max(2, k[2])); decoys.push([k[0], n]); }
+        return { start, target: v, seq, chips: shuffle([...seq, ...decoys].map((op, i) => ({ op, id: i }))) };
+      }
+      return { start: 3, target: 8, seq: [['+', 5]], chips: [{ op: ['+', 5], id: 0 }, { op: ['+', 2], id: 1 }] };
+    }
+    function newLevel() { puzzle = makePuzzle(); slots = puzzle.seq.map(() => null); palette = puzzle.chips.slice(); fails = 0; selChip = null; render(); }
+    function hud() { c.hud(`<span class="chip">🏭 Level ${lvl + 1}/${LEVELS}</span><span class="chip">⚙️ ${slots.length} machines</span>`); }
+    function chipHTML(ch, where) { return `<button class="fa-chip ${selChip === ch ? 'sel' : ''}" data-id="${ch.id}" data-where="${where}">${label(ch.op)}</button>`; }
+    function render() {
+      c.stage.innerHTML = `<div class="fa"><div class="fa-floor">
+        <div style="text-align:center;font-weight:900;margin-bottom:18px;font-size:1.05rem">🏭 Turn <b style="color:#ffd43b">${puzzle.start}</b> into <b style="color:#8ce99a">${puzzle.target}</b> using ${slots.length} machine${slots.length > 1 ? 's' : ''}</div>
+        <div class="fa-line" id="line"><div class="fa-box" id="inBox"><small>INPUT</small>${puzzle.start}</div>
+        ${slots.map((s, i) => `<span class="fa-arrow">➜</span><div class="fa-slot" data-slot="${i}">${s ? chipHTML(s, 's' + i) : ''}</div>`).join('')}
+        <span class="fa-arrow">➜</span><div class="fa-box fa-target"><small>TARGET</small>${puzzle.target}</div></div>
+        <div class="fa-belt"></div></div>
+        <div class="fa-palette" id="pal">${palette.map(ch => chipHTML(ch, 'p')).join('') || '<span style="color:#aaa">All gears placed!</span>'}</div>
+        <div class="fa-ctl"><button class="btn go" id="run">▶ RUN MACHINE</button><button class="btn ghost" id="reset">↺ Clear slots</button>${fails >= 3 ? '<button class="btn yellow" id="hint">💡 Hint</button>' : ''}</div></div>`;
+      hud(); bind();
+    }
+    function place(ch, slotIdx) {
+      if (running) return;
+      // remove chip from wherever it is
+      palette = palette.filter(x => x !== ch); slots = slots.map(s => s === ch ? null : s);
+      if (slotIdx === null) palette.push(ch);
+      else { if (slots[slotIdx]) palette.push(slots[slotIdx]); slots[slotIdx] = ch; c.sfx('place'); }
+      selChip = null; render();
+    }
+    function bind() {
+      const all = c.stage.querySelectorAll('.fa-chip');
+      all.forEach(b => {
+        const ch = [...palette, ...slots].find(x => x && x.id === +b.dataset.id);
+        b.onpointerdown = e => {
+          if (running) return; e.preventDefault();
+          const sx = e.clientX, sy = e.clientY; let ghost = null, moved = false;
+          const mv = ev => {
+            if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) { moved = true; ghost = b.cloneNode(true); ghost.classList.add('ghost'); document.body.appendChild(ghost); b.style.opacity = .3; }
+            if (ghost) { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; c.stage.querySelectorAll('.fa-slot').forEach(s => { const r = s.getBoundingClientRect(); s.classList.toggle('hot', ev.clientX > r.left && ev.clientX < r.right && ev.clientY > r.top && ev.clientY < r.bottom); }); }
+          };
+          const up = ev => {
+            window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
+            if (ghost) {
+              ghost.remove(); const under = document.elementFromPoint(ev.clientX, ev.clientY); const slot = under && under.closest('.fa-slot');
+              if (slot) place(ch, +slot.dataset.slot); else if (under && under.closest('#pal')) place(ch, null); else render();
+            } else {
+              // tap: in a slot → send back; in palette → select
+              if (b.dataset.where !== 'p') place(ch, null);
+              else { selChip = selChip === ch ? null : ch; c.sfx('click'); render(); }
+            }
+          };
+          window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+        };
+      });
+      c.stage.querySelectorAll('.fa-slot').forEach(s => s.addEventListener('click', e => { if (selChip && !e.target.closest('.fa-chip')) place(selChip, +s.dataset.slot); }));
+      c.stage.querySelector('#run').onclick = run;
+      c.stage.querySelector('#reset').onclick = () => { if (running) return; slots.forEach(s => s && palette.push(s)); slots = slots.map(() => null); render(); };
+      const h = c.stage.querySelector('#hint'); if (h) h.onclick = () => toast(`💡 The first machine should be <b>${label(puzzle.seq[0])}</b>`, 'info', 2600);
+    }
+    function run() {
+      if (running) return;
+      if (slots.some(s => !s)) { c.sfx('bad'); toast('Fill every machine slot first! ⚙️', 'bad'); return; }
+      running = true; c.sfx('whoosh');
+      const line = c.stage.querySelector('#line'), slotEls = [...c.stage.querySelectorAll('.fa-slot')];
+      const crate = document.createElement('div'); crate.className = 'fa-crate'; crate.textContent = '📦'; line.appendChild(crate);
+      const inB = c.stage.querySelector('#inBox'), lr = line.getBoundingClientRect();
+      const posOf = el => { const r = el.getBoundingClientRect(); return [r.left - lr.left + r.width / 2 - 18, r.top - lr.top - 44]; };
+      let [px, py] = posOf(inB); crate.style.left = px + 'px'; crate.style.top = py + 'px';
+      let v = puzzle.start, i = 0;
+      const val = document.createElement('div'); val.className = 'fa-val'; val.textContent = v; crate.appendChild(val);
+      const step = () => {
+        if (i >= slots.length) return done(v);
+        const s = slotEls[i]; [px, py] = posOf(s); crate.style.left = px + 'px'; crate.style.top = py + 'px';
+        c.after(() => {
+          const nv = apply(v, slots[i].op);
+          if (nv === null) { s.classList.add('jam'); c.sfx('boom'); val.textContent = '💥'; toast(`💥 JAM! ${v} can't be split evenly by ${slots[i].op[1]}.`, 'bad', 2400); return c.after(() => done(null), 1100); }
+          v = nv; val.textContent = v; s.classList.add('ok'); c.sfx('click'); i++; c.after(step, 450);
+        }, 550);
+      };
+      c.after(step, 300);
+    }
+    function done(v) {
+      running = false;
+      if (v === puzzle.target) {
+        const pts = Math.max(30, 100 - fails * 20) + slots.length * 10; c.add(pts); if (!fails) perfect++; c.sfx('win'); confetti(12);
+        toast(`✅ Output ${v} — PERFECT! +${pts}`, 'good', 2000); lvl++;
+        c.after(() => { if (lvl >= LEVELS) finish(); else newLevel(); }, 1500);
+      } else {
+        fails++; totalFails++; c.sfx('bad');
+        if (v !== null) toast(`❌ The machine made ${v}, but the target is ${puzzle.target}. Rearrange the gears!`, 'bad', 2600);
+        c.after(render, 900);
+      }
+    }
+    function finish() {
+      c.end({ win: true, title: 'Factory Manager!', stars: totalFails <= 2 ? 3 : totalFails <= 6 ? 2 : 1, msg: 'All machines are running perfectly.',
+        stats: [['Levels completed', `${LEVELS}/${LEVELS}`], ['Perfect first runs', perfect], ['Failed runs', totalFails]],
+        achievements: [perfect === LEVELS ? '⚙️ Flawless engineer' : '', perfect >= 5 ? '🧠 Operation planner' : ''].filter(Boolean) });
+    }
+    newLevel();
+  }
+});
+/* ===== 5. BRIDGE BUILDER ===== */
+GAMES.push({
+  id: 'bridge', emoji: '🌉', name: 'Bridge Builder', tag: 'Measure · Construct', color: '#1c7ed6',
+  cardBg: 'linear-gradient(135deg,#1971c2,#a5d8ff)', bg: '#d0ebff',
+  desc: 'Work out how wide the canyon is, buy beams within budget, add support pillars, then test your bridge with a real walker.',
+  goal: 'Build 6 bridges that are the exact length, strong enough, and on budget!',
+  how: ['Solve the surveyor\'s note to find the canyon length in meters.',
+    'Tap beams to add them to your bridge. Beam lengths must add up EXACTLY to the gap.',
+    'Watch your budget! Longer beams are cheaper per meter.',
+    'From level 3, long spans sag. Tap a joint ⚪ to add a support pillar 🏛️ so no span is longer than the limit.',
+    'Press 🚶 TEST to send the walker across!'],
+  controls: 'Tap beam buttons to add; tap a beam on the bridge to remove it; tap joints for pillars.',
+  skills: g => g <= 2 ? 'Adding lengths' : g <= 4 ? 'Multiplication, measuring, money' : g <= 6 ? 'Mixed operations, budgets' : g <= 8 ? 'Equations, cost per unit' : 'Pythagorean theorem (ramps), budgets',
+  start(c) {
+    const g = c.grade, LEVELS = 6, PX = 50; // px per meter in svg units (scaled)
+    const BEAMS = [{ L: 1, cost: 3 }, { L: 2, cost: 5 }, { L: 3, cost: 7 }, { L: 5, cost: 10 }];
+    const PILLAR = 4;
+    let lvl = 0, L, rise, beams, pillars, budget, maxSpan, survey, testing = false, fails = 0, totalSaved = 0, perfect = 0;
+    const TRIPLES = [[4, 3, 5], [8, 6, 10], [12, 5, 13], [12, 9, 15]];
+    function newLevel() {
+      rise = 0;
+      if (g >= 9 && lvl % 2 === 1) { const [d, h, hyp] = pick(TRIPLES.filter(t => t[2] <= 13)); L = hyp; rise = h; survey = { d, h, html: `The far cliff is <b>${h} m</b> higher. Horizontal gap = <b>${d} m</b>.<br>How long is the slanted bridge?`, a: hyp }; }
+      else { L = rand(4, lvl < 2 ? 8 : 13); survey = { p: MathGen.problemFor(g, L) }; }
+      maxSpan = lvl < 2 ? 99 : lvl < 4 ? 6 : 5;
+      // budget: cheapest exact combo + slack
+      const best = cheapest(L); budget = best + (maxSpan < 99 ? PILLAR * Math.ceil(L / maxSpan) : 0) + rand(2, 6);
+      beams = []; pillars = new Set(); fails = 0; L_known = false; render();
+      askSurvey();
+    }
+    let L_known = false;
+    function cheapest(n) { const dp = Array(n + 1).fill(Infinity); dp[0] = 0; for (let i = 1; i <= n; i++) BEAMS.forEach(b => { if (b.L <= i) dp[i] = Math.min(dp[i], dp[i - b.L] + b.cost); }); return dp[n]; }
+    function askSurvey() {
+      const p = survey.p || { html: survey.html, a: survey.a };
+      ask({ icon: '📐', title: `Surveyor's note — Bridge ${lvl + 1}`, body: survey.p ? 'The canyon length (in meters) is the answer to:' : 'Use a² + b² = c²', p, cancel: false,
+        onRight: () => { L_known = true; c.add(20); toast(`📏 The bridge must be ${L} m long!`, 'good'); render(); }, onWrong: () => c.add(-3) });
+    }
+    const used = () => beams.reduce((s, b) => s + b.L, 0);
+    const cost = () => beams.reduce((s, b) => s + b.cost, 0) + pillars.size * PILLAR;
+    const joints = () => { const j = []; let s = 0; beams.forEach((b, i) => { s += b.L; if (i < beams.length - 1) j.push(s); }); return j; };
+    function spans() { const pts = [0, ...joints().filter(x => pillars.has(x)), Math.min(used(), L)]; const out = []; for (let i = 1; i < pts.length; i++) out.push([pts[i - 1], pts[i]]); return out; }
+    function hud() { c.hud(`<span class="chip">🌉 ${lvl + 1}/${LEVELS}</span><span class="chip">💰 ${cost()}/${budget}</span>`); }
+    function svg(walkerPos = null, fall = 0, broken = null) {
+      const VW = 800, VH = 380, hm = rise ? Math.sqrt(L * L - rise * rise) : L, sc = Math.min(560 / hm, rise ? 150 / rise : 99, 60), gapPx = hm * sc;
+      const lx = (VW - gapPx) / 2, rx = lx + gapPx, ly = 200, ry = 200 - rise * sc;
+      const dirx = (rx - lx) / L, diry = (ry - ly) / L; // per meter along bridge
+      const P = m => [lx + dirx * m, ly + diry * m];
+      let s = `<svg viewBox="0 0 ${VW} ${VH}" style="width:100%;display:block">
+        <defs><linearGradient id="rk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a9744f"/><stop offset="1" stop-color="#6b4428"/></linearGradient></defs>
+        <circle cx="690" cy="60" r="34" fill="#ffe066"/><text x="120" y="70" font-size="40">☁️</text><text x="480" y="50" font-size="30">☁️</text>
+        <rect x="0" y="${VH - 30}" width="${VW}" height="30" fill="#4dabf7"/><path d="M0 ${VH - 22} q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#d0ebff" fill="none" stroke-width="3"/>
+        <path d="M0 ${ly} H${lx} L${lx - 20} ${VH} H0Z" fill="url(#rk)"/><rect x="0" y="${ly - 10}" width="${lx}" height="12" fill="#51cf66"/>
+        <path d="M${rx} ${ry} H${VW} V${VH} H${rx + 20}Z" fill="url(#rk)"/><rect x="${rx}" y="${ry - 10}" width="${VW - rx}" height="12" fill="#51cf66"/>
+        <text x="${VW - 60}" y="${ry - 20}" font-size="34">🏁</text>`;
+      if (L_known) s += `<line x1="${lx}" y1="${ly + 40}" x2="${rx}" y2="${ly + 40 - rise * sc}" stroke="#fff" stroke-dasharray="6 6" stroke-width="2"/><text x="${(lx + rx) / 2}" y="${(ly + ry) / 2 + 60}" fill="#fff" font-weight="900" font-size="20" text-anchor="middle" stroke="#0006" stroke-width="3" paint-order="stroke">${L} m</text>`;
+      else s += `<text x="${(lx + rx) / 2}" y="${ly + 60}" fill="#fff" font-weight="900" font-size="22" text-anchor="middle" stroke="#0006" stroke-width="3" paint-order="stroke">? m</text>`;
+      // pillars
+      joints().forEach(j => { if (j >= L) return; const [x, y] = P(j); if (pillars.has(j)) s += `<rect x="${x - 7}" y="${y}" width="14" height="${VH - 30 - y}" fill="#868e96" stroke="#495057" stroke-width="2"/>`; });
+      // beams
+      let acc = 0; const colors = { 1: '#e8a35b', 2: '#d9822b', 3: '#c06c1b', 5: '#9c4f0e' };
+      beams.forEach((b, i) => {
+        const [x1, y1] = P(acc), [x2, y2] = P(acc + b.L); let dy = 0;
+        if (broken && acc >= broken[0] - 1e-9 && acc + b.L <= broken[1] + 1e-9) dy = fall * 200;
+        s += `<g class="bb-b" data-i="${i}" style="cursor:pointer"><line x1="${x1}" y1="${y1 + dy}" x2="${x2}" y2="${y2 + dy}" stroke="${colors[b.L]}" stroke-width="14" stroke-linecap="butt"/><line x1="${x1}" y1="${y1 + dy - 5}" x2="${x2}" y2="${y2 + dy - 5}" stroke="#ffffff55" stroke-width="2"/><text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 + dy + 26}" text-anchor="middle" font-size="13" font-weight="900" fill="#5c3410">${b.L}m</text></g>`;
+        acc += b.L;
+      });
+      joints().forEach(j => { if (j >= L) return; const [x, y] = P(j); s += `<circle class="bb-j" data-j="${j}" cx="${x}" cy="${y}" r="9" fill="${pillars.has(j) ? '#495057' : '#fff'}" stroke="#495057" stroke-width="3" style="cursor:pointer"/>`; });
+      if (used() > L) { const [x, y] = P(L); s += `<text x="${x}" y="${y - 20}" font-size="26" text-anchor="middle">⚠️</text>`; }
+      // walker
+      const wm = walkerPos === null ? -1.2 : walkerPos; const [wx, wy] = wm < 0 ? [lx + wm * 40, ly] : wm > L ? [rx + (wm - L) * 40, ry] : P(wm);
+      s += `<text x="${wx}" y="${wy - 8 + fall * 260}" font-size="38" text-anchor="middle">${fall > 0 ? '😱' : '🚶'}</text>`;
+      return s + '</svg>';
+    }
+    function render() {
+      const u = used();
+      c.stage.innerHTML = `<div class="bb"><div class="bb-goal">${L_known ? `Build exactly <b>${L} m</b> · Budget <b>${budget} coins</b>${maxSpan < 99 ? ` · Max span without a pillar: <b>${maxSpan} m</b>` : ''}` : '📐 Find the canyon length first!'}</div>
+        <div class="bb-sky" id="sky">${svg()}</div>
+        <div class="bb-panel">${BEAMS.map((b, i) => `<button class="bb-beam" data-b="${i}">${b.L} m beam<small>${b.cost} coins</small></button>`).join('')}
+          ${maxSpan < 99 ? `<span class="bb-beam" style="background:#868e96;box-shadow:0 3px 0 #495057">🏛️ Pillar<small>${PILLAR} coins · tap a joint</small></span>` : ''}
+          <div class="bb-info">Length: <b style="color:${u === L ? '#2b8a3e' : u > L ? '#c92a2a' : '#1f2a44'}">${u} m</b> / ${L_known ? L : '?'} m · Cost: <b style="color:${cost() > budget ? '#c92a2a' : '#1f2a44'}">${cost()}</b> / ${budget}</div>
+          <button class="btn ghost" id="clr">↺ Clear</button>${L_known ? '' : '<button class="btn yellow" id="sv">📐 Survey</button>'}<button class="btn go" id="test">🚶 TEST BRIDGE</button></div></div>`;
+      hud();
+      c.stage.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { if (testing) return; if (!L_known) return askSurvey(); beams.push({ ...BEAMS[+b.dataset.b] }); c.sfx('place'); render(); });
+      c.stage.querySelectorAll('.bb-b').forEach(el => el.onclick = () => { if (testing) return; const i = +el.dataset.i; beams.splice(i, 1); const js = new Set(joints()); pillars = new Set([...pillars].filter(p => js.has(p))); c.sfx('click'); render(); });
+      c.stage.querySelectorAll('.bb-j').forEach(el => el.onclick = e => { e.stopPropagation(); if (testing || maxSpan >= 99) { if (maxSpan >= 99) toast('No pillars needed on this bridge yet.'); return; } const j = +el.dataset.j; pillars.has(j) ? pillars.delete(j) : pillars.add(j); c.sfx('place'); render(); });
+      c.stage.querySelector('#clr').onclick = () => { if (testing) return; beams = []; pillars.clear(); render(); };
+      const sv = c.stage.querySelector('#sv'); if (sv) sv.onclick = askSurvey;
+      c.stage.querySelector('#test').onclick = test;
+    }
+    function animate(toPos, onDone, broken = null, fallAt = null) {
+      testing = true; let pos = -1.2, fall = 0, alive = true; const sky = c.stage.querySelector('#sky');
+      c.loop(dt => {
+        if (!alive) return;
+        if (fallAt !== null && pos >= fallAt) { fall += dt * 1.4; } else pos += dt * 2.2;
+        sky.innerHTML = svg(pos, fall, broken ? broken : null);
+        if (fall >= 1 || pos >= toPos) { alive = false; testing = false; onDone(); }
+      });
+    }
+    function test() {
+      if (testing) return;
+      if (!L_known) return askSurvey();
+      if (!beams.length) { toast('Add some beams first!', 'bad'); return; }
+      if (cost() > budget) { c.sfx('bad'); toast(`💸 Over budget! ${cost()} > ${budget}. Use cheaper beams or fewer pillars.`, 'bad', 2600); return; }
+      const u = used();
+      if (u > L) { c.sfx('bad'); toast(`📏 Too long! ${u} m won't fit in a ${L} m gap.`, 'bad', 2400); fails++; return; }
+      if (u < L) { c.sfx('whoosh'); animate(L + 2, () => { c.sfx('lose'); fails++; toast(`🕳️ ${L - u} m short! The walker fell. Add ${L - u} m more.`, 'bad', 2600); c.after(render, 800); }, null, u); return; }
+      const bad = spans().find(([a, b]) => b - a > maxSpan);
+      if (bad) { c.sfx('whoosh'); animate(L + 2, () => { c.sfx('boom'); fails++; toast(`💥 A ${bad[1] - bad[0]} m span is longer than ${maxSpan} m — it collapsed! Add a pillar.`, 'bad', 3000); c.after(render, 800); }, bad, (bad[0] + bad[1]) / 2); return; }
+      c.sfx('whoosh');
+      animate(L + 1.5, () => {
+        const saved = budget - cost(); totalSaved += saved; const pts = 100 + saved * 5 - fails * 15; c.add(Math.max(40, pts)); if (!fails) perfect++;
+        c.sfx('win'); confetti(15); toast(`🎉 Safe crossing! Saved ${saved} coins. +${Math.max(40, pts)}`, 'good', 2200); lvl++;
+        c.after(() => lvl >= LEVELS ? finish() : newLevel(), 1500);
+      });
+    }
+    function finish() {
+      c.end({ win: true, title: 'Chief Engineer!', stars: perfect >= 5 ? 3 : perfect >= 3 ? 2 : 1, msg: 'Every bridge passed the safety test.',
+        stats: [['Bridges built', `${LEVELS}/${LEVELS}`], ['Passed first test', perfect], ['Coins saved', totalSaved]],
+        achievements: [perfect === LEVELS ? '🏗️ Zero collapses' : '', totalSaved >= 20 ? '💰 Budget master' : '', g >= 9 ? '📐 Pythagoras pro' : ''].filter(Boolean) });
+    }
+    newLevel();
+  }
+});
+/* ===== 6. MATH RACING ===== */
+GAMES.push({
+  id: 'racing', emoji: '🏎️', name: 'Math Racing', tag: 'Real-time · Driving', color: '#e03131',
+  cardBg: 'linear-gradient(135deg,#c92a2a,#ffa8a8)', bg: '#2b2f36',
+  desc: 'Steer your race car, dodge cones and oil, collect stars, and drive through the correct answer gate to refuel and boost.',
+  goal: 'Finish 3 race tracks before your fuel runs out!',
+  how: ['Your car drives forward automatically. Fuel ⛽ goes down as you drive.',
+    'Steer left and right to change lanes. Hold ▲ to go faster, ▼ to brake.',
+    'Look at the challenge at the top. Drive through the gate with the CORRECT answer for ⛽ fuel + 🚀 boost!',
+    'Wrong gates and crashes into 🚧 cones or 🛢️ oil cost fuel.',
+    'Collect ⭐ stars for bonus points. Reach the 🏁 finish line!'],
+  controls: '⬅️ ➡️ arrow keys (or A/D) to steer, ⬆️/⬇️ for speed. On phones use the big buttons or swipe.',
+  skills: g => g <= 2 ? 'Quick addition & subtraction' : g <= 4 ? 'Multiplication & division facts' : g <= 6 ? 'Mental math & percents' : g <= 8 ? 'Integers & equations' : 'Powers, roots & functions',
+  start(c) {
+    const W = 420, H = 640, g = c.grade, LANES = [95, 210, 325];
+    const TRACKS = [{ n: 'Sunny Valley', grass: '#69db7c', side: '#40c057', speed: 230, len: 5200 }, { n: 'Desert Dunes', grass: '#ffd8a8', side: '#f59f00', speed: 280, len: 6200 }, { n: 'Night City', grass: '#364fc7', side: '#1c2a7a', speed: 330, len: 7200 }];
+    c.stage.innerHTML = `<div class="rc"><canvas width="${W}" height="${H}" id="rcv"></canvas>
+      <div class="touchpad auto"><div class="grp"><button data-hold="L">◀</button><button data-hold="R">▶</button></div><div class="grp"><button data-hold="D">▼</button><button data-hold="U">▲</button></div></div></div>`;
+    const cv = c.stage.querySelector('#rcv'), x = cv.getContext('2d');
+    let ti = 0, tr, dist, fuel, lane, carX, objs, nextSpawn, gate, boost, inv, scroll, keys = {}, shake, correct = 0, wrongG = 0, crashes = 0, starsGot = 0, finishing = false, speedMul = 1;
+    const touch = c.holdButtons(c.stage, { L: () => steer(-1), R: () => steer(1) });
+    function steer(d) { lane = clamp(lane + d, 0, 2); c.sfx('click'); }
+    c.on(window, 'keydown', e => {
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(e.key)) e.preventDefault();
+      if (e.repeat) return;
+      if (e.key === 'ArrowLeft' || e.key === 'a') steer(-1);
+      if (e.key === 'ArrowRight' || e.key === 'd') steer(1);
+      keys[e.key] = true;
+    });
+    c.on(window, 'keyup', e => keys[e.key] = false);
+    let sx = null; c.on(cv, 'pointerdown', e => sx = e.clientX); c.on(cv, 'pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 30) steer(e.clientX > sx ? 1 : -1); else if (sx !== null) { const r = cv.getBoundingClientRect(); steer((e.clientX - r.left) / r.width > .5 ? 1 : -1); } sx = null; });
+    function setupTrack() {
+      tr = TRACKS[ti]; dist = 0; fuel = 100; lane = 1; carX = LANES[1]; objs = []; nextSpawn = 500; gate = null; boost = 0; inv = 0; scroll = 0; shake = 0; finishing = false;
+      toast(`🏁 Track ${ti + 1}: ${tr.n}`, 'info');
+    }
+    function spawnGate(y) {
+      const p = MathGen.problem(g); const opts = new Set([p.a]); let guard = 0;
+      while (opts.size < 3 && guard++ < 50) { const d = rand(1, Math.max(3, Math.ceil(Math.abs(p.a) * .25))); opts.add(p.a + (Math.random() < .5 ? -d : d)); }
+      const vals = shuffle([...opts]); gate = { p, y, vals, done: false };
+      vals.forEach((v, i) => objs.push({ t: 'gate', lane: i, y, v, ok: v === p.a, ref: gate }));
+    }
+    function spawn() {
+      const y = -60;
+      if (dist + 700 >= tr.len) { if (!objs.some(o => o.t === 'finish')) objs.push({ t: 'finish', y: -40, lane: -1 }); return; }
+      if (!gate || gate.done) { if (Math.random() < .55 || !gate) { spawnGate(y); nextSpawn = dist + 520; return; } }
+      const free = shuffle([0, 1, 2]); const n = Math.random() < .35 ? 2 : 1;
+      for (let i = 0; i < n; i++) objs.push({ t: Math.random() < .3 ? 'oil' : 'cone', lane: free[i], y });
+      if (Math.random() < .6) objs.push({ t: 'star', lane: free[2], y: y - 90 });
+      nextSpawn = dist + rand(260, 360);
+    }
+    const hud = () => c.hud(`<span class="chip">🏁 ${ti + 1}/3</span><span class="chip" style="${fuel < 25 ? 'background:#e5484d' : ''}">⛽ ${Math.ceil(fuel)}%</span>`);
+    let hudT = 0;
+    c.loop(dt => {
+      const up = keys.ArrowUp || keys.w || touch.U, down = keys.ArrowDown || keys.s || touch.D;
+      speedMul += ((up ? 1.35 : down ? .6 : 1) - speedMul) * dt * 3;
+      const sp = tr.speed * speedMul * (boost > 0 ? 1.6 : 1) * (finishing ? .5 : 1);
+      const mv = sp * dt; dist += mv; scroll = (scroll + mv) % 80;
+      fuel -= dt * (2.6 + (up ? 1.4 : 0) + ti * .4); boost = Math.max(0, boost - dt); inv = Math.max(0, inv - dt); shake = Math.max(0, shake - dt);
+      carX += (LANES[lane] - carX) * Math.min(1, dt * 12);
+      if (dist >= nextSpawn) spawn();
+      const carY = H - 110;
+      for (let i = objs.length - 1; i >= 0; i--) {
+        const o = objs[i]; o.y += mv;
+        if (o.t === 'finish' && o.y >= carY) { objs.splice(i, 1); return trackDone(); }
+        if (o.t === 'gate') {
+          if (!o.ref.done && o.y >= carY - 10) {
+            o.ref.done = true; const mine = objs.find(q => q.ref === o.ref && q.lane === lane);
+            if (mine && mine.ok) { fuel = Math.min(100, fuel + 28); boost = 1.8; correct++; c.add(50); c.sfx('coin'); toast(`✅ ${o.ref.p.t} = ${o.ref.p.a}  ⛽+28 🚀`, 'good', 1300); }
+            else { fuel -= 12; wrongG++; c.sfx('bad'); shake = .3; toast(`❌ ${o.ref.p.t.replace(/ = .*/, '')} → ${o.ref.p.a}  ⛽−12`, 'bad', 1500); }
+            objs.forEach(q => { if (q.ref === o.ref) q.passed = true; });
+          }
+        } else if (o.t !== 'finish' && !o.hit && o.lane === lane && Math.abs(o.y - carY) < 40) {
+          if (o.t === 'star') { o.hit = true; starsGot++; c.add(10); c.sfx('coin'); objs.splice(i, 1); continue; }
+          if (inv <= 0) { o.hit = true; fuel -= 10; crashes++; inv = 1; shake = .4; speedMul = .5; c.sfx('hit'); toast(o.t === 'oil' ? '🛢️ Slipped on oil! ⛽−10' : '🚧 Crash! ⛽−10', 'bad', 1000); }
+        }
+        if (o.y > H + 80) objs.splice(i, 1);
+      }
+      if (gate && gate.done && !objs.some(q => q.ref === gate)) gate = null;
+      if (fuel <= 0) { fuel = 0; draw(); return finish(false); }
+      hudT += dt; if (hudT > .25) { hudT = 0; hud(); }
+      draw();
+    });
+    function trackDone() {
+      const bonus = 150 + Math.round(fuel) * 2; c.add(bonus); c.sfx('win'); ti++;
+      if (ti >= TRACKS.length) return finish(true);
+      const card = openModal(`<div class="intro-ic">🏁</div><h2 style="text-align:center">Track complete!</h2><p style="text-align:center">Fuel left: ${Math.round(fuel)}% · Bonus +${bonus}</p><p style="text-align:center">Next: <b>${TRACKS[ti].n}</b> — faster cars, more fuel use!</p><div class="row"><button class="btn go" id="nx">🏎️ Go!</button></div>`);
+      card.querySelector('#nx').onclick = () => { closeModal(); setupTrack(); };
+    }
+    function finish(win) {
+      c.end({ win, title: win ? 'Champion racer!' : 'Out of fuel!', stars: win ? (wrongG <= 2 && crashes <= 3 ? 3 : wrongG <= 5 ? 2 : 1) : (ti >= 1 ? 1 : 0),
+        msg: win ? 'You finished all 3 tracks!' : `You finished ${ti} track${ti === 1 ? '' : 's'}. Correct gates refill your fuel!`,
+        stats: [['Tracks finished', `${ti}/3`], ['Correct gates', correct], ['Wrong gates', wrongG], ['Crashes', crashes], ['Stars collected', starsGot]],
+        achievements: [crashes === 0 && win ? '🛡️ Clean driver' : '', correct >= 15 ? '🧠 Speed thinker' : '', starsGot >= 15 ? '⭐ Star collector' : ''].filter(Boolean) });
+    }
+    function car(cx, cy) {
+      x.save(); x.translate(cx, cy); if (inv > 0 && Math.floor(inv * 10) % 2) x.globalAlpha = .4;
+      if (boost > 0) { x.fillStyle = '#ffa94d'; x.beginPath(); x.moveTo(-12, 40); x.lineTo(0, 70 + Math.random() * 20); x.lineTo(12, 40); x.fill(); }
+      x.fillStyle = '#111'; [[-26, -28], [16, -28], [-26, 14], [16, 14]].forEach(([a, b]) => x.fillRect(a, b, 10, 20));
+      x.fillStyle = '#e03131'; x.beginPath(); x.roundRect(-20, -42, 40, 84, 14); x.fill();
+      x.fillStyle = '#ffd43b'; x.fillRect(-4, -42, 8, 84);
+      x.fillStyle = '#a5d8ff'; x.beginPath(); x.roundRect(-14, -20, 28, 18, 5); x.fill();
+      x.fillStyle = '#fff'; x.font = 'bold 14px sans-serif'; x.textAlign = 'center'; x.fillText('7', 0, 22);
+      x.restore();
+    }
+    function draw() {
+      x.save(); if (shake > 0) x.translate(rand(-5, 5), rand(-3, 3));
+      x.fillStyle = tr.grass; x.fillRect(0, 0, W, H);
+      x.fillStyle = tr.side; for (let y = -80; y < H; y += 80) { x.fillRect(8, y + scroll, 14, 40); x.fillRect(W - 22, y + scroll, 14, 40); }
+      x.fillStyle = ti === 2 ? '#2b2b33' : '#495057'; x.fillRect(35, 0, W - 70, H);
+      x.fillStyle = '#fff'; for (let y = -80; y < H; y += 80) { x.fillRect(151, y + scroll, 6, 44); x.fillRect(265, y + scroll, 6, 44); }
+      x.fillStyle = '#e03131'; for (let y = -40; y < H; y += 40) { x.fillRect(35, y + scroll % 40, 8, 20); x.fillRect(W - 43, y + scroll % 40, 8, 20); }
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      objs.forEach(o => {
+        if (o.t === 'finish') { for (let i = 0; i < 12; i++) for (let j = 0; j < 2; j++) { x.fillStyle = (i + j) % 2 ? '#000' : '#fff'; x.fillRect(35 + i * 29.2, o.y + j * 14, 29.2, 14); } return; }
+        const ox = LANES[o.lane];
+        if (o.t === 'gate') {
+          x.fillStyle = o.passed ? (o.ok ? '#2f9e44' : '#868e96') : ['#4263eb', '#ae3ec9', '#f08c00'][o.lane];
+          x.beginPath(); x.roundRect(ox - 50, o.y - 26, 100, 52, 12); x.fill();
+          x.fillStyle = '#fff'; x.font = 'bold 24px sans-serif'; x.fillText(o.v, ox, o.y + 1);
+        } else { x.font = '36px serif'; x.fillText(o.t === 'cone' ? '🚧' : o.t === 'oil' ? '🛢️' : '⭐', ox, o.y); }
+      });
+      car(carX, H - 110);
+      // HUD on canvas
+      x.fillStyle = '#000a'; x.beginPath(); x.roundRect(10, 10, W - 20, 64, 14); x.fill();
+      x.fillStyle = '#fff'; x.font = 'bold 13px sans-serif'; x.textAlign = 'left'; x.fillText('⛽', 22, 32);
+      x.fillStyle = '#343a40'; x.fillRect(44, 24, 120, 14); x.fillStyle = fuel > 50 ? '#51cf66' : fuel > 25 ? '#fcc419' : '#ff6b6b'; x.fillRect(44, 24, 120 * Math.max(0, fuel) / 100, 14);
+      x.fillStyle = '#fff'; x.fillText('🏁', 22, 56); x.fillStyle = '#343a40'; x.fillRect(44, 49, 120, 14); x.fillStyle = '#4dabf7'; x.fillRect(44, 49, 120 * Math.min(1, dist / tr.len), 14);
+      x.textAlign = 'center'; x.fillStyle = '#ffd43b'; x.font = 'bold 21px sans-serif';
+      const live = gate && !gate.done ? gate.p : null;
+      x.fillText(live ? (live.eq ? live.t + ' → x?' : live.t + ' = ?') : '🏎️ ' + tr.n, 290, 42, 230);
+      if (boost > 0) { x.fillStyle = '#ffa94d'; x.font = 'bold 26px sans-serif'; x.fillText('🚀 BOOST!', W / 2, 110); }
+      x.restore();
+    }
+    setupTrack(); draw();
+  }
+});
+/* ===== 7. FRACTION CAFÉ ===== */
+GAMES.push({
+  id: 'cafe', emoji: '🍕', name: 'Fraction Café', tag: 'Cut · Serve · Fractions', color: '#e8590c',
+  cardBg: 'linear-gradient(135deg,#e8590c,#ffd8a8)', bg: '#fff4e6',
+  desc: 'Slice real pizzas and cakes, pick the right number of pieces, and serve hungry customers their fraction orders before they lose patience.',
+  goal: 'Serve 8 customers the exact fraction they ordered!',
+  how: ['Read the customer\'s order in the speech bubble.',
+    'Choose how many equal slices to cut 🔪 (for pizza or cake).',
+    'Tap slices to pick them. The picked slices pop out.',
+    'For cupcake trays, tap the cupcakes to put in the box.',
+    'Press 🛎️ Serve! Equivalent fractions count too (2/4 = 1/2).',
+    'Be quick — the green patience bar runs down!'],
+  controls: 'Tap a cut button, then tap slices or cupcakes. Tap again to un-pick.',
+  skills: g => g <= 2 ? 'Halves, thirds, fourths' : g <= 4 ? 'Fractions & equivalent fractions, fraction of a group' : g <= 6 ? 'Adding & subtracting fractions' : g <= 8 ? 'Decimals, percents & multiplying fractions' : 'Fraction operations, percents & ratios',
+  start(c) {
+    const g = c.grade, N = 8, CUTS = [1, 2, 3, 4, 5, 6, 8, 10, 12];
+    const FACES = ['🧒', '👩', '👨‍🦱', '👵', '🧑‍🎤', '👮', '🧕', '🤠', '👩‍🍳', '🧙', '🦸', '🐼'];
+    let ci = 0, order, cuts, sel, patience, maxPat, tries, served = 0, perfect = 0, totalStars = 0, coins = 0, busy = false, topping;
+    const red = (n, d) => { const k = gcd(n, d); return [n / k, d / k]; };
+    const okDen = d => CUTS.some(x => x % d === 0 && x > 1);
+    function genOrder() {
+      for (let guard = 0; guard < 200; guard++) {
+        const r = Math.random(); let item = Math.random() < .65 ? 'pizza' : 'cake', text, num, den, precut = null, tray = null;
+        const simple = dens => { const d = pick(dens), n = rand(1, d - 1); return [n, d]; };
+        if (g <= 2) { if (g === 2 && r < .3) { item = 'cupcakes'; tray = pick([4, 6, 8]); [num, den] = [1, 2]; text = `${fracHTML(1, 2)} of the tray, please!`; } else { [num, den] = simple(g === 1 ? [2, 4] : [2, 3, 4]); text = `I want ${fracHTML(num, den)} of a ${item}!`; } }
+        else if (g <= 4) {
+          if (r < .3) { item = 'cupcakes'; [num, den] = simple([2, 3, 4]); tray = den * rand(2, 3); text = `${fracHTML(num, den)} of the cupcakes, please!`; }
+          else if (r < .6) { [num, den] = simple([2, 3, 4]); precut = pick(CUTS.filter(x => x > den && x % den === 0)); text = `${fracHTML(num, den)} of a ${item}! (It's already cut into ${precut})`; }
+          else { [num, den] = simple([2, 3, 4, 5, 6, 8]); text = `I'd like ${fracHTML(num, den)} of a ${item}.`; }
+        } else if (g <= 6) {
+          const [a, b] = simple([2, 3, 4, 6, 8]), [cN, d] = simple([2, 3, 4, 6, 8]);
+          if (r < .5) { [num, den] = red(a * d + cN * b, b * d); text = `${fracHTML(a, b)} + ${fracHTML(cN, d)} of a ${item}`; }
+          else if (r < .8) { if (a * d <= cN * b) continue; [num, den] = red(a * d - cN * b, b * d); text = `${fracHTML(a, b)} − ${fracHTML(cN, d)} of a ${item}`; }
+          else { item = 'cupcakes'; [num, den] = simple([3, 4, 5, 6]); tray = den * 2; text = `${fracHTML(num, den)} of ${tray} cupcakes`; }
+        } else if (g <= 8) {
+          if (r < .35) { const p = pick([10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90]); [num, den] = red(p, 100); text = `${p}% of a ${item}`; }
+          else if (r < .55) { const dv = pick(['0.5', '0.25', '0.75', '0.2', '0.4', '0.6', '0.8']); [num, den] = red(Math.round(parseFloat(dv) * 100), 100); text = `${dv} of a ${item}`; }
+          else if (r < .8) { const [a, b] = simple([2, 3, 4]), [cN, d] = simple([2, 3, 4]); [num, den] = red(a * cN, b * d); text = `${fracHTML(a, b)} of ${fracHTML(cN, d)} of a ${item}`; }
+          else { item = 'cupcakes'; const p = pick([25, 50, 75]); tray = pick([8, 12]); [num, den] = red(p, 100); text = `${p}% of ${tray} cupcakes`; }
+        } else {
+          if (r < .3) { const a = rand(1, 4), b = rand(1, 4); [num, den] = red(a, a + b); text = `Share a ${item} in the ratio ${a} : ${b}. Give me the ${a}-part!`; }
+          else if (r < .55) { const [a, b] = simple([2, 3, 4, 6]), [cN, d] = simple([2, 3, 4, 6]); [num, den] = red(a * cN, b * d); text = `${fracHTML(a, b)} × ${fracHTML(cN, d)} of a ${item}`; }
+          else if (r < .8) { const [a, b] = simple([3, 4, 6, 12]), [cN, d] = simple([2, 3, 4, 6]); if (a * d <= cN * b) continue; [num, den] = red(a * d - cN * b, b * d); text = `${fracHTML(a, b)} − ${fracHTML(cN, d)} of a ${item}`; }
+          else { item = 'cupcakes'; const p = pick([20, 40, 60, 80]); tray = 10; [num, den] = red(p, 100); text = `${p}% of ${tray} cupcakes`; }
+        }
+        if (num <= 0 || num > den || num === den) continue;
+        if (item !== 'cupcakes' && !okDen(den)) continue;
+        if (item === 'cupcakes' && (tray * num) % den) continue;
+        return { item, text, num, den, precut, tray, face: pick(FACES) };
+      }
+      return { item: 'pizza', text: `I want ${fracHTML(1, 2)} of a pizza!`, num: 1, den: 2, face: '🧒' };
+    }
+    function next() {
+      if (ci >= N) return finish();
+      order = genOrder(); cuts = order.precut || 1; sel = new Set(); tries = 0; busy = false;
+      maxPat = (g <= 4 ? 35 : 45); patience = maxPat; topping = Array.from({ length: 16 }, () => ({ a: Math.random() * Math.PI * 2, r: 25 + Math.random() * 55, s: rand(0, 2) }));
+      render();
+    }
+    function hud() { c.hud(`<span class="chip">👥 ${ci + 1}/${N}</span><span class="chip">🪙 ${coins}</span>`); }
+    function pizzaSVG() {
+      const n = cuts, R = 100; let s = `<svg viewBox="-120 -120 240 240">`;
+      const wedge = (a0, a1, r) => { if (n === 1) return `M ${r} 0 A ${r} ${r} 0 1 1 ${-r} 0 A ${r} ${r} 0 1 1 ${r} 0 Z`; const p = a => [Math.cos(a) * r, Math.sin(a) * r]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M0 0 L${x0} ${y0} A ${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1} ${y1} Z`; };
+      s += '<defs>'; for (let i = 0; i < n; i++) { const a0 = -Math.PI / 2 + i * 2 * Math.PI / n, a1 = a0 + 2 * Math.PI / n; s += `<clipPath id="cl${i}"><path d="${wedge(a0, a1, R)}"/></clipPath>`; } s += '</defs>';
+      for (let i = 0; i < n; i++) {
+        const a0 = -Math.PI / 2 + i * 2 * Math.PI / n, a1 = a0 + 2 * Math.PI / n, mid = (a0 + a1) / 2, on = sel.has(i);
+        const tx = on && n > 1 ? Math.cos(mid) * 12 : 0, ty = on && n > 1 ? Math.sin(mid) * 12 : 0;
+        s += `<g class="fc-slice" data-i="${i}" transform="translate(${tx} ${ty})"><g clip-path="url(#cl${i})">`;
+        if (order.item === 'pizza') {
+          s += `<circle r="${R}" fill="#d9822b"/><circle r="${R - 10}" fill="#e03131"/><circle r="${R - 14}" fill="#ffd43b"/>`;
+          topping.forEach(t => { const px = Math.cos(t.a) * t.r, py = Math.sin(t.a) * t.r; s += t.s === 2 ? `<circle cx="${px}" cy="${py}" r="4" fill="#2b8a3e"/>` : `<circle cx="${px}" cy="${py}" r="9" fill="#c92a2a"/><circle cx="${px - 2}" cy="${py - 2}" r="3" fill="#e8590c"/>`; });
+        }
+        s += `</g><path d="${wedge(a0, a1, R)}" fill="${on ? '#ffffff55' : 'transparent'}" stroke="${on ? '#fff' : '#7a3e0c55'}" stroke-width="${on ? 4 : 2}"/></g>`;
+      }
+      return s + '</svg>';
+    }
+    function cakeSVG() {
+      const n = cuts, rows = n >= 6 && n % 2 === 0 ? 2 : 1, cols = n / rows, Wc = 220, Hc = rows === 2 ? 160 : 110, cw = Wc / cols, ch = Hc / rows;
+      let s = `<svg viewBox="-10 -30 240 ${Hc + 50}">`;
+      for (let i = 0; i < n; i++) {
+        const r = Math.floor(i / cols), cc = i % cols, x0 = cc * cw, y0 = r * ch, on = sel.has(i), ty = on ? -10 : 0;
+        s += `<g class="fc-slice" data-i="${i}" transform="translate(0 ${ty})"><rect x="${x0}" y="${y0}" width="${cw}" height="${ch}" fill="#f8c291"/><rect x="${x0}" y="${y0}" width="${cw}" height="${ch * .3}" fill="#f783ac"/><rect x="${x0}" y="${y0 + ch * .55}" width="${cw}" height="${ch * .08}" fill="#fff0f6"/>`;
+        s += `<circle cx="${x0 + cw / 2}" cy="${y0 + ch * .15}" r="${Math.min(cw, ch) * .12}" fill="#e03131"/>`;
+        s += `<rect x="${x0}" y="${y0}" width="${cw}" height="${ch}" fill="${on ? '#ffffff44' : 'transparent'}" stroke="${on ? '#fff' : '#a0522d88'}" stroke-width="${on ? 4 : 2}"/></g>`;
+      }
+      return s + `<rect x="-6" y="${Hc}" width="232" height="10" rx="5" fill="#ced4da"/></svg>`;
+    }
+    function boardHTML() {
+      if (order.item === 'cupcakes') { const cols = order.tray <= 6 ? 3 : 4; return `<div class="cupgrid" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({ length: order.tray }, (_, i) => `<div class="cup ${sel.has(i) ? 'on' : ''}" data-i="${i}">🧁</div>`).join('')}</div>`; }
+      return order.item === 'pizza' ? pizzaSVG() : cakeSVG();
+    }
+    function selText() { const k = sel.size; if (order.item === 'cupcakes') return `📦 ${k} of ${order.tray} cupcakes`; return cuts === 1 ? 'Cut it first! 🔪' : `Picked ${fracHTML(k, cuts)}`; }
+    function render() {
+      c.stage.innerHTML = `<div class="fc"><div class="fc-shop"><div class="fc-awning"></div>
+        <div class="fc-top"><div class="fc-cust" id="face">${order.face}</div><div class="fc-bubble">${order.text}<div class="fc-pat"><span id="pat" style="width:${patience / maxPat * 100}%"></span></div></div></div>
+        <div class="fc-main"><div class="fc-board ${order.item === 'pizza' ? '' : 'tray'}" id="board">${boardHTML()}</div>
+        <div class="fc-tools">${order.item === 'cupcakes' ? '<div style="font-weight:800">Tap cupcakes to put them in the box 📦</div>' : `<div style="font-weight:800">🔪 Cut into equal slices:</div><div class="fc-cut">${CUTS.filter(x => x > 1).map(x => `<button data-c="${x}" class="${cuts === x ? 'on' : ''}" ${order.precut ? 'disabled' : ''}>${x}</button>`).join('')}</div>${order.precut ? `<div>Already cut into <b>${order.precut}</b> slices.</div>` : ''}`}
+          <div class="fc-sel" id="seltxt">${selText()}</div>
+          <button class="btn go" id="serve" style="font-size:1.15rem">🛎️ Serve!</button><button class="btn ghost" id="clr">↺ Start over</button></div></div></div></div>`;
+      hud(); bind();
+    }
+    function bind() {
+      c.stage.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { if (busy) return; cuts = +b.dataset.c; sel.clear(); c.sfx('whoosh'); render(); });
+      c.stage.querySelectorAll('[data-i]').forEach(el => el.onclick = () => {
+        if (busy) return; if (order.item !== 'cupcakes' && cuts === 1) { toast('🔪 Choose how many slices to cut first!', 'bad'); return; }
+        const i = +el.dataset.i; sel.has(i) ? sel.delete(i) : sel.add(i); c.sfx('click');
+        c.stage.querySelector('#board').innerHTML = boardHTML(); c.stage.querySelector('#seltxt').innerHTML = selText(); bind();
+      });
+      c.stage.querySelector('#serve').onclick = serve;
+      c.stage.querySelector('#clr').onclick = () => { if (busy) return; sel.clear(); if (!order.precut && order.item !== 'cupcakes') cuts = 1; render(); };
+    }
+    function serve() {
+      if (busy) return; const k = sel.size; if (!k) { toast('Pick some pieces first!', 'bad'); return; }
+      const total = order.item === 'cupcakes' ? order.tray : cuts;
+      if (k * order.den === order.num * total) {
+        busy = true; const pf = patience / maxPat, st = tries === 0 ? (pf > .5 ? 3 : 2) : 1, tip = 10 + Math.round(pf * 15) + (tries ? 0 : 10);
+        coins += tip; c.add(tip * 3); totalStars += st; served++; if (!tries) perfect++;
+        c.stage.querySelector('#face').textContent = '😋'; c.sfx('win'); toast(`${'⭐'.repeat(st)} Yummy! ${k}/${total} = ${order.num}/${order.den}. Tip: ${tip} 🪙`, 'good', 2200);
+        ci++; c.after(next, 1700);
+      } else {
+        tries++; patience = Math.max(1, patience - maxPat * .2); c.sfx('bad');
+        const f = c.stage.querySelector('#face'); f.textContent = '😠'; f.classList.add('shake'); setTimeout(() => { f.classList.remove('shake'); f.textContent = order.face; }, 900);
+        const [rn, rd] = red(k, total); toast(`That's ${fracHTML(k, total)}${rn !== k ? ' = ' + fracHTML(rn, rd) : ''}, not what I ordered!`, 'bad', 2400);
+      }
+    }
+    c.every(() => {
+      if (c.paused || busy || !order) return;
+      patience -= .25; const p = c.stage.querySelector('#pat');
+      if (p) { p.style.width = Math.max(0, patience / maxPat * 100) + '%'; p.style.background = patience / maxPat < .3 ? '#e03131' : patience / maxPat < .6 ? '#fab005' : '#2f9e44'; }
+      if (patience <= 0) { busy = true; c.sfx('lose'); const f = c.stage.querySelector('#face'); if (f) f.textContent = '😤'; toast(`The customer left! The answer was ${fracHTML(order.num, order.den)}.`, 'bad', 2400); ci++; c.after(next, 1800); }
+    }, 250);
+    function finish() {
+      const avg = served ? totalStars / N : 0;
+      c.end({ win: served >= N / 2, title: served === N ? 'Five-star café!' : 'Shift over!', stars: avg >= 2.5 ? 3 : avg >= 1.6 ? 2 : served ? 1 : 0,
+        msg: `You served ${served} of ${N} happy customers.`, stats: [['Customers served', `${served}/${N}`], ['Perfect orders', perfect], ['Tips earned', coins + ' 🪙'], ['Customer stars', totalStars]],
+        achievements: [perfect === N ? '👨‍🍳 Master chef' : '', served === N ? '😋 No one left hungry' : '', coins >= 200 ? '💰 Big tipper magnet' : ''].filter(Boolean) });
+    }
+    next();
+  }
+});
+/* ===== 8. MATH BATTLE ARENA ===== */
+GAMES.push({
+  id: 'battle', emoji: '⚔️', name: 'Math Battle Arena', tag: 'Turn-based · Strategy', color: '#7950f2',
+  cardBg: 'linear-gradient(135deg,#2b1055,#9775fa)', bg: '#1a0f33',
+  desc: 'Combine magic number runes to hit the enemy\'s weak spot, block attacks, heal, and level up your hero to defeat the Number Dragon.',
+  goal: 'Win 4 battles in a row — including the boss!',
+  how: ['Each turn you get 6 magic runes with numbers.',
+    'Pick runes and combine them (the rule is shown). Match the enemy\'s 🎯 WEAK SPOT for a critical hit!',
+    '🛡️ Guard: match the 🔒 BLOCK CODE to block the whole attack and strike back.',
+    '💚 Heal costs 2 energy ⚡. ✨ Special costs 4 energy and hits 2× harder.',
+    'Exact matches give +1 energy. Read the enemy\'s next move before you act!',
+    'Win a battle to level up your hero.'],
+  controls: 'Tap runes to select them, then tap an action.',
+  skills: g => g <= 2 ? 'Adding 2–3 numbers' : g <= 4 ? 'Adding larger numbers' : g <= 6 ? 'Multiplication facts & factors' : g <= 8 ? 'Adding positive and negative integers' : 'Squares: a² + b²',
+  start(c) {
+    const g = c.grade;
+    const mode = g <= 4 ? 'sum' : g <= 6 ? 'prod' : g <= 8 ? 'int' : 'sq';
+    const RULE = { sum: 'Add the runes you pick (2 or 3 runes)', prod: 'Multiply exactly 2 runes', int: 'Add the runes you pick — watch the signs!', sq: 'Pick exactly 2 runes: square each, then add (a² + b²)' }[mode];
+    const runeVal = () => mode === 'sum' ? (g <= 2 ? rand(1, 9) : rand(3, 25)) : mode === 'prod' ? rand(2, 12) : mode === 'int' ? (rand(1, 15) * (Math.random() < .45 ? -1 : 1)) : rand(1, 10);
+    const combine = vs => mode === 'prod' ? vs.reduce((a, b) => a * b, 1) : mode === 'sq' ? vs.reduce((a, b) => a + b * b, 0) : vs.reduce((a, b) => a + b, 0);
+    const show = vs => vs.length ? (mode === 'prod' ? vs.join(' × ') : mode === 'sq' ? vs.map(v => v + '²').join(' + ') : vs.map((v, i) => i && v < 0 ? `(${v})` : v).join(' + ')).replace(/-/g, '−') + ' = ' + String(combine(vs)).replace('-', '−') : '';
+    const needCount = mode === 'prod' || mode === 'sq' ? [2, 2] : [2, 3];
+    const FOES = [{ n: 'Slime Knight', e: '🦠', hp: 50, atk: [5, 8] }, { n: 'Stone Golem', e: '🗿', hp: 70, atk: [6, 10] }, { n: 'Shadow Wolf', e: '🐺', hp: 85, atk: [8, 12] }, { n: 'Number Dragon', e: '🐉', hp: 150, atk: [10, 16], boss: 1 }];
+    const hero = { hp: 60, max: 60, en: 2, maxEn: 6, crit: 20, lvl: 1 };
+    let fi = 0, foe, hand, sel, weak, block, intent, turn, busy, crits = 0, blocks = 0, turns = 0, log = '';
+    function makeTargets() {
+      const pickSet = () => { const k = rand(needCount[0], needCount[1]); return shuffle(hand.map((_, i) => i)).slice(0, k).map(i => hand[i]); };
+      weak = combine(pickSet()); let guard = 0; do { block = combine(pickSet()); } while (block === weak && guard++ < 20);
+      intent = rand(foe.atk[0], foe.atk[1]) + (foe.boss && Math.random() < .3 ? 6 : 0);
+    }
+    function newFoe() { const f = FOES[fi]; foe = { ...f, hp: f.hp + (g >= 5 ? 10 : 0), max: f.hp + (g >= 5 ? 10 : 0) }; hand = Array.from({ length: 6 }, runeVal); sel = []; turn = 1; busy = false; makeTargets(); log = `A wild <b>${foe.n}</b> appears!`; render(); toast(`⚔️ Battle ${fi + 1}: ${foe.n}${foe.boss ? ' (BOSS!)' : ''}`, 'info'); }
+    function hud() { c.hud(`<span class="chip">⚔️ ${fi + 1}/4</span><span class="chip">🦸 Lv ${hero.lvl}</span>`); }
+    function render() {
+      const picked = sel.map(i => hand[i]);
+      c.stage.innerHTML = `<div class="ba"><div class="ba-arena" id="arena">
+        <div class="fighter"><div class="ba-nm">${playerName()} · Lv ${hero.lvl}</div><div class="bar hp"><span style="width:${hero.hp / hero.max * 100}%"></span></div><div style="font-size:.85rem">❤️ ${hero.hp}/${hero.max} · ⚡ ${hero.en}/${hero.maxEn}</div><div class="bar en"><span style="width:${hero.en / hero.maxEn * 100}%"></span></div><span class="av" id="heroAv">🦸</span></div>
+        <div class="ba-vs">VS</div>
+        <div class="fighter enemy"><div class="weak">🎯 Weak spot: ${String(weak).replace('-', '−')}</div><br><div class="intent">Next: ⚔️ ${intent} dmg · 🔒 Block code ${String(block).replace('-', '−')}</div><div class="ba-nm">${foe.n}</div><div class="bar hp"><span style="width:${Math.max(0, foe.hp) / foe.max * 100}%"></span></div><div style="font-size:.85rem">❤️ ${Math.max(0, foe.hp)}/${foe.max}</div><span class="av" id="foeAv">${foe.e}</span></div>
+      </div>
+      <div class="ba-rule">🔮 ${RULE}</div>
+      <div class="ba-hand">${hand.map((v, i) => `<button class="rune ${sel.includes(i) ? 'on' : ''}" data-r="${i}">${String(v).replace('-', '−')}</button>`).join('')}</div>
+      <div class="ba-combo">${picked.length ? '✨ ' + show(picked) : 'Pick runes…'}</div>
+      <div class="ba-acts">
+        <button class="btn red" data-a="strike">⚔️ Strike<small>match 🎯 for crit</small></button>
+        <button class="btn" data-a="guard">🛡️ Guard<small>match 🔒 to block</small></button>
+        <button class="btn go" data-a="heal" ${hero.en < 2 ? 'disabled' : ''}>💚 Heal<small>2⚡ · +20 ❤️</small></button>
+        <button class="btn yellow" data-a="special" ${hero.en < 4 ? 'disabled' : ''}>✨ Special<small>4⚡ · 2× damage</small></button>
+      </div><div class="ba-log">${log}</div></div>`;
+      hud();
+      c.stage.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { if (busy) return; const i = +b.dataset.r; if (sel.includes(i)) sel = sel.filter(x => x !== i); else { if (sel.length >= needCount[1]) sel.shift(); sel.push(i); } c.sfx('click'); render(); });
+      c.stage.querySelectorAll('[data-a]').forEach(b => b.onclick = () => act(b.dataset.a));
+    }
+    function fx(id, cls) { const el = c.stage.querySelector(id); if (el) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); } }
+    function pop(txt, color, right) { const a = c.stage.querySelector('#arena'); if (a) floatText(a, txt, color, right ? '72%' : '18%', '40%'); }
+    function useRunes() { hand = hand.map((v, i) => sel.includes(i) ? runeVal() : v); sel = []; }
+    function act(a) {
+      if (busy) return;
+      const vals = sel.map(i => hand[i]);
+      if ((a === 'strike' || a === 'guard' || a === 'special') && (vals.length < needCount[0])) { c.sfx('bad'); toast(`Pick ${needCount[0] === needCount[1] ? 'exactly ' + needCount[0] : needCount[0] + ' or ' + needCount[1]} runes first!`, 'bad'); return; }
+      const v = combine(vals); let guardF = 1; busy = true; turns++;
+      if (a === 'strike' || a === 'special') {
+        const exact = v === weak; let dmg = exact ? hero.crit + rand(0, 4) : 6; if (a === 'special') { dmg *= 2; hero.en -= 4; }
+        foe.hp -= dmg; fx('#heroAv', 'lunge'); fx('#foeAv', 'hurt'); pop('−' + dmg, exact ? '#ffd43b' : '#fff', true);
+        if (exact) { crits++; hero.en = Math.min(hero.maxEn, hero.en + 1); c.add(30); c.sfx('boom'); log = `💥 <b>CRITICAL!</b> ${show(vals)} hit the weak spot for ${dmg} damage!`; }
+        else { c.sfx('hit'); log = `${show(vals)} — not the weak spot (${String(weak).replace('-', '−')}). Only ${dmg} damage.`; }
+        useRunes();
+      } else if (a === 'guard') {
+        if (v === block) { guardF = 0; blocks++; foe.hp -= 8; hero.en = Math.min(hero.maxEn, hero.en + 1); c.add(25); c.sfx('good'); log = `🛡️ <b>PERFECT BLOCK!</b> ${show(vals)} matched the code. Counter-attack for 8!`; pop('−8', '#74c0fc', true); }
+        else { guardF = .6; c.sfx('click'); log = `🛡️ ${show(vals)} didn't match ${String(block).replace('-', '−')}. Partial guard.`; }
+        useRunes();
+      } else if (a === 'heal') { hero.en -= 2; const h = Math.min(20, hero.max - hero.hp); hero.hp += h; c.sfx('coin'); log = `💚 You healed ${h} HP.`; pop('+' + h, '#8ce99a', false); }
+      render(); busy = true;
+      if (foe.hp <= 0) return c.after(win, 700);
+      c.after(() => {
+        const dmg = Math.round(intent * guardF); hero.hp -= dmg; fx('#foeAv', 'lungeL'); if (dmg) { fx('#heroAv', 'hurt'); c.sfx('hit'); pop('−' + dmg, '#ff8787', false); }
+        log += ` &nbsp;→ ${foe.n} attacks: ${dmg ? dmg + ' damage!' : 'blocked!'}`;
+        if (hero.hp <= 0) { hero.hp = 0; render(); return c.after(() => finish(false), 800); }
+        hero.en = Math.min(hero.maxEn, hero.en + 1); turn++; makeTargets(); busy = false; render();
+      }, 900);
+    }
+    function win() {
+      c.add(100 + hero.hp); c.sfx('win'); confetti(15); fi++;
+      if (fi >= FOES.length) return finish(true);
+      const card = openModal(`<div class="intro-ic">🏅</div><h2 style="text-align:center">Victory! Level up!</h2><p style="text-align:center">Choose an upgrade for your hero:</p>
+        <div class="row" style="flex-direction:column"><button class="btn go" data-u="hp">❤️ +20 Max HP (and heal)</button><button class="btn" data-u="crit">💥 +6 Critical damage</button><button class="btn yellow" data-u="en">⚡ Start next battle with full energy</button></div>`);
+      card.querySelectorAll('[data-u]').forEach(b => b.onclick = () => {
+        const u = b.dataset.u; hero.lvl++; if (u === 'hp') { hero.max += 20; hero.hp = hero.max; } else hero.hp = Math.min(hero.max, hero.hp + 20);
+        if (u === 'crit') hero.crit += 6; hero.en = u === 'en' ? hero.maxEn : 2; closeModal(); newFoe();
+      });
+    }
+    function finish(w) {
+      c.end({ win: w, title: w ? 'Arena Champion!' : 'Defeated…', stars: w ? (hero.hp > hero.max / 2 ? 3 : 2) : (fi >= 2 ? 1 : 0),
+        msg: w ? 'You defeated the Number Dragon!' : `You beat ${fi} of 4 enemies. Match weak spots more often!`,
+        stats: [['Enemies defeated', `${fi}/4`], ['Critical hits', crits], ['Perfect blocks', blocks], ['Turns taken', turns]],
+        achievements: [crits >= 8 ? '🎯 Weak-spot hunter' : '', blocks >= 4 ? '🛡️ Iron wall' : '', w ? '🐉 Dragon slayer' : ''].filter(Boolean) });
+    }
+    newFoe();
+  }
+});
+/* ===== 9. MATH WORLD BUILDER ===== */
+GAMES.push({
+  id: 'world', emoji: '🏙️', name: 'Math World Builder', tag: 'Plan · Budget · Build', color: '#0ca678',
+  cardBg: 'linear-gradient(135deg,#087f5b,#96f2d7)', bg: '#e6fcf5',
+  desc: 'Plan your own city on a map. Buy houses, roads, schools and parks with a limited budget, complete city goals, and pass the money audit.',
+  goal: 'Grow your town through 3 stages and pass every City Council audit!',
+  how: ['Pick a building from the shop, then tap the map to place it. Buildings take up space (1×1, 2×1, 2×2).',
+    'Every building costs coins. Your budget is limited — plan before you build!',
+    'Houses 🏠 must touch a road 🛣️ or the people are unhappy 😟.',
+    'Complete the city goals on the right to finish each stage.',
+    'At the end of each stage the City Council asks you to calculate your spending. Use the receipt!',
+    '🚜 Bulldoze gives back half the price.'],
+  controls: 'Tap a shop item, then tap a map tile. Use 🚜 to remove buildings.',
+  skills: g => g <= 2 ? 'Adding & subtracting small amounts' : g <= 4 ? 'Adding money, multiplication' : g <= 6 ? 'Multi-digit addition, budgeting' : g <= 8 ? 'Large numbers, area & planning' : 'Budget optimization, large sums',
+  start(c) {
+    const g = c.grade, COLS = 10, ROWS = 7;
+    const M = g <= 2 ? 1 : g <= 4 ? 5 : g <= 6 ? 25 : g <= 8 ? 125 : 250;
+    const TY = {
+      house: { e: '🏠', n: 'House', w: 1, h: 1, cost: 4, pop: 4 }, road: { e: '🛣️', n: 'Road', w: 1, h: 1, cost: 1 },
+      shop: { e: '🏪', n: 'Shop', w: 1, h: 1, cost: 5, jobs: 3 }, park: { e: '🌳', n: 'Park', w: 2, h: 1, cost: 6, happy: 12 },
+      school: { e: '🏫', n: 'School', w: 2, h: 2, cost: 10, happy: 8 }, hospital: { e: '🏥', n: 'Hospital', w: 2, h: 2, cost: 12, happy: 8 }
+    };
+    Object.values(TY).forEach(t => t.price = t.cost * M * (g >= 7 ? 2 : 1) + (g >= 5 ? (t.cost % 3) * M : 0));
+    const STAGES = [
+      { name: 'Little Village', goals: [['house', 3], ['road', 4], ['shop', 1]], extra: 'roads', grant: 0 },
+      { name: 'Growing Town', goals: [['school', 1], ['park', 1], ['pop', 24]], extra: 'roads', grant: 0 },
+      { name: 'Happy City', goals: [['hospital', 1], ['happy', 80], ['save', 0]], extra: 'roads', grant: 0 }];
+    const need = st => st.goals.reduce((s, [k, n]) => s + (TY[k] ? TY[k].price * n : 0), 0);
+    STAGES[0].grant = need(STAGES[0]) + TY.road.price * 2 + TY.house.price;
+    STAGES[1].grant = need(STAGES[1]) + TY.house.price * 4 + TY.road.price * 4;
+    STAGES[2].grant = need(STAGES[2]) + TY.park.price * 2 + TY.road.price * 3;
+    STAGES[2].goals[2][1] = Math.round(STAGES[2].grant * .1 / M) * M || M;
+    const grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+    const items = []; let id = 0;
+    // scenery
+    const addFixed = (t, x, y) => { const it = { id: id++, t, x, y, w: 1, h: 1, fixed: 1 }; items.push(it); grid[y][x] = it; };
+    addFixed('lake', 8, 0); addFixed('lake', 9, 0); addFixed('lake', 9, 1); for (let i = 0; i < 4; i++) { let x, y; do { x = rand(0, COLS - 1); y = rand(0, ROWS - 1); } while (grid[y][x]); addFixed('tree', x, y); }
+    let si = 0, money, receipt, sel = 'house', audits = 0, auditFirst = 0, doneStage = false;
+    function startStage() { money = (money || 0) + STAGES[si].grant; receipt = []; doneStage = false; render(); toast(`🏗️ Stage ${si + 1}: ${STAGES[si].name} — City grant +${STAGES[si].grant.toLocaleString()} 🪙`, 'info', 2600); }
+    const count = t => items.filter(i => i.t === t).length;
+    const touchesRoad = it => { for (let y = it.y - 1; y <= it.y + it.h; y++) for (let x = it.x - 1; x <= it.x + it.w; x++) { if (x < 0 || y < 0 || x >= COLS || y >= ROWS) continue; const insideX = x >= it.x && x < it.x + it.w, insideY = y >= it.y && y < it.y + it.h; if (insideX && insideY) continue; if ((insideX || insideY) && grid[y][x] && grid[y][x].t === 'road') return true; } return false; };
+    const pop = () => items.filter(i => i.t === 'house').length * 4;
+    const happy = () => { let h = 40 + items.reduce((s, i) => s + (TY[i.t]?.happy || 0), 0) + count('shop') * 4; h -= items.filter(i => i.t === 'house' && !touchesRoad(i)).length * 8; return clamp(h, 0, 100); };
+    function goalState() {
+      return STAGES[si].goals.map(([k, n]) => {
+        if (k === 'pop') return [`👪 Population ≥ ${n}`, pop() >= n, `${pop()}/${n}`];
+        if (k === 'happy') return [`😊 Happiness ≥ ${n}%`, happy() >= n, `${happy()}%`];
+        if (k === 'save') return [`💰 Keep at least ${n.toLocaleString()} coins`, money >= n, money.toLocaleString()];
+        if (k === 'road') return [`🛣️ Build ${n} roads`, count('road') >= n, `${count('road')}/${n}`];
+        return [`${TY[k].e} Build ${n} ${TY[k].n.toLowerCase()}${n > 1 ? 's' : ''}`, count(k) >= n, `${count(k)}/${n}`];
+      }).concat(si === 0 ? [[`🏠 Every house touches a road`, items.filter(i => i.t === 'house').every(touchesRoad) && count('house') > 0, '']] : []);
+    }
+    function hud() { c.hud(`<span class="chip">🏙️ ${si + 1}/3</span><span class="chip">🪙 ${money.toLocaleString()}</span>`); }
+    function render() {
+      const gs = goalState();
+      c.stage.innerHTML = `<div class="wb"><div class="wb-main"><div class="wb-map" id="map">
+        ${Array.from({ length: ROWS * COLS }, (_, k) => { const x = k % COLS, y = Math.floor(k / COLS); return `<div class="wb-cell" data-x="${x}" data-y="${y}" style="left:${x * 10}%;top:${y / ROWS * 100}%;width:10%;height:${100 / ROWS}%"></div>`; }).join('')}
+        ${items.map(it => `<div class="wb-b ${it.t} ${it.t === 'house' && !touchesRoad(it) ? 'sad' : ''}" style="left:${it.x * 10}%;top:${it.y / ROWS * 100}%;width:${it.w * 10}%;height:${it.h / ROWS * 100}%">${it.t === 'lake' ? '' : it.t === 'tree' ? '🌲' : TY[it.t].e}</div>`).join('')}
+      </div>
+      <div class="wb-side">
+        <div class="wb-box"><div class="wb-money">🪙 ${money.toLocaleString()}</div><div style="font-size:.8rem;color:var(--muted)">Stage ${si + 1}: ${STAGES[si].name}</div>
+          <div style="margin-top:6px">👪 Population: <b>${pop()}</b></div><div>😊 Happiness: <b>${happy()}%</b></div><div class="wb-meter"><span style="width:${happy()}%"></span></div></div>
+        <div class="wb-pal">${Object.entries(TY).map(([k, t]) => `<button data-t="${k}" class="${sel === k ? 'on' : ''}"><span class="e">${t.e}</span>${t.n}<br>${t.price.toLocaleString()} 🪙<br><small>${t.w}×${t.h}</small></button>`).join('')}<button data-t="dozer" class="${sel === 'dozer' ? 'on' : ''}"><span class="e">🚜</span>Bulldoze<br><small>½ refund</small></button></div>
+        <div class="wb-box"><h4>🎯 City goals</h4><ul class="wb-mis">${gs.map(([t, ok, p]) => `<li>${ok ? '✅' : '⬜'} ${t} <b style="float:right">${p}</b></li>`).join('')}</ul></div>
+      </div></div></div>`;
+      hud();
+      c.stage.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { sel = b.dataset.t; c.sfx('click'); render(); });
+      const cells = c.stage.querySelectorAll('.wb-cell');
+      cells.forEach(cell => {
+        cell.onclick = () => tap(+cell.dataset.x, +cell.dataset.y);
+        cell.onmouseenter = () => preview(+cell.dataset.x, +cell.dataset.y);
+      });
+      c.stage.querySelector('#map').onmouseleave = () => cells.forEach(cl => cl.className = 'wb-cell');
+    }
+    function fits(t, x, y) { const ty = TY[t]; if (x + ty.w > COLS || y + ty.h > ROWS) return false; for (let j = y; j < y + ty.h; j++) for (let i = x; i < x + ty.w; i++) if (grid[j][i]) return false; return true; }
+    function preview(x, y) {
+      const cells = c.stage.querySelectorAll('.wb-cell'); cells.forEach(cl => cl.className = 'wb-cell'); if (sel === 'dozer') return;
+      const ty = TY[sel], ok = fits(sel, x, y) && money >= ty.price;
+      for (let j = y; j < Math.min(ROWS, y + ty.h); j++) for (let i = x; i < Math.min(COLS, x + ty.w); i++) cells[j * COLS + i].classList.add(ok ? 'pv-ok' : 'pv-bad');
+    }
+    function tap(x, y) {
+      if (doneStage) return;
+      if (sel === 'dozer') {
+        const it = grid[y][x]; if (!it) return; if (it.fixed) { toast('You cannot remove nature here! 🌲', 'bad'); return; }
+        const back = Math.floor(TY[it.t].price / 2); money += back; receipt.push([`🚜 Removed ${TY[it.t].n}`, -back]);
+        for (let j = it.y; j < it.y + it.h; j++) for (let i = it.x; i < it.x + it.w; i++) grid[j][i] = null; items.splice(items.indexOf(it), 1); c.sfx('hit'); toast(`🚜 Refund +${back.toLocaleString()}`, 'info'); render(); return;
+      }
+      const ty = TY[sel];
+      if (!fits(sel, x, y)) { c.sfx('bad'); toast(ty.w * ty.h === 1 ? 'That spot is already taken!' : `Not enough space! ${ty.n} needs ${ty.w}×${ty.h} empty tiles.`, 'bad'); return; }
+      if (money < ty.price) { c.sfx('bad'); toast(`💸 ${ty.n} costs ${ty.price.toLocaleString()} but you only have ${money.toLocaleString()}.`, 'bad', 2400); return; }
+      money -= ty.price; receipt.push([`${ty.e} ${ty.n}`, ty.price]);
+      const it = { id: id++, t: sel, x, y, w: ty.w, h: ty.h }; items.push(it);
+      for (let j = y; j < y + ty.h; j++) for (let i = x; i < x + ty.w; i++) grid[j][i] = it;
+      c.sfx('place'); c.add(5); render(); check();
+    }
+    function check() {
+      const gs = goalState(); if (!gs.every(g2 => g2[1])) return;
+      doneStage = true; c.sfx('win');
+      const spent = receipt.reduce((s, [, v]) => s + v, 0);
+      const lines = {}; receipt.forEach(([n, v]) => { const k = n + '|' + v; lines[k] = (lines[k] || 0) + 1; });
+      const rec = Object.entries(lines).map(([k, q]) => { const [n, v] = k.split('|'); return `<tr><td>${n}</td><td>${q} × ${(+v).toLocaleString()}</td></tr>`; }).join('');
+      audits++;
+      c.after(() => ask({ icon: '🏛️', title: 'City Council Audit', body: `Stage complete! Use the receipt to calculate how many coins you <b>spent in total</b> this stage${receipt.some(r => r[1] < 0) ? ' (refunds are negative)' : ''}.<table style="margin:8px auto;text-align:left;font-size:.95rem">${rec}</table>`,
+        p: { html: 'Total spent = ?', a: spent }, cancel: false,
+        onRight: tries => { if (!tries) auditFirst++; const b = tries ? 40 : 100; c.add(b); toast(`✅ Audit passed! +${b}`, 'good'); si++; if (si >= STAGES.length) finish(); else startStage(); },
+        onWrong: () => c.add(-5) }), 600);
+    }
+    function finish() {
+      c.end({ win: true, title: 'Mayor of the Year!', stars: auditFirst === 3 ? 3 : auditFirst >= 2 ? 2 : 1, msg: `Your city has ${pop()} people and is ${happy()}% happy.`,
+        stats: [['Stages complete', '3/3'], ['Audits passed first try', auditFirst + '/3'], ['Population', pop()], ['Coins left', money.toLocaleString()]],
+        achievements: [auditFirst === 3 ? '🧮 Perfect accountant' : '', happy() >= 95 ? '😊 Happiest city' : '', pop() >= 40 ? '🏘️ Big city' : ''].filter(Boolean) });
+    }
+    startStage();
+  }
+});
+/* ===== 10. GRAVITY MATH ADVENTURE ===== */
+GAMES.push({
+  id: 'gravity', emoji: '🪐', name: 'Gravity Math Adventure', tag: 'Platformer · Physics', color: '#4263eb',
+  cardBg: 'linear-gradient(135deg,#1c2a7a,#748ffc)', bg: '#0b1030',
+  desc: 'Run and jump through space stations. Solve terminal puzzles to build bridges, open force-field doors, and flip gravity upside down!',
+  goal: 'Reach the 🚩 flag in all 3 space stations!',
+  how: ['Move with ⬅️ ➡️ and jump with ⬆️ / Space (or the on-screen buttons).',
+    'Walk into a 💻 terminal to get a math puzzle.',
+    '🟦 Blue terminals build bridges. 🟥 Red terminals open doors. 🟪 Purple terminals FLIP GRAVITY!',
+    'Avoid the spikes ▲. If you get hurt you return to the last checkpoint 🏳️.',
+    'Collect ⭐ stars for bonus points.'],
+  controls: 'Keyboard: arrows / WASD + Space. Phone: ◀ ▶ and ⤒ buttons.',
+  skills: g => g <= 2 ? 'Addition & subtraction' : g <= 4 ? 'Multiplication & division' : g <= 6 ? 'Order of operations & percents' : g <= 8 ? 'Integers & equations' : 'Powers, roots & functions',
+  start(c) {
+    const T = 30, W = 960, H = 540, g = c.grade;
+    const LV = [
+      { name: 'Station Alpha', term: { a: 'bridge', b: 'door' }, map: [
+        '################################',
+        '#.........................B....#',
+        '#.........................B....#',
+        '#.........................B....#',
+        '#.........................B....#',
+        '#.........................B....#',
+        '#.........................B....#',
+        '#.........................B....#',
+        '#.........................B....#',
+        '#.........................B....#',
+        '#.............o...........B....#',
+        '#.........................B....#',
+        '#......o.........o........B....#',
+        '#.........................B..o.#',
+        '#.P....a...........C...b..B..F.#',
+        '##########AAAAAAAA##############',
+        '##########^^^^^^^^##############',
+        '################################'] },
+      { name: 'Station Beta', term: { a: 'gravity', b: 'gravity' }, map: [
+        '################################',
+        '#.........C...^^.......o..b....#',
+        '#..............................#',
+        '#..............................#',
+        '#..............................#',
+        '#..............o...............#',
+        '#..............................#',
+        '#..............................#',
+        '#..............................#',
+        '#..............................#',
+        '#..............................#',
+        '#..............................#',
+        '#..............................#',
+        '#..o...........................#',
+        '#.P...a......................F.#',
+        '#########^^^^^^^^^^^^^^#########',
+        '################################',
+        '################################'] },
+      { name: 'Station Gamma', term: { a: 'door', b: 'bridge' }, moving: [{ x: 8, y: 13, w: 3, x0: 8, x1: 16, sp: 55 }], map: [
+        '################################',
+        '#..............................#',
+        '#..............................#',
+        '#..............................#',
+        '#..............................#',
+        '#..............................#',
+        '#.......................A.o....#',
+        '#.......................A....F.#',
+        '#.......................A...####',
+        '#.......................A......#',
+        '#.......................A......#',
+        '#............o..........A.BB...#',
+        '#.......................A......#',
+        '#.......................A....BB#',
+        '#.P...o.............C.a.A.b....#',
+        '#######............#############',
+        '#######^^^^^^^^^^^^#############',
+        '################################'] }];
+    c.stage.innerHTML = `<div class="gv"><div class="rotate-tip">📱↻ Tip: turn your phone sideways for a bigger screen!</div><canvas width="${W}" height="${H}" id="gcv"></canvas>
+      <div class="touchpad auto"><div class="grp"><button data-hold="L">◀</button><button data-hold="R">▶</button></div><div class="grp"><button data-hold="J">⤒</button></div></div></div>`;
+    const cv = c.stage.querySelector('#gcv'), x = cv.getContext('2d');
+    const touch = c.holdButtons(c.stage);
+    const keys = {};
+    c.on(window, 'keydown', e => { if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault(); keys[e.key.toLowerCase()] = true; });
+    c.on(window, 'keyup', e => keys[e.key.toLowerCase()] = false);
+    let li = 0, map, terms, stars, moving, P, cp, grav, solved, unlocked, touchingTerm, deaths = 0, starCount = 0, solvedCount = 0, time = 0, stars2 = [];
+    const PW = 20, PH = 26, GRAV = 1700, JUMP = 600, SPD = 210;
+    function load() {
+      const L = LV[li]; map = L.map.map(r => r.split('')); terms = []; stars = []; solved = {}; unlocked = {};
+      moving = (L.moving || []).map(m => ({ ...m, px: m.x * T, py: m.y * T, dir: 1 }));
+      map.forEach((row, y) => row.forEach((ch, xx) => {
+        if (ch === 'P') { cp = { x: xx * T + 5, y: y * T + 2, grav: 1 }; row[xx] = '.'; }
+        if ('ab'.includes(ch)) { terms.push({ k: ch, x: xx, y, type: L.term[ch] }); row[xx] = '.'; }
+        if (ch === 'o') { stars.push({ x: xx, y, got: false }); row[xx] = '.'; }
+      }));
+      grav = 1; respawn(); toast(`🪐 ${L.name}`, 'info');
+      stars2 = Array.from({ length: 60 }, () => [Math.random() * W, Math.random() * H, Math.random() * 1.5 + .3]);
+    }
+    function respawn() { P = { x: cp.x, y: cp.y, vx: 0, vy: 0, ground: false, face: 1 }; grav = cp.grav; touchingTerm = null; }
+    const termFor = up => terms.find(t => t.k === up.toLowerCase());
+    function solid(tx, ty) {
+      if (tx < 0 || ty < 0 || tx >= 32 || ty >= 18) return true;
+      const ch = map[ty][tx];
+      if (ch === '#') return true;
+      if (ch === 'A' || ch === 'B') { const t = termFor(ch); if (!t) return false; return t.type === 'bridge' ? !!solved[t.k] : !solved[t.k]; }
+      return false;
+    }
+    const tileAt = (px, py) => { const tx = Math.floor(px / T), ty = Math.floor(py / T); return (tx < 0 || ty < 0 || tx >= 32 || ty >= 18) ? '#' : map[ty][tx]; };
+    function moveAxis(dx, dy) {
+      P.x += dx; P.y += dy;
+      const x0 = Math.floor(P.x / T), x1 = Math.floor((P.x + PW - 1) / T), y0 = Math.floor(P.y / T), y1 = Math.floor((P.y + PH - 1) / T);
+      for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) if (solid(tx, ty)) {
+        if (dx > 0) P.x = tx * T - PW; else if (dx < 0) P.x = (tx + 1) * T;
+        if (dy > 0) { P.y = ty * T - PH; if (grav > 0) P.ground = true; P.vy = 0; } else if (dy < 0) { P.y = (ty + 1) * T; if (grav < 0) P.ground = true; P.vy = 0; }
+        if (dx) P.vx = 0; return;
+      }
+    }
+    function die() { deaths++; c.sfx('hit'); c.add(-10); toast('💥 Ouch! Back to the checkpoint.', 'bad', 1100); respawn(); }
+    function openTerm(t) {
+      const L = LV[li];
+      const info = { bridge: ['🟦', 'Bridge builder', 'Solve to build a bridge of light!'], door: ['🟥', 'Force-field door', 'Solve to switch off the force field!'], gravity: ['🟪', 'Gravity control', 'Solve to FLIP GRAVITY!'] }[t.type];
+      ask({ icon: '💻' + info[0], title: info[1], body: info[2], p: MathGen.problem(g), cancelText: 'Walk away',
+        onRight: tries => { solved[t.k] = true; solvedCount++; c.add(tries ? 15 : 30); c.sfx('whoosh');
+          if (t.type === 'gravity') { unlocked[t.k] = true; flip(); toast('🙃 Gravity flipped!', 'good'); } else toast(t.type === 'bridge' ? '🌉 Bridge activated!' : '🔓 Door opened!', 'good'); },
+        onWrong: () => c.add(-3) });
+    }
+    function flip() { grav *= -1; P.vy = 0; P.ground = false; }
+    c.loop(dt => {
+      time += dt;
+      const left = keys.arrowleft || keys.a || touch.L, right = keys.arrowright || keys.d || touch.R, jump = keys.arrowup || keys.w || keys[' '] || touch.J;
+      const target = (right ? 1 : 0) - (left ? 1 : 0); if (target) P.face = target;
+      P.vx += (target * SPD - P.vx) * Math.min(1, dt * (P.ground ? 14 : 7));
+      if (jump && P.ground) { P.vy = -JUMP * grav; P.ground = false; c.sfx('jump'); }
+      P.vy += GRAV * grav * dt; P.vy = clamp(P.vy, -900, 900);
+      // moving platforms
+      let carry = 0;
+      moving.forEach(m => { const old = m.px; m.px += m.dir * m.sp * dt; if (m.px > m.x1 * T) { m.px = m.x1 * T; m.dir = -1; } if (m.px < m.x0 * T) { m.px = m.x0 * T; m.dir = 1; } m.dx = m.px - old; });
+      const prevFeet = P.y + PH; P.ground = false;
+      moveAxis(P.vx * dt, 0); moveAxis(0, P.vy * dt);
+      moving.forEach(m => {
+        const feet = P.y + PH; const over = P.x + PW > m.px && P.x < m.px + m.w * T;
+        if (grav > 0 && over && P.vy >= 0 && feet >= m.py && prevFeet <= m.py + 4 + Math.abs(m.dx)) { P.y = m.py - PH; P.vy = 0; P.ground = true; carry = m.dx; }
+      });
+      if (carry) moveAxis(carry, 0);
+      // hazards
+      const pts = [[P.x + 3, P.y + 3], [P.x + PW - 3, P.y + 3], [P.x + 3, P.y + PH - 3], [P.x + PW - 3, P.y + PH - 3]];
+      if (pts.some(([a, b]) => tileAt(a, b) === '^')) return die();
+      if (P.y > H + 40 || P.y < -60) return die();
+      // checkpoints & flag & stars
+      let hitF = false;
+      for (let ty = Math.floor(P.y / T); ty <= Math.floor((P.y + PH - 1) / T); ty++) for (let tx = Math.floor(P.x / T); tx <= Math.floor((P.x + PW - 1) / T); tx++) {
+        const ch = map[ty] && map[ty][tx];
+        if (ch === 'F') hitF = true;
+        if (ch === 'C' && (cp.tx !== tx || cp.grav !== grav)) { cp = { x: tx * T + 5, y: ty * T + 2, grav, tx }; c.sfx('coin'); toast('🏳️ Checkpoint saved!', 'info', 1000); }
+      }
+      if (hitF) return levelDone();
+      stars.forEach(s => { if (!s.got && Math.abs(s.x * T + 15 - (P.x + PW / 2)) < 22 && Math.abs(s.y * T + 15 - (P.y + PH / 2)) < 22) { s.got = true; starCount++; c.add(15); c.sfx('coin'); } });
+      // terminals
+      const t = terms.find(t => Math.abs(t.x * T + 15 - (P.x + PW / 2)) < 22 && Math.abs(t.y * T + 15 - (P.y + PH / 2)) < 24);
+      if (t && t !== touchingTerm) {
+        touchingTerm = t;
+        if (!solved[t.k]) openTerm(t);
+        else if (t.type === 'gravity' && unlocked[t.k]) { flip(); c.sfx('whoosh'); toast('🙃 Gravity flipped!', 'info', 900); }
+      }
+      if (!t) touchingTerm = null;
+      draw();
+    });
+    function levelDone() {
+      const bonus = 150 + Math.max(0, 60 - deaths * 10); c.add(bonus); c.sfx('win'); confetti(20); li++;
+      if (li >= LV.length) return finish();
+      const card = openModal(`<div class="intro-ic">🚩</div><h2 style="text-align:center">Station cleared!</h2><p style="text-align:center">+${bonus} points. Next: <b>${LV[li].name}</b>${li === 1 ? '<br>🟪 Watch out — gravity terminals ahead!' : '<br>🛸 Ride the moving platform!'}</p><div class="row"><button class="btn go" id="nx">🚀 Launch</button></div>`);
+      card.querySelector('#nx').onclick = () => { closeModal(); load(); };
+    }
+    function finish() {
+      c.end({ win: true, title: 'Space Hero!', stars: deaths <= 2 ? 3 : deaths <= 6 ? 2 : 1, msg: `You cleared all 3 stations in ${Math.round(time)} seconds.`,
+        stats: [['Stations cleared', '3/3'], ['Terminals solved', solvedCount], ['Stars collected', `${starCount}/${LV.reduce((s, l) => s + l.map.join('').split('o').length - 1, 0)}`], ['Falls & hits', deaths]],
+        achievements: [deaths === 0 ? '🛡️ Untouchable' : '', starCount >= 9 ? '⭐ All stars' : '', '🙃 Gravity master'] });
+    }
+    function draw() {
+      const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0b1030'); bg.addColorStop(1, '#2b1a5a'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#fff'; stars2.forEach(([a, b, r]) => { x.globalAlpha = .4 + Math.sin(time * 2 + a) * .3; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }); x.globalAlpha = 1;
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      for (let y = 0; y < 18; y++) for (let xx = 0; xx < 32; xx++) {
+        const ch = map[y][xx], px = xx * T, py = y * T;
+        if (ch === '#') { x.fillStyle = '#3b4a8c'; x.fillRect(px, py, T, T); x.fillStyle = '#5c6fd1'; x.fillRect(px, py, T, 4); x.strokeStyle = '#26306055'; x.strokeRect(px + .5, py + .5, T - 1, T - 1); }
+        else if (ch === '^') { x.fillStyle = '#ff6b6b'; const up = !(y > 0 && map[y - 1][xx] === '#') ; x.beginPath(); for (let k = 0; k < 3; k++) { if (up) { x.moveTo(px + k * 10, py + T); x.lineTo(px + k * 10 + 5, py + 6); x.lineTo(px + k * 10 + 10, py + T); } else { x.moveTo(px + k * 10, py); x.lineTo(px + k * 10 + 5, py + T - 6); x.lineTo(px + k * 10 + 10, py); } } x.fill(); }
+        else if (ch === 'A' || ch === 'B') {
+          const t = termFor(ch), on = solid(xx, y);
+          if (t.type === 'bridge') { if (on) { x.fillStyle = '#4dabf7'; x.fillRect(px, py, T, T); x.fillStyle = '#a5d8ff'; x.fillRect(px, py, T, 5); } else { x.strokeStyle = '#4dabf788'; x.setLineDash([4, 4]); x.strokeRect(px + 2, py + 2, T - 4, T - 4); x.setLineDash([]); } }
+          else if (on) { x.fillStyle = `rgba(255,70,90,${.55 + Math.sin(time * 8) * .15})`; x.fillRect(px + 6, py, T - 12, T); x.fillStyle = '#ffc9c9'; x.fillRect(px + 13, py, 4, T); }
+        }
+        else if (ch === 'C') { const act = cp.tx === xx; x.fillStyle = '#ced4da'; x.fillRect(px + 13, py + (grav < 0 && act ? 0 : 2), 3, T - 2); x.font = '20px serif'; x.fillText(act ? '🏁' : '🏳️', px + 20, py + 10); }
+        else if (ch === 'F') { x.font = '30px serif'; x.fillText('🚩', px + 15, py + 14); }
+      }
+      moving.forEach(m => { x.fillStyle = '#ffd43b'; x.fillRect(m.px, m.py, m.w * T, 12); x.fillStyle = '#f08c00'; for (let i = 0; i < m.w * 3; i++) x.fillRect(m.px + i * 10 + 2, m.py + 3, 5, 6); });
+      stars.forEach(s => { if (!s.got) { x.font = '22px serif'; x.fillText('⭐', s.x * T + 15, s.y * T + 15 + Math.sin(time * 3 + s.x) * 3); } });
+      terms.forEach(t => { const col = { bridge: '#4dabf7', door: '#ff6b6b', gravity: '#b197fc' }[t.type]; x.fillStyle = col + (solved[t.k] ? '' : '55'); x.beginPath(); x.arc(t.x * T + 15, t.y * T + 15, 17 + (solved[t.k] ? 0 : Math.sin(time * 5) * 2), 0, 7); x.fill(); x.font = '22px serif'; x.fillText(solved[t.k] ? '✅' : '💻', t.x * T + 15, t.y * T + 16); });
+      // player
+      x.save(); x.translate(P.x + PW / 2, P.y + PH / 2); if (grav < 0) x.scale(1, -1); x.scale(P.face, 1);
+      x.fillStyle = '#f1f3f5'; x.beginPath(); x.roundRect(-PW / 2, -PH / 2 + 6, PW, PH - 6, 6); x.fill();
+      x.fillStyle = '#ffffff'; x.beginPath(); x.arc(0, -PH / 2 + 7, 10, 0, 7); x.fill();
+      x.fillStyle = '#4dabf7'; x.beginPath(); x.roundRect(-2, -PH / 2 + 2, 11, 9, 4); x.fill();
+      x.fillStyle = '#e03131'; x.fillRect(-PW / 2 - 4, -2, 5, 12);
+      x.fillStyle = '#495057'; x.fillRect(-7, PH / 2 - 4, 6, 4); x.fillRect(2, PH / 2 - 4, 6, 4);
+      x.restore();
+      x.fillStyle = '#000a'; x.beginPath(); x.roundRect(8, 8, 300, 32, 10); x.fill(); x.fillStyle = '#fff'; x.font = 'bold 16px sans-serif'; x.textAlign = 'left';
+      x.fillText(`🪐 ${LV[li].name}  ·  ⭐ ${starCount}  ·  ${grav < 0 ? '🙃 Upside-down' : '⬇️ Normal'}`, 18, 25);
+    }
+    c.hud('');
+    load(); draw();
+  }
+});
+if ('ontouchstart' in window || navigator.maxTouchPoints > 0) document.body.classList.add('touch');
+/* ===== BOOT ===== */
+renderHub(); syncMute();
+document.addEventListener('visibilitychange', () => { if (document.hidden && App.ctx && !App.modalOpen && !App.ctx.over && App.game) { const card = openModal(introHTML(App.game, true)); card.querySelector('#startBtn').onclick = () => closeModal(); } });
 </script>
 </body>
 </html>
