@@ -1,4 +1,3 @@
-const resultsEndpoint = "https://script.google.com/macros/s/AKfycbzt-cYXLZXT58w4WRrmtx7Ffca5sC1oBm2AXTsBTcQiLJrHXeT9Ux0mpAIXzj7XipEdcg/exec";
 const practiceMode = new URLSearchParams(location.search).get("practice") === "1";
 const gameKey = location.pathname.split("/").pop().split(".")[0];
 const session = practiceMode ? null : JSON.parse(sessionStorage.getItem("classroom.players") || "null");

@@ -11,8 +11,52 @@ function reply(obj) {
 }
 
 // Open the /exec link in a browser: {"ok":true,...} means the web app is reachable.
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.view === "gradeTotals") {
+    try {
+      const book = SpreadsheetApp.openById(SHEET_ID);
+      const sheet = book.getSheetByName(COLLECTION_TAB);
+      const rows = sheet ? sheet.getRange(2, 2, 10, COLLECTION_IDS.length).getValues() :
+        Array.from({length: 10}, () => COLLECTION_IDS.map(() => 0));
+      if (rows.some(row => row.some(n => !Number.isSafeInteger(n) || n < 0))) throw Error("Grade totals are unavailable");
+      return reply({games: COLLECTION_IDS, rows});
+    } catch (err) { return reply({error: String(err.message || err)}); }
+  }
   return reply({ok: true, sheet: TAB});
+}
+
+const COLLECTION_TAB = "Math Collection – Grade Totals";
+const ROUND_TAB = "Math Collection Rounds";
+const COLLECTION_GAMES = {
+  escape:"Math Escape Room", tower:"Math Tower Defense", detective:"Math Detective",
+  factory:"Number Factory", bridge:"Bridge Builder", racing:"Math Racing", cafe:"Fraction Café",
+  battle:"Math Battle Arena", world:"Math World Builder", gravity:"Gravity Math Adventure"
+};
+const COLLECTION_IDS = Object.keys(COLLECTION_GAMES);
+
+// Caller holds the script lock. Each anonymous round is appended once; sheet formulas sum it.
+function saveCollectionRound(book, r) {
+  const rounds = book.getSheetByName(ROUND_TAB) || book.insertSheet(ROUND_TAB);
+  if (!rounds.getLastRow()) rounds.appendRow(["Round ID", "Grade", "Game", "Points"]);
+  const totals = book.getSheetByName(COLLECTION_TAB) || book.insertSheet(COLLECTION_TAB);
+  if (!totals.getLastRow()) {
+    const table = [["Grade", ...Object.values(COLLECTION_GAMES), "Total points"]];
+    for (let grade = 1; grade <= 10; grade++) {
+      const row = grade + 1;
+      const cells = COLLECTION_IDS.map(id =>
+        `=SUMIFS('${ROUND_TAB}'!D:D,'${ROUND_TAB}'!B:B,$A${row},'${ROUND_TAB}'!C:C,"${id}")`);
+      table.push([grade, ...cells, `=SUM(B${row}:K${row})`]);
+    }
+    totals.getRange(1, 1, table.length, table[0].length).setValues(table);
+    totals.setFrozenRows(1);
+    totals.setFrozenColumns(1);
+  }
+  const last = rounds.getLastRow();
+  const key = "round-" + r.id;
+  const found = last > 1 && rounds.getRange(2,1,last-1,1).createTextFinder(key).matchEntireCell(true).findNext();
+  if (!found) rounds.appendRow([key, r.grade, r.game, r.points]);
+  SpreadsheetApp.flush();
+  return reply({saved:r.id});
 }
 
 function doPost(e) {
@@ -24,15 +68,23 @@ function doPost(e) {
   }
   const validText = v => typeof v === "string" && v.trim().length > 0 && v.length <= 80;
   if (!/^[a-f0-9]{32}$/.test(r.id)) return reply({error: "Bad attempt ID"});
-  if (!Object.prototype.hasOwnProperty.call(GAMES, r.game)) return reply({error: "Unknown game: " + r.game});
-  if (!validText(r.name) || !validText(r.section)) return reply({error: "Name or section is missing"});
-  if (!Number.isSafeInteger(r.score) || !Number.isSafeInteger(r.total) || r.total < 1 || r.score < 0 || r.score > r.total) {
-    return reply({error: "Score is not valid"});
+  const collection = r.kind === "collection";
+  if (collection) {
+    if (!Object.prototype.hasOwnProperty.call(COLLECTION_GAMES, r.game) ||
+        !Number.isInteger(r.grade) || r.grade < 1 || r.grade > 10 ||
+        !Number.isSafeInteger(r.points) || r.points < 0) return reply({error:"Invalid collection round"});
+  } else {
+    if (!Object.prototype.hasOwnProperty.call(GAMES, r.game)) return reply({error: "Unknown game: " + r.game});
+    if (!validText(r.name) || !validText(r.section)) return reply({error: "Name or section is missing"});
+    if (!Number.isSafeInteger(r.score) || !Number.isSafeInteger(r.total) || r.total < 1 || r.score < 0 || r.score > r.total) {
+      return reply({error: "Score is not valid"});
+    }
   }
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(20000);
     const book = SpreadsheetApp.openById(SHEET_ID);
+    if (collection) return saveCollectionRound(book, r);
     const sheet = book.getSheetByName(TAB) || book.insertSheet(TAB);
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(HEADERS);
