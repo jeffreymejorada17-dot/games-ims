@@ -94,7 +94,7 @@
   .burst{position:fixed;pointer-events:none;font-size:26px;animation:fly 1s ease-out forwards;z-index:9}
   @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
 </style>
-<link rel="stylesheet" href="classroom.css">
+<link rel="stylesheet" href="classroom.css?v=20261212">
 </head>
 <body>
 <header>
@@ -159,7 +159,7 @@
 </main>
 <footer>Based on the reviewer “Great Scientists and Their Inventions” · Games IMs</footer>
 
-<script src="classroom.js"></script>
+<script src="classroom.js?v=20261212"></script>
 <script>
 const BANK = [];
 const P = {
@@ -827,7 +827,8 @@ function finish() {
   $("rTitle").textContent = st === 3 ? "Exam-ready! 🎉" : st === 2 ? "Great job! 👏" : st === 1 ? "Getting there! 💪" : "Review and try again! 📚";
   $("rMsg").textContent = `${retakeMode ? "Retake of mistakes" : level.name + " · " + cover.name} · ${Math.round(r * 100)}% · best streak: ${best}`;
   $("savedResult").replaceChildren();
-  if (!retakeMode && typeof recordResult === "function" && typeof players !== "undefined") recordResult($("savedResult"), players[0], pts, total);
+  if (retakeMode) { const p = document.createElement("p"); p.textContent = "Retake of mistakes: this round is for review only and is NOT saved."; $("savedResult").append(p); }
+  else if (typeof recordResult === "function" && typeof players !== "undefined") recordResult($("savedResult"), players[0], pts, total);
   // breakdown by topic
   const by = {};
   log.forEach(l => { const k = GROUP(l.q); by[k] = by[k] || [0, 0]; by[k][1]++; if (l.ok) by[k][0]++; });

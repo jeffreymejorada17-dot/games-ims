@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PBXLT839"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games IMs | Learn and Play</title>
+<link rel="stylesheet" href="classroom.css?v=20261212">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6ff;
+    color: #24304a;
+}
+
+header {
+    background: #3155c9;
+    color: white;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #3155c9, #7798ff);
+    color: white;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero button {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 25px;
+    background: #ffcf4a;
+    color: #24304a;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.games {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+.games h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.games > p {
+    color: #68748a;
+    margin-bottom: 35px;
+}
+
+.game-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.game-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-7px);
+}
+
+.game-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.game-card h3 {
+    margin-bottom: 12px;
+}
+
+.game-card p {
+    color: #68748a;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.game-card button {
+    background: #3155c9;
+    color: white;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+footer {
+    background: #24304a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 Games IMs</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#games">Games</a>
+        <a href="practice.html">Practice</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h2>Learn, Play, and Explore!</h2>
+    <p>
+        Welcome to Games IMs! 
+        Discover interactive educational games
+        that make learning fun and exciting.
+    </p>
+    <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+        Explore Games
+    </button>
+</section>
+
+<section class="games" id="games">
+    <h2>Explore Our Games</h2>
+    <p>Choose a game and enjoy learning through play!</p>
+
+    <div class="game-container">
+
+   
+<div class="game-card">
+    <div class="game-icon">🎯</div>
+    <h3>Pinball Challenge</h3>
+    <p>Drop the ball, watch it bounce, and solve the multiplication problem where it lands!</p>
+    <button data-game="pinball">
+        Play Game
+    </button>
+</div>
+
+
+        <div class="game-card">
+            <div class="game-icon">🔢</div>
+            <h3>Math Challenge</h3>
+            <p>Choose a subject and test your skills in number sense, operations, and algebra!</p>
+            <button data-game="math">
+                Play Game
+            </button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🔬</div>
+            <h3>Science Challenge</h3>
+            <p>300 reviewer items on Chapters 4 and 5 with Easy, Average and Difficult levels and a rationale for every choice.</p>
+            <button data-game="science">
+                Play Game
+            </button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🧑‍🔬</div>
+            <h3>Inventors Challenge</h3>
+            <p>Match great scientists with their inventions and discoveries, from Tesla's AC motor to Ada Lovelace's first algorithm.</p>
+            <button data-game="inventors">
+                Play Game
+            </button>
+        </div>
+
+    </div>
+    <form id="entry" class="lesson-card" hidden autocomplete="off">
+        <h2>Who’s playing?</h2>
+        <p id="selectedGame"></p>
+        <label id="modeLabel">Players
+            <select id="players"><option value="one">One player</option><option value="two">Take turns · Grades 2 and 3</option></select>
+        </label>
+        <p id="firstGrade" hidden>Grade 2 player</p>
+        <label>Your name <input id="student" required maxlength="80" pattern=".*\S.*"></label>
+        <label>Your section <input id="sectionName" required maxlength="80" pattern=".*\S.*"></label>
+        <fieldset id="partner" hidden disabled><legend>Grade 3 player</legend>
+            <label>Your name <input id="second" required maxlength="80" pattern=".*\S.*"></label>
+            <label>Your section <input id="secondSection" required maxlength="80" pattern=".*\S.*"></label>
+        </fieldset>
+        <button class="lesson-action" id="launch">Start game</button>
+        <button type="button" id="cancelEntry">Choose another game</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Games IMs | Interactive Learning Materials</p>
+    <p>Learn Through Play. Explore Through Discovery.</p>
+</footer>
+
+<script>
+const byId = id => document.getElementById(id);
+const gameNames = {math: "Math Challenge", pinball: "Pinball Challenge", science: "Science Challenge", inventors: "Inventors Challenge"};
+let selected;
+function updatePlayers() {
+    const pair = selected === "pinball" && byId("players").value === "two";
+    byId("partner").disabled = byId("partner").hidden = !pair;
+    byId("firstGrade").hidden = !pair;
+}
+function chooseGame(game) {
+    selected = game;
+    byId("selectedGame").textContent = gameNames[game];
+    byId("launch").textContent = "Start " + gameNames[game];
+    byId("modeLabel").hidden = game !== "pinball";
+    updatePlayers();
+    byId("entry").hidden = false;
+    byId("entry").scrollIntoView({block:"center"});
+    byId("student").focus({preventScroll:true});
+}
+document.querySelectorAll("[data-game]").forEach(button => button.onclick = () => chooseGame(button.dataset.game));
+byId("players").onchange = updatePlayers;
+byId("cancelEntry").onclick = () => {
+    byId("entry").hidden = true;
+    document.querySelector('[data-game="' + selected + '"]').focus();
+};
+byId("entry").onsubmit = event => {
+    event.preventDefault();
+    const player = (name, section) => ({name: byId(name).value.trim(), section: byId(section).value.trim()});
+    const roster = [player("student", "sectionName")];
+    if (!byId("partner").disabled) roster.push(player("second", "secondSection"));
+    sessionStorage.setItem("classroom.players", JSON.stringify({game:selected, roster}));
+    location.assign(selected + ".html");
+};
+window.addEventListener("pageshow", () => {
+    sessionStorage.removeItem("classroom.players");
+    byId("entry").reset();
+    byId("entry").hidden = true;
+    const game = new URLSearchParams(location.search).get("game");
+    if (Object.hasOwn(gameNames, game)) chooseGame(game);
+});
+</script>
+</body>
+</html>
