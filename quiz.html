@@ -421,9 +421,18 @@ async function cloud(action, data = {}, teacher = false, apiId = currentApi()) {
   if (j.error) throw Error(j.error);
   return j;
 }
+// Course quizzes ship with the site. Keep teacher-specific links and editors separate.
+const courseId = 'tged-09-mmw';
+async function courseQuiz() {
+  const response = await fetch('quizzes.json');
+  if (!response.ok) throw Error('Could not load the course quiz.');
+  const q = (await response.json()).quizzes.find(q => q.id === courseId && q.published);
+  if (!q) throw Error('The course quiz is unavailable.');
+  return q;
+}
 const DB = {
   async quizzes(all = false) { if (!currentApi()) return []; const j = await cloud(all ? 'allQuizzes' : 'quizzes', {}, all); return j.quizzes.map(q => ({ ...q, source: 'cloud' })); },
-  async quiz(id) { if (isTeacher()) return (await this.quizzes(true)).find(q => q.id === id) || null; const j = await cloud('quiz', { id }); return j.quiz || null; },
+  async quiz(id) { if (id === courseId) return courseQuiz(); if (isTeacher()) return (await this.quizzes(true)).find(q => q.id === id) || null; const j = await cloud('quiz', { id }); return j.quiz || null; },
   async saveQuiz(q) { q = { ...q, updatedAt: Date.now() }; delete q.source; await cloud('saveQuiz', { quiz: q }, true); return q; },
   async deleteQuiz(id) { return cloud('deleteQuiz', { id }, true); },
   async saveAttempt(a) {
@@ -469,17 +478,26 @@ function currentPlayer() {
 /* ================= HOME / BROWSE ================= */
 async function home() {
   if (!currentApi()) { app.innerHTML = ''; }
-  const quizzes = await DB.quizzes(false);
+  const quizzes = [];
+  if (currentApi() === sharedApi) {
+    try { quizzes.push(await courseQuiz()); }
+    catch (e) { toast('Could not load the college quiz.', 'bad'); }
+  }
+  try { quizzes.push(...await DB.quizzes(false)); }
+  catch (e) {
+    if (!quizzes.length) throw e;
+    toast('Could not load teacher quizzes. Check your connection before submitting.', 'bad', 6000);
+  }
   const run = sess.get('run', null), f = sess.get('filters', { q: '', subject: '', grade: '', diff: '', topic: '' });
   const topics = [...new Set(quizzes.map(q => q.topic).filter(Boolean))].sort();
-  app.innerHTML = `<section class="hero"><h2>📚 Games IMs Quizzes</h2><p>Choose a quiz, pick a mode, and test what you know! Grades 1–10 · Math, Science, English, Filipino, Social Studies and more.</p>
+  app.innerHTML = `<section class="hero"><h2>📚 Games IMs Quizzes</h2><p>Choose a quiz, pick a mode, and test what you know! Grades 1–10 and College · Math, Science, English, Filipino, Social Studies and more.</p>
     ${run && !run.done ? `<p style="margin-top:12px"><a class="btn yel" href="#/take">▶ Resume “${esc(run.quiz.title)}”</a></p>` : ''}
 </section>
   ${currentApi() ? '' : `<div class="panel" style="text-align:center"><div style="font-size:3rem">🔗</div><h3>Open the quiz link from your teacher</h3><p class="muted">Your teacher will send you a link (for example in your class group chat). Tap it to start the quiz.</p><p style="margin-top:12px"><a class="btn sec" href="#/teacher">🧑‍🏫 I am a teacher</a></p></div>`}
   <div class="panel"><div class="filters">
     <label class="f s">🔎 Search<input type="search" id="fq" placeholder="Title, topic…" value="${esc(f.q)}"></label>
     <label class="f">Subject<select id="fs"><option value="">All subjects</option>${SUBJECTS.map(s => `<option ${f.subject === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
-    <label class="f">Grade<select id="fg"><option value="">All grades</option>${range(10).map(i => `<option value="${i + 1}" ${String(f.grade) === String(i + 1) ? 'selected' : ''}>Grade ${i + 1}</option>`).join('')}</select></label>
+    <label class="f">Grade<select id="fg"><option value="">All grades</option><option value="College" ${f.grade === "College" ? "selected" : ""}>College</option>${range(10).map(i => `<option value="${i + 1}" ${String(f.grade) === String(i + 1) ? 'selected' : ''}>Grade ${i + 1}</option>`).join('')}</select></label>
     <label class="f">Difficulty<select id="fd"><option value="">Any</option>${DIFFS.map(d => `<option ${f.diff === d ? 'selected' : ''}>${d}</option>`).join('')}</select></label>
     <label class="f">Topic<select id="ft"><option value="">All topics</option>${topics.map(t => `<option ${f.topic === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
   </div></div>
@@ -490,7 +508,7 @@ async function home() {
       && (!F.q || norm(q.title + ' ' + q.topic + ' ' + q.description).includes(norm(F.q))));
     $('#list').innerHTML = L.length ? L.map(q => {
       const n = q.settings?.draw > 0 ? Math.min(q.settings.draw, q.questions.length) : q.questions.length;
-      return `<article class="qcard"><div class="top ${subjClass(q.subject)}"><div class="row"><span class="tag w">${SUBJ_ICON[q.subject] || '📘'} ${esc(q.subject)}</span><span class="tag w">Grade ${q.grade}</span>${q.source === 'sample' ? '<span class="tag w">Sample</span>' : ''}</div><b>${esc(q.title)}</b></div>
+      return `<article class="qcard"><div class="top ${subjClass(q.subject)}"><div class="row"><span class="tag w">${SUBJ_ICON[q.subject] || '📘'} ${esc(q.subject)}</span><span class="tag w">${q.grade === "College" ? "College" : "Grade " + esc(q.grade)}</span>${q.source === 'sample' ? '<span class="tag w">Sample</span>' : ''}</div><b>${esc(q.title)}</b></div>
       <div class="body"><p>${esc(q.description || '')}</p><div class="row small"><span class="tag">${esc(q.difficulty)}</span><span class="tag">❓ ${n} questions</span>${q.timeLimit ? `<span class="tag">⏱️ ${q.timeLimit} min</span>` : ''}${q.topic ? `<span class="tag">${esc(q.topic)}</span>` : ''}</div>
       <a class="btn" href="#/quiz/${encodeURIComponent(q.id)}">Start</a></div></article>`;
     }).join('') : `<div class="panel empty" style="grid-column:1/-1">${quizzes.length ? 'No quizzes match your filters.' : currentApi() ? 'Your teacher has not published a quiz yet.' : ''}</div>`;
@@ -507,7 +525,7 @@ async function intro(id, preview) {
   const p = currentPlayer() || {}, types = [...new Set(q.questions.map(x => x.type))];
   const n = q.settings?.draw > 0 ? Math.min(q.settings.draw, q.questions.length) : q.questions.length;
   const modes = ['practice', 'exam', ...(q.settings?.challenge !== false ? ['challenge'] : [])];
-  app.innerHTML = `<div class="panel"><div class="row"><span class="tag">${SUBJ_ICON[q.subject] || ''} ${esc(q.subject)}</span><span class="tag">Grade ${q.grade}</span><span class="tag">${esc(q.difficulty)}</span>${preview ? '<span class="pill draft">Teacher preview · not recorded</span>' : ''}</div>
+  app.innerHTML = `<div class="panel"><div class="row"><span class="tag">${SUBJ_ICON[q.subject] || ''} ${esc(q.subject)}</span><span class="tag">${q.grade === "College" ? "College" : "Grade " + esc(q.grade)}</span><span class="tag">${esc(q.difficulty)}</span>${preview ? '<span class="pill draft">Teacher preview · not recorded</span>' : ''}</div>
     <h2 style="margin-top:10px">${esc(q.title)}</h2><p class="muted">${esc(q.description || '')}</p>
     <div class="stats" style="margin-top:12px"><div class="stat">Questions<b>${n}</b></div><div class="stat">Time limit<b>${q.timeLimit ? q.timeLimit + ' min' : 'None'}</b></div><div class="stat">Question types<b style="font-size:1rem">${types.map(t => TYPES[t].i).join(' ')}</b></div></div></div>
   <div class="panel"><h3>📋 Instructions</h3><ul style="margin-left:20px;display:grid;gap:4px">
@@ -516,6 +534,7 @@ async function intro(id, preview) {
     <li>Before submitting you will see a <b>review page</b> of all your answers.</li>
     ${q.timeLimit ? '<li>In Exam and Challenge mode the quiz is <b>submitted automatically</b> when the timer reaches 0.</li>' : ''}
     <li>Question types in this quiz: ${types.map(t => `${TYPES[t].i} ${TYPES[t].n}`).join(', ')}.</li></ul></div>
+  ${q.id === courseId ? '<div class="panel">Both Practice and Exam send your name, section, answers and score to the course Google Sheet. Wait for confirmation after submitting.</div>' : ''}
   <form class="panel" id="startForm" autocomplete="off"><h3>👤 Who is taking the quiz?</h3>
     <div class="grid g2"><label class="f">Your name<input type="text" id="sn" required maxlength="80" value="${esc(preview ? 'Teacher Preview' : p.name || '')}"></label><label class="f">Your section<input type="text" id="ss" required maxlength="80" value="${esc(preview ? 'Preview' : p.section || '')}"></label></div>
     <h3 style="margin-top:16px">🎮 Choose a mode</h3><div class="grid g2" id="modes">${modes.map((m, i) => `<label class="mode ${i === 1 ? 'on' : ''}"><input type="radio" name="mode" value="${m}" ${i === 1 ? 'checked' : ''}><b>${MODES[m].i} ${MODES[m].n}</b><div class="small muted" style="margin-top:4px">${MODES[m].d}${m === 'challenge' ? ` Time: <b>${fmtTime(challengeLimit(q, n))}</b>.` : ''}</div></label>`).join('')}</div>
@@ -554,7 +573,7 @@ function buildRun(q, mode, name, section, preview) {
     return p;
   });
   const limit = mode === 'practice' ? 0 : mode === 'challenge' ? challengeLimit(q, qs.length) : (q.timeLimit || 0) * 60;
-  return { id: uid('a'), api: currentApi(), quiz: { ...q, questions: qs }, pres, mode, name, section, preview: !!preview, startedAt: Date.now(), limit, cur: 0, resp: {}, flags: {}, checked: {}, done: false, submitting: false };
+  return { id: uid('a'), api: q.id === courseId ? sharedApi : currentApi(), quiz: { ...q, questions: qs }, pres, mode, name, section, preview: !!preview, startedAt: Date.now(), limit, cur: 0, resp: {}, flags: {}, checked: {}, done: false, submitting: false };
 }
 const saveRun = r => sess.set('run', r);
 
@@ -663,20 +682,36 @@ function finishAttempt(run, auto) {
 }
 
 const saveState = {};
+const pendingPrefix = 'qz.pendingMMW.';
+function retryCourseResults() {
+  let keys;
+  try { keys = Object.keys(localStorage).filter(k => k.startsWith(pendingPrefix)); }
+  catch { return; }
+  for (const key of keys) {
+    const a = local.get(key.slice(3), null);
+    if (a?.quizId === courseId && !a.preview && a.api === sharedApi && key === pendingPrefix + a.id)
+      saveWithStatus(a);
+  }
+}
+window.addEventListener('online', retryCourseResults);
 function paintSave(id) {
-  const b = $('#saveSt'), st = saveState[id]; if (!b || !st) return;
+  const b = $('#saveSt'), st = saveState[id]; if (!b || !st || b.dataset.attempt !== id) return;
   b.className = 'fb ' + st.cls; b.innerHTML = st.html;
   const r = $('#retrySave'); if (r) r.onclick = () => saveWithStatus(st.a);
 }
 async function saveWithStatus(a) {
+  if (saveState[a.id]?.cls === 'pend') return;
+  const course = a.quizId === courseId;
+  const queued = course && local.set('pendingMMW.' + a.id, a);
   const set = (cls, html) => { saveState[a.id] = { cls, html, a }; paintSave(a.id); };
   set('pend', '⏳ Saving your result…');
   try {
-    const where = await DB.saveAttempt(a);
+    await DB.saveAttempt(a);
+    if (queued) { try { localStorage.removeItem(pendingPrefix + a.id); } catch {} }
     set('ok', '✅ Result sent to your teacher’s Google Sheet.');
   } catch (e) {
     console.warn(e);
-    set('no', `⚠️ Your result is saved on this device, but it could not be sent to your teacher (${esc(e.message)}). <button class="btn sm bad" id="retrySave">Try again</button>`);
+    set('no', `⚠️ ${queued ? "Saved on this device. We’ll retry when you reconnect or reopen Quizzes." : "Keep this page open and try again."} Google Sheets has not confirmed this result (${esc(e.message)}). <button class="btn sm bad" id="retrySave">Try again</button>`);
   }
 }
 
@@ -746,12 +781,12 @@ function feedbackText(pct) { return pct >= 90 ? '🌟 Outstanding! You really kn
 async function resultView(id) {
   const a = await findAttempt(id);
   if (!a) { app.innerHTML = '<div class="panel empty">Result not found on this device.<br><br><a class="btn" href="#/me">My Progress</a></div>'; return; }
-  const just = sess.get('lastResult', null)?.id === id, teacherView = isTeacher();
+  const teacherView = isTeacher();
   const showAnswers = a.reveal !== 'score' || teacherView || a.preview;
   app.innerHTML = `<div class="panel" style="text-align:center"><div style="font-size:3rem">${a.percent >= PASS_MARK ? '🏆' : '📘'}</div><h2>${esc(a.quizTitle)}</h2><div class="muted">${esc(a.name)} · ${esc(a.section)} · ${MODES[a.mode]?.n || a.mode}${a.preview ? ' · Preview (not recorded)' : ''}</div>
     <div class="big-score">${a.percent}%</div><div style="font-weight:bold">${a.earned - a.bonus} / ${a.totalPoints} points${a.bonus ? ` <span class="pill done">+${a.bonus} speed bonus ⚡</span>` : ''}${a.pending ? ` <span class="pill pend">${a.pending} answer${a.pending > 1 ? 's' : ''} waiting for teacher review</span>` : ''}</div>
     <p style="margin-top:8px;font-weight:bold">${feedbackText(a.percent)}${a.pending ? '<br><span class="small muted">This score is not final yet. Short answers will be checked by your teacher.</span>' : ''}</p>
-    ${just && !a.preview && saveState[a.id] ? '<div id="saveSt" class="fb pend">⏳ Saving your result…</div>' : ''}</div>
+    ${!a.preview && saveState[a.id] ? `<div id="saveSt" data-attempt="${esc(a.id)}" class="fb pend">⏳ Saving your result…</div>` : ''}</div>
   <div class="panel"><div class="stats">
     <div class="stat">Student<b style="font-size:1rem">${esc(a.name)}</b></div><div class="stat">Section<b style="font-size:1rem">${esc(a.section)}</b></div>
     <div class="stat">Total questions<b>${a.totalQuestions}</b></div><div class="stat">✅ Correct<b>${a.correct}</b></div><div class="stat">🟠 Partly correct<b>${a.partial}</b></div>
@@ -764,7 +799,7 @@ async function resultView(id) {
       <div><span class="k">${d.type === 'short' ? 'Sample answer:' : 'Correct answer:'}</span> ${esc(d.correct)}</div>
       ${d.explanation ? `<div style="margin-top:4px">💡 ${esc(d.explanation)}</div>` : ''}${d.status === 'pending' && a.manual?.[d.qid] !== undefined ? `<div class="pill done">Teacher gave ${a.manual[d.qid]} point(s)</div>` : ''}</div>`).join('')
       : '<p class="muted">Your teacher has chosen to show only the score for this exam. Correct answers are hidden.</p>'}</div>`;
-  if (just && !a.preview) paintSave(a.id);
+  if (!a.preview) paintSave(a.id);
 }
 
 /* ================= STUDENT DASHBOARD ================= */
@@ -1172,6 +1207,7 @@ async function editor(id) {
 }
 
 /* ================= START ================= */
+retryCourseResults();
 router();
 </script>
 </body></html>

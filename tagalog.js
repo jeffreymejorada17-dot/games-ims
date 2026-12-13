@@ -1,4 +1,8 @@
 window.gamesTagalog = {
+  'College':'Kolehiyo',
+  'Explore quizzes for Grades 1–10 or take the college quiz in Mathematics in the Modern World (TGED 09).':'Tuklasin ang mga pagsusulit para sa Baitang 1–10 o sagutan ang pagsusulit sa kolehiyo sa Mathematics in the Modern World (TGED 09).',
+  'Apply patterns, mathematical language, logic, statistics and finance to everyday decisions. Choose one answer per question. Each question is worth one point.':'Gamitin ang mga padron, wika ng matematika, lohika, estadistika at pananalapi sa pang-araw-araw na pagpapasya. Pumili ng isang sagot sa bawat tanong. Bawat tanong ay may isang puntos.',
+  'Both Practice and Exam send your name, section, answers and score to the course Google Sheet. Wait for confirmation after submitting.':'Sa pagsasanay at pagsusulit, ipapadala sa Google Sheet ng kurso ang iyong pangalan, seksyon, mga sagot at marka. Hintayin ang kumpirmasyon pagkatapos magsumite.',
   'Games IMs':'Games IMs','My Progress':'Aking pag-unlad','Your answer':'Sagot mo','Sound on/off':'Buksan o patayin ang tunog',
   'Grade 2 · Blue':'Baitang 2 · Asul','Grade 3 · Orange':'Baitang 3 · Kahel','BLUE = GRADE 2':'ASUL = BAITANG 2','ORANGE = GRADE 3':'KAHEL = BAITANG 3',
   '10 real math mini-games for Grades 1–10: Escape Room, Tower Defense, Detective, Number Factory, Bridge Builder, Racing, Fraction Café, Battle Arena, World Builder and Gravity Adventure.':'Sampung laro sa matematika para sa Baitang 1–10. Tumakas sa silid, magtayo ng tulay, magkarera, maghain ng pagkain sa kapihan, at marami pang iba.',

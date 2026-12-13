@@ -1,1 +1,373 @@
-{"quizzes": []}
+{
+  "quizzes": [
+    {
+      "id": "tged-09-mmw",
+      "title": "TGED 09 · Mathematics in the Modern World",
+      "subject": "Mathematics",
+      "grade": "College",
+      "topic": "TGED 09",
+      "difficulty": "Difficult",
+      "description": "Apply patterns, mathematical language, logic, statistics and finance to everyday decisions. Choose one answer per question. Each question is worth one point.",
+      "settings": {
+        "shuffleQ": true,
+        "shuffleC": true,
+        "challenge": false,
+        "reveal": "after"
+      },
+      "timeLimit": 0,
+      "published": true,
+      "questions": [
+        {
+          "id": "mmw-1",
+          "type": "mc",
+          "points": 1,
+          "text": "A garden design starts with 2 and 3 tiles in its first two rings. Each new ring uses the sum of the previous two counts. How many tiles are needed for the first six rings combined?",
+          "choices": [
+            "21",
+            "32",
+            "52",
+            "54"
+          ],
+          "answer": 2,
+          "explanation": "The ring counts are 2, 3, 5, 8, 13 and 21. Their sum is 52. The sixth ring alone uses 21."
+        },
+        {
+          "id": "mmw-2",
+          "type": "mc",
+          "points": 1,
+          "text": "A student observes 8 and 13 spirals in one sunflower. Which conclusion is justified by this observation?",
+          "choices": [
+            "Every sunflower must have exactly these counts.",
+            "The counts fit consecutive Fibonacci numbers, but more samples are needed to assess how common the pattern is.",
+            "The ratio 13/8 equals the golden ratio exactly.",
+            "The observation proves a Fibonacci rule causes spiral growth."
+          ],
+          "answer": 1,
+          "explanation": "The sequence contains 5, 8, 13. One example establishes a match, but cannot establish universality or a cause."
+        },
+        {
+          "id": "mmw-3",
+          "type": "mc",
+          "points": 1,
+          "text": "A grant covers a fixed ₱1,200 fee plus ₱85 per participant. The grant cannot exceed ₱8,000. Which condition describes all feasible participant counts n, where n is a nonnegative integer?",
+          "choices": [
+            "85(n + 1200) ≤ 8000",
+            "1200 + 85n ≥ 8000",
+            "1200 + 85n < 8000",
+            "1200 + 85n ≤ 8000"
+          ],
+          "answer": 3,
+          "explanation": "The fee is paid once. The cap includes equality, so exactly 80 participants are allowed."
+        },
+        {
+          "id": "mmw-4",
+          "type": "mc",
+          "points": 1,
+          "text": "Of 120 students, 76 use the library, 58 use the study hub and 25 use neither. How many use both?",
+          "choices": [
+            "39",
+            "14",
+            "25",
+            "56"
+          ],
+          "answer": 0,
+          "explanation": "The union has 120 − 25 = 95 students. Inclusion–exclusion gives 76 + 58 − 95 = 39."
+        },
+        {
+          "id": "mmw-5",
+          "type": "mc",
+          "points": 1,
+          "text": "A relation pairs each enrolled student ID with the courses that student takes. Every student takes at least one course and some take several. Why is this not a function from IDs to individual courses?",
+          "choices": [
+            "Several IDs can share a course.",
+            "Some courses might have no students.",
+            "Some IDs have more than one output.",
+            "The two sets differ in size."
+          ],
+          "answer": 2,
+          "explanation": "A function assigns exactly one output to each input. Different inputs may share the same output."
+        },
+        {
+          "id": "mmw-6",
+          "type": "mc",
+          "points": 1,
+          "text": "For integers a and b, define a ★ b = a + b + ab. Which integer e satisfies a ★ e = e ★ a = a for every integer a?",
+          "choices": [
+            "−1",
+            "0",
+            "1",
+            "2"
+          ],
+          "answer": 1,
+          "explanation": "Taking a = 0 forces e = 0. Substitution gives a + 0 + a·0 = a in either order."
+        },
+        {
+          "id": "mmw-7",
+          "type": "mc",
+          "points": 1,
+          "text": "A student verifies that the first n odd numbers sum to n² for n from 1 to 100. Which next step proves the claim for every positive integer?",
+          "choices": [
+            "Check the next 100 cases.",
+            "Plot the 100 sums against n.",
+            "Check one very large prime value of n.",
+            "Verify the base case and show that adding 2k + 1 to k² gives (k + 1)²."
+          ],
+          "answer": 3,
+          "explanation": "The base case is 1 = 1². The induction step carries the formula from each k to k + 1, covering all positive integers."
+        },
+        {
+          "id": "mmw-8",
+          "type": "mc",
+          "points": 1,
+          "text": "A student solves a transport problem and obtains 4.2 buses. Which action best illustrates Pólya’s looking-back step?",
+          "choices": [
+            "Check that five buses meet the capacity need and four do not.",
+            "List the passenger count and bus capacity.",
+            "Choose division as the strategy.",
+            "Divide the number of passengers by capacity."
+          ],
+          "answer": 0,
+          "explanation": "Looking back checks whether the computed result makes sense under the original constraints. Buses must be hired in whole units."
+        },
+        {
+          "id": "mmw-9",
+          "type": "mc",
+          "points": 1,
+          "text": "At a workshop, every pair of 18 participants exchanges contact information once. How many exchanges take place?",
+          "choices": [
+            "306",
+            "162",
+            "153",
+            "171"
+          ],
+          "answer": 2,
+          "explanation": "Each person meets 17 others. Counting 18 × 17 counts each pair twice, giving 306/2 = 153."
+        },
+        {
+          "id": "mmw-10",
+          "type": "mc",
+          "points": 1,
+          "text": "Six commute times in minutes are 12, 14, 15, 17, 19 and 103. The last value is corrected to 43. How do the mean and median change?",
+          "choices": [
+            "Both decrease by 10.",
+            "The mean decreases by 10 and the median stays at 16.",
+            "The mean decreases by 60 and the median stays at 16.",
+            "The mean stays fixed and the median decreases by 10."
+          ],
+          "answer": 1,
+          "explanation": "The sum falls by 60 across six observations. The middle two times remain 15 and 17."
+        },
+        {
+          "id": "mmw-11",
+          "type": "mc",
+          "points": 1,
+          "text": "Class A has 20 students with mean score 84. Class B has 30 students with mean score 74 on the same test. What is the combined mean?",
+          "choices": [
+            "79",
+            "80",
+            "76",
+            "78"
+          ],
+          "answer": 3,
+          "explanation": "Weight each mean by class size. (20 × 84 + 30 × 74) / 50 = 78."
+        },
+        {
+          "id": "mmw-12",
+          "type": "mc",
+          "points": 1,
+          "text": "Two sections have the same mean of 75. Their population standard deviations are 4 and 12. What is the ratio of the second section’s variance to the first section’s variance?",
+          "choices": [
+            "9",
+            "3",
+            "8",
+            "36"
+          ],
+          "answer": 0,
+          "explanation": "Variance is the square of the standard deviation. The ratio is 12² / 4² = 9."
+        },
+        {
+          "id": "mmw-13",
+          "type": "mc",
+          "points": 1,
+          "text": "Ana scored 86 on a test with mean 74 and standard deviation 8. Ben scored 90 on another test with mean 80 and standard deviation 10. Who scored higher relative to their own group, using z-scores?",
+          "choices": [
+            "Ben by 4 standard deviations",
+            "Ben by 0.5 standard deviations",
+            "Ana by 0.5 standard deviations",
+            "They have equal z-scores."
+          ],
+          "answer": 2,
+          "explanation": "Ana’s z-score is (86 − 74)/8 = 1.5. Ben’s is (90 − 80)/10 = 1.0."
+        },
+        {
+          "id": "mmw-14",
+          "type": "mc",
+          "points": 1,
+          "text": "Scores follow a normal distribution with mean 70 and standard deviation 5. Using the 68–95–99.7 rule, approximately what percentage of scores exceed 80?",
+          "choices": [
+            "5%",
+            "2.5%",
+            "16%",
+            "0.15%"
+          ],
+          "answer": 1,
+          "explanation": "80 is two standard deviations above the mean. About 5% lie outside the two-standard-deviation interval, split equally between the tails."
+        },
+        {
+          "id": "mmw-15",
+          "type": "mc",
+          "points": 1,
+          "text": "A regression predicts a test score of 52 + 3.5h for h weekly study hours. A student studies 6 hours and scores 78. What is the residual, defined as observed minus predicted?",
+          "choices": [
+            "−5",
+            "21",
+            "73",
+            "+5"
+          ],
+          "answer": 3,
+          "explanation": "The prediction is 52 + 3.5 × 6 = 73. The observed score exceeds it by 5 points."
+        },
+        {
+          "id": "mmw-16",
+          "type": "mc",
+          "points": 1,
+          "text": "A survey finds r = −0.78 between commuting time and attendance rate. Which interpretation is warranted?",
+          "choices": [
+            "Longer commutes tend to accompany lower attendance, but the survey alone cannot establish causation.",
+            "Each extra minute causes attendance to fall by 0.78 percentage points.",
+            "Exactly 78% of students with long commutes are absent.",
+            "Commuting time explains 78% of the variation in attendance in a simple linear regression."
+          ],
+          "answer": 0,
+          "explanation": "Correlation measures linear association. It gives no slope or causal effect. In a simple regression with an intercept, r² is about 0.61."
+        },
+        {
+          "id": "mmw-17",
+          "type": "mc",
+          "points": 1,
+          "text": "A cooperative lends ₱24,000 at 6% annual simple interest for 15 months. What is the total due at maturity if there are no fees or earlier payments?",
+          "choices": [
+            "₱1,800",
+            "₱25,440",
+            "₱25,800",
+            "₱26,160"
+          ],
+          "answer": 2,
+          "explanation": "Convert 15 months to 1.25 years. Interest is 24,000 × 0.06 × 1.25 = ₱1,800. Add the principal."
+        },
+        {
+          "id": "mmw-18",
+          "type": "mc",
+          "points": 1,
+          "text": "₱10,000 earns 8% nominal annual interest compounded quarterly. How much more does it earn in one year than 8% simple interest on the same principal? Round to the nearest centavo.",
+          "choices": [
+            "₱32.00",
+            "₱24.32",
+            "₱824.32",
+            "₱16.00"
+          ],
+          "answer": 1,
+          "explanation": "Quarterly compounding gives 10,000(1.02)⁴ = 10,824.3216. Subtract the simple-interest balance of ₱10,800."
+        },
+        {
+          "id": "mmw-19",
+          "type": "mc",
+          "points": 1,
+          "text": "A bond with face value ₱10,000 pays an annual coupon of 6% of face value. An investor buys it for ₱9,600. What is the current yield, defined as annual coupon divided by purchase price?",
+          "choices": [
+            "4.00%",
+            "5.76%",
+            "6.00%",
+            "6.25%"
+          ],
+          "answer": 3,
+          "explanation": "The annual coupon is ₱600. The current yield is 600 / 9,600 = 0.0625."
+        },
+        {
+          "id": "mmw-20",
+          "type": "mc",
+          "points": 1,
+          "text": "A policy states that every approved project has a budget and a timeline. Which observation refutes the policy?",
+          "choices": [
+            "An approved project has a budget but lacks a timeline.",
+            "An unapproved project has both documents.",
+            "An unapproved project lacks both documents.",
+            "An approved project has both documents."
+          ],
+          "answer": 0,
+          "explanation": "The negation requires at least one approved project missing a budget or a timeline. An unapproved project cannot refute the implication."
+        },
+        {
+          "id": "mmw-21",
+          "type": "mc",
+          "points": 1,
+          "text": "If a report is audited, it has supporting documents. A report has supporting documents. Assuming the rule holds, what follows?",
+          "choices": [
+            "It must have been audited.",
+            "It cannot have been audited.",
+            "Its audit status is undetermined.",
+            "The rule must be false."
+          ],
+          "answer": 2,
+          "explanation": "The documents are necessary for an audit under this rule. Inferring an audit from the documents alone affirms the consequent."
+        },
+        {
+          "id": "mmw-22",
+          "type": "mc",
+          "points": 1,
+          "text": "Which statement is logically equivalent to ‘If a student submits the form, then the student receives a receipt’?",
+          "choices": [
+            "If the student receives a receipt, the student submitted the form.",
+            "If the student receives no receipt, the student did not submit the form.",
+            "If the student does not submit the form, the student receives no receipt.",
+            "The student submits the form if and only if the student receives a receipt."
+          ],
+          "answer": 1,
+          "explanation": "The contrapositive of P → Q is ¬Q → ¬P. Both are false only when P is true and Q is false."
+        },
+        {
+          "id": "mmw-23",
+          "type": "mc",
+          "points": 1,
+          "text": "All peer tutors are trained volunteers. Some peer tutors are science majors. Which conclusion must be true?",
+          "choices": [
+            "All science majors are trained volunteers.",
+            "All trained volunteers are peer tutors.",
+            "Some science majors are not trained volunteers.",
+            "Some trained volunteers are science majors."
+          ],
+          "answer": 3,
+          "explanation": "The peer tutors who are science majors also belong to the set of trained volunteers."
+        },
+        {
+          "id": "mmw-24",
+          "type": "mc",
+          "points": 1,
+          "text": "A stock bought for ₱50 pays a ₱2 dividend and is sold for ₱53 after one year. Ignoring fees and taxes, what is the total return as a percentage of the purchase price?",
+          "choices": [
+            "10%",
+            "6%",
+            "4%",
+            "9.43%"
+          ],
+          "answer": 0,
+          "explanation": "The capital gain is ₱3 and the dividend is ₱2. Divide the total gain of ₱5 by the original ₱50."
+        },
+        {
+          "id": "mmw-25",
+          "type": "mc",
+          "points": 1,
+          "text": "A campus survey reports that 90% of respondents have reliable internet. It was distributed only through a live online class. What most directly threatens the use of this estimate for all students?",
+          "choices": [
+            "The proportion is less than 100%.",
+            "The survey reports a percentage instead of a count.",
+            "Students with unreliable internet may be underrepresented.",
+            "A larger sample from the same online class would necessarily decrease the estimate."
+          ],
+          "answer": 2,
+          "explanation": "Students who cannot connect are less likely to be reached. Increasing the sample within that same group may preserve the coverage bias."
+        }
+      ]
+    }
+  ]
+}
