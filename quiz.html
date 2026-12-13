@@ -588,7 +588,9 @@ function take() {
     app.innerHTML = `<div class="panel"><div class="run-head"><div class="grow"><b>${esc(run.quiz.title)}</b><div class="small muted">${MODES[run.mode].i} ${MODES[run.mode].n} · ${esc(run.name)} · ${esc(run.section)}${run.preview ? ' · <span class="pill draft">Preview</span>' : ''}</div></div>
       ${run.limit ? '<div class="timer" id="timer" aria-live="off">⏱️ --:--</div>' : ''}</div>
       <div class="row small" style="justify-content:space-between"><span id="qnum"></span><span id="answered"></span></div><div class="bar" style="margin:6px 0 12px"><span id="prog"></span></div>
-      <div class="qnav" id="qnav" aria-label="Question navigation"></div></div>
+      ${total > 30 ? '<details id="jump"><summary style="cursor:pointer;font-weight:bold;padding:8px 0">Jump to a question</summary>' : ''}
+      <div class="qnav" id="qnav" aria-label="Question navigation"></div>
+      ${total > 30 ? '</details>' : ''}</div>
       <div class="panel" id="qpanel"></div>`;
     if (run.limit) { tick(); timerId = setInterval(tick, 500); }
   }
@@ -608,6 +610,7 @@ function take() {
   }
   const setResp = (qid, v) => { if (run.checked[qid]) return; if (v === null) delete run.resp[qid]; else run.resp[qid] = v; saveRun(run); updateNav(); };
   function showQ() {
+    if ($('#jump')) $('#jump').open = false;
     reviewing = false; const x = Q[run.cur], p = run.pres[run.cur], r = run.resp[x.id], locked = !!run.checked[x.id];
     $('#qpanel').innerHTML = `<div class="qbox"><div class="row"><span class="qtype">${TYPES[x.type].i} ${TYPES[x.type].n}</span><span class="grow"></span><span class="tag">${x.points} pt${x.points == 1 ? '' : 's'}</span></div>
       ${x.type === 'fill' ? '<div class="qtext">Fill in the blanks:</div>' : `<div class="qtext">${esc(x.text)}</div>`}
@@ -633,6 +636,7 @@ function take() {
     $('#fbBox').innerHTML = `<div class="fb ${cls}">${head}${g.status !== 'correct' ? `<div class="ex"><b>${x.type === 'short' ? 'Sample answer' : 'Correct answer'}:</b> ${esc(g.correct)}</div>` : ''}${x.explanation ? `<div class="ex">💡 ${esc(x.explanation)}</div>` : ''}</div>`;
   }
   function showReview() {
+    if ($('#jump')) $('#jump').open = false;
     reviewing = true; updateNav();
     const un = Q.filter(x => !isAnswered(x, run.resp[x.id])).length;
     $('#qpanel').innerHTML = `<div class="qbox"><h3>📋 Review your answers</h3><p class="muted">Tap a question to change your answer.</p>

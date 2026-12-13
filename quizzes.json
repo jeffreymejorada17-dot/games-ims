@@ -2,15 +2,15 @@
   "quizzes": [
     {
       "id": "tged-09-mmw",
-      "title": "TGED 09 · Mathematics in the Modern World",
+      "title": "TGED 09 · Mathematics in the Modern World · Problem-Solving Test",
       "subject": "Mathematics",
       "grade": "College",
       "topic": "TGED 09",
       "difficulty": "Difficult",
-      "description": "Apply patterns, mathematical language, logic, statistics and finance to everyday decisions. Choose one answer per question. Each question is worth one point.",
+      "description": "Solve 60 problems for 1 point each. Enter only the number, without units or symbols. For 15%, enter 15. Keep full precision until the last step and round only when asked.",
       "settings": {
         "shuffleQ": true,
-        "shuffleC": true,
+        "shuffleC": false,
         "challenge": false,
         "reveal": "after"
       },
@@ -18,354 +18,604 @@
       "published": true,
       "questions": [
         {
-          "id": "mmw-1",
-          "type": "mc",
+          "id": "mmw-ps-1",
+          "type": "prob",
           "points": 1,
-          "text": "A garden design starts with 2 and 3 tiles in its first two rings. Each new ring uses the sum of the previous two counts. How many tiles are needed for the first six rings combined?",
-          "choices": [
-            "21",
-            "32",
-            "52",
-            "54"
-          ],
-          "answer": 2,
-          "explanation": "The ring counts are 2, 3, 5, 8, 13 and 21. Their sum is 52. The sixth ring alone uses 21."
+          "text": "A theater has 24 rows. The first seats 18 people and each successive row seats 2 more. How many tickets can be sold if 36 seats are reserved for staff?",
+          "unit": "tickets",
+          "answer": 948,
+          "tolerance": 0,
+          "explanation": "The last row seats 18 + 23 × 2 = 64. The mean row size is 41, so 24 × 41 − 36 = 948."
         },
         {
-          "id": "mmw-2",
-          "type": "mc",
+          "id": "mmw-ps-2",
+          "type": "prob",
           "points": 1,
-          "text": "A student observes 8 and 13 spirals in one sunflower. Which conclusion is justified by this observation?",
-          "choices": [
-            "Every sunflower must have exactly these counts.",
-            "The counts fit consecutive Fibonacci numbers, but more samples are needed to assess how common the pattern is.",
-            "The ratio 13/8 equals the golden ratio exactly.",
-            "The observation proves a Fibonacci rule causes spiral growth."
-          ],
-          "answer": 1,
-          "explanation": "The sequence contains 5, 8, 13. One example establishes a match, but cannot establish universality or a cause."
+          "text": "A student saves ₱150 in week 1 and increases the weekly deposit by ₱25 each week. How much is saved over 16 weeks, without interest?",
+          "unit": "pesos",
+          "answer": 5400,
+          "tolerance": 0,
+          "explanation": "Week 16 adds 150 + 15 × 25 = 525. Multiply the average deposit of ₱337.50 by 16."
         },
         {
-          "id": "mmw-3",
-          "type": "mc",
+          "id": "mmw-ps-3",
+          "type": "prob",
           "points": 1,
-          "text": "A grant covers a fixed ₱1,200 fee plus ₱85 per participant. The grant cannot exceed ₱8,000. Which condition describes all feasible participant counts n, where n is a nonnegative integer?",
-          "choices": [
-            "85(n + 1200) ≤ 8000",
-            "1200 + 85n ≥ 8000",
-            "1200 + 85n < 8000",
-            "1200 + 85n ≤ 8000"
-          ],
+          "text": "A mural uses 3 tiles in panel 1 and 5 in panel 2. Each later panel uses the sum of the preceding two counts. How many tiles are needed for panels 6 through 8 combined?",
+          "unit": "tiles",
+          "answer": 178,
+          "tolerance": 0,
+          "explanation": "The counts are 3, 5, 8, 13, 21, 34, 55, 89. Add the last three."
+        },
+        {
+          "id": "mmw-ps-4",
+          "type": "prob",
+          "points": 1,
+          "text": "A messaging campaign reaches 4 new people in round 1. Each person reaches 3 different new people in the next round only. With no overlap, how many people are reached in the first 6 rounds combined?",
+          "unit": "people",
+          "answer": 1456,
+          "tolerance": 0,
+          "explanation": "Sum the geometric series 4 + 12 + … + 972 using 4(3⁶ − 1)/(3 − 1)."
+        },
+        {
+          "id": "mmw-ps-5",
+          "type": "prob",
+          "points": 1,
+          "text": "A water tank starts full at 8,000 L. Each day 20% of the remaining water is used, with no refill. How much water has been used after 3 days?",
+          "unit": "L",
+          "answer": 3904,
+          "tolerance": 0,
+          "explanation": "The remaining fraction is 0.8³. Subtract 8,000 × 0.512 from 8,000."
+        },
+        {
+          "id": "mmw-ps-6",
+          "type": "prob",
+          "points": 1,
+          "text": "A square garden is surrounded by a border one tile wide. The border alone uses 84 square tiles, including corners. What is the area of the inner garden in square-tile units?",
+          "unit": "square tiles",
+          "answer": 400,
+          "tolerance": 0,
+          "explanation": "For inner side n, the border is (n + 2)² − n² = 4n + 4. Solve for n = 20 and square it."
+        },
+        {
+          "id": "mmw-ps-7",
+          "type": "prob",
+          "points": 1,
+          "text": "A series of triangular displays uses 1 object in the first row, 2 in the second, and so on. With 500 objects, how many remain after building as many complete rows as possible?",
+          "unit": "objects",
+          "answer": 4,
+          "tolerance": 0,
+          "explanation": "31 rows use 31 × 32 / 2 = 496. A 32nd row would bring the total to 528."
+        },
+        {
+          "id": "mmw-ps-8",
+          "type": "prob",
+          "points": 1,
+          "text": "The third term of an arithmetic sequence is 17 and its ninth term is 47. What is the sum of its first 12 terms?",
+          "unit": "",
+          "answer": 414,
+          "tolerance": 0,
+          "explanation": "Six steps add 30, so the common difference is 5. The first and twelfth terms are 7 and 62. Multiply their mean by 12."
+        },
+        {
+          "id": "mmw-ps-9",
+          "type": "prob",
+          "points": 1,
+          "text": "A floor pattern starts with 5 tiles. The next designs have 12, 23 and 38 tiles. If the second differences stay constant, how many tiles are in design 7?",
+          "unit": "tiles",
+          "answer": 107,
+          "tolerance": 0,
+          "explanation": "The differences 7, 11, 15 increase by 4. Add 19, 23 and 27 to 38."
+        },
+        {
+          "id": "mmw-ps-10",
+          "type": "prob",
+          "points": 1,
+          "text": "Two campus shuttles depart together at 7:00 a.m. One departs every 18 minutes and the other every 24 minutes. How many more simultaneous departures occur by 1:00 p.m., including 1:00 p.m.?",
+          "unit": "departures",
+          "answer": 5,
+          "tolerance": 0,
+          "explanation": "The least common multiple is 72 minutes. Divide the 360-minute interval by 72, excluding the initial departure."
+        },
+        {
+          "id": "mmw-ps-11",
+          "type": "prob",
+          "points": 1,
+          "text": "Of 180 students, 108 use a library, 95 use a study hub and 22 use neither. How many use exactly one of the two facilities?",
+          "unit": "students",
+          "answer": 113,
+          "tolerance": 0,
+          "explanation": "The union is 158. The overlap is 108 + 95 − 158 = 45. Subtract the overlap from the union."
+        },
+        {
+          "id": "mmw-ps-12",
+          "type": "prob",
+          "points": 1,
+          "text": "Of 200 students, 90 join music, 80 sports and 70 arts. Pairwise overlaps are 35, 30 and 25, each including the 12 who join all three. How many join none?",
+          "unit": "students",
+          "answer": 38,
+          "tolerance": 0,
+          "explanation": "Inclusion–exclusion gives 240 − 90 + 12 = 162 in at least one club. Subtract from 200."
+        },
+        {
+          "id": "mmw-ps-13",
+          "type": "prob",
+          "points": 1,
+          "text": "A survey counts 42 students in both A and B, 33 in both B and C, and 27 in both A and C. These counts include the 15 in all three. How many are in exactly two groups?",
+          "unit": "students",
+          "answer": 57,
+          "tolerance": 0,
+          "explanation": "Each triple member occurs in three pair counts. Subtract 3 × 15 from their sum."
+        },
+        {
+          "id": "mmw-ps-14",
+          "type": "prob",
+          "points": 1,
+          "text": "Among integers from 1 through 300 inclusive, how many are divisible by 4 or 6 but not both?",
+          "unit": "integers",
+          "answer": 75,
+          "tolerance": 0,
+          "explanation": "Count 75 multiples of 4 and 50 of 6. Remove the 25 multiples of 12 from both counts."
+        },
+        {
+          "id": "mmw-ps-15",
+          "type": "prob",
+          "points": 1,
+          "text": "A portal assigns each of 5 distinct tasks to exactly one of 3 mentors. Mentors may receive several tasks or none. How many different assignment functions are possible?",
+          "unit": "functions",
+          "answer": 243,
+          "tolerance": 0,
+          "explanation": "Each of five inputs has three independent output choices. Multiply 3 by itself five times."
+        },
+        {
+          "id": "mmw-ps-16",
+          "type": "prob",
+          "points": 1,
+          "text": "A taxi fare is ₱55 plus ₱14 for each kilometer beyond the first 2 km. An 8% surcharge applies to the whole fare. A rider pays ₱210.60. How far did the taxi travel?",
+          "unit": "km",
+          "answer": 12,
+          "tolerance": 0,
+          "explanation": "Undo the surcharge to get ₱195. Subtract ₱55, divide by 14 and restore the first 2 km."
+        },
+        {
+          "id": "mmw-ps-17",
+          "type": "prob",
+          "points": 1,
+          "text": "A shop takes 15% off a marked price, then deducts a ₱120 voucher. The customer pays ₱1,410. What was the marked price?",
+          "unit": "pesos",
+          "answer": 1800,
+          "tolerance": 0,
+          "explanation": "Reverse the operations in order. Add 120 to 1,410, then divide by 0.85."
+        },
+        {
+          "id": "mmw-ps-18",
+          "type": "prob",
+          "points": 1,
+          "text": "Plan A charges ₱450 plus ₱18 per GB. Plan B charges ₱750 plus ₱6 per GB. What is the smallest whole number of GB at which B costs strictly less?",
+          "unit": "GB",
+          "answer": 26,
+          "tolerance": 0,
+          "explanation": "Solve 750 + 6g < 450 + 18g. Equality occurs at 25 GB, so the first cheaper whole amount is 26."
+        },
+        {
+          "id": "mmw-ps-19",
+          "type": "prob",
+          "points": 1,
+          "text": "For integers define a ★ b = a + b + ab. If (2 ★ x) ★ 1 = 35, find x.",
+          "unit": "",
+          "answer": 5,
+          "tolerance": 0,
+          "explanation": "First 2 ★ x = 2 + 3x. Applying ★ 1 gives 5 + 6x = 35, so x = 5."
+        },
+        {
+          "id": "mmw-ps-20",
+          "type": "prob",
+          "points": 1,
+          "text": "A machine maps input x to f(x) = 3x − 4. Its output is fed back into the same machine once. If the final output is 74, what was the original input?",
+          "unit": "",
+          "answer": 10,
+          "tolerance": 0,
+          "explanation": "Expand f(f(x)) = 3(3x − 4) − 4 = 9x − 16. Solve 9x − 16 = 74."
+        },
+        {
+          "id": "mmw-ps-21",
+          "type": "prob",
+          "points": 1,
+          "text": "A fundraiser sells 160 tickets at ₱120 for students and ₱200 for guests. Total revenue is ₱23,200. How many guest tickets were sold?",
+          "unit": "tickets",
+          "answer": 50,
+          "tolerance": 0,
+          "explanation": "All-student sales would yield ₱19,200. Divide the ₱4,000 difference by the ₱80 premium."
+        },
+        {
+          "id": "mmw-ps-22",
+          "type": "prob",
+          "points": 1,
+          "text": "One printer can finish a job in 6 hours and another in 9 hours. Both run together for 2 hours, then only the faster one continues. How many additional minutes are needed?",
+          "unit": "minutes",
+          "answer": 160,
+          "tolerance": 0,
+          "explanation": "Together they finish 5/9 of the job in two hours. The faster printer needs 4/9 of 360 minutes."
+        },
+        {
+          "id": "mmw-ps-23",
+          "type": "prob",
+          "points": 1,
+          "text": "A school must transport 387 students and 21 teachers. Each bus has 46 passenger seats, but 2 seats per bus are reserved for equipment. What is the minimum number of buses?",
+          "unit": "buses",
+          "answer": 10,
+          "tolerance": 0,
+          "explanation": "Each bus carries 44 people. Nine carry only 396, so round 408/44 upward."
+        },
+        {
+          "id": "mmw-ps-24",
+          "type": "prob",
+          "points": 1,
+          "text": "A class has ₱5,000 to buy notebooks in packs of 12 at ₱270 per pack. Every student needs 5 notebooks. How many students can receive a full set?",
+          "unit": "students",
+          "answer": 43,
+          "tolerance": 0,
+          "explanation": "Buy 18 full packs, giving 216 notebooks. Divide by 5 and keep only complete sets."
+        },
+        {
+          "id": "mmw-ps-25",
+          "type": "prob",
+          "points": 1,
+          "text": "A 30-liter drink is 20% juice. How many liters of pure juice must be added to make the mixture 40% juice?",
+          "unit": "L",
+          "answer": 10,
+          "tolerance": 0,
+          "explanation": "Start with 6 L of juice. Solve 6 + x = 0.40(30 + x)."
+        },
+        {
+          "id": "mmw-ps-26",
+          "type": "prob",
+          "points": 1,
+          "text": "A cyclist rides 24 km uphill at 12 km/h and returns along the same route at 24 km/h, with no stops. What is the average speed for the entire trip?",
+          "unit": "km/h",
+          "answer": 16,
+          "tolerance": 0,
+          "explanation": "The legs take 2 hours and 1 hour. Divide 48 km by the total of 3 hours."
+        },
+        {
+          "id": "mmw-ps-27",
+          "type": "prob",
+          "points": 1,
+          "text": "At a seminar, every pair of participants shakes hands exactly once. There are 276 handshakes. How many participants attended?",
+          "unit": "participants",
+          "answer": 24,
+          "tolerance": 0,
+          "explanation": "Solve n(n − 1)/2 = 276. The consecutive factors of 552 are 23 and 24."
+        },
+        {
+          "id": "mmw-ps-28",
+          "type": "prob",
+          "points": 1,
+          "text": "From 6 mathematics majors and 4 science majors, how many different three-person committees include at least one science major?",
+          "unit": "committees",
+          "answer": 100,
+          "tolerance": 0,
+          "explanation": "There are 10 choose 3 = 120 committees. Exclude 6 choose 3 = 20 all-mathematics committees."
+        },
+        {
+          "id": "mmw-ps-29",
+          "type": "prob",
+          "points": 1,
+          "text": "A walker must go 4 blocks east and 3 north using only east and north steps. How many shortest routes avoid the closed intersection 2 blocks east and 1 north of the start?",
+          "unit": "routes",
+          "answer": 17,
+          "tolerance": 0,
+          "explanation": "Choose 3 north steps among 7 for 35 routes. There are 3 ways to reach the closure and 6 ways onward. Subtract 18."
+        },
+        {
+          "id": "mmw-ps-30",
+          "type": "prob",
+          "points": 1,
+          "text": "A two-digit number has digits summing to 11. Reversing the digits increases the number by 27. Find the original number.",
+          "unit": "",
+          "answer": 47,
+          "tolerance": 0,
+          "explanation": "For tens digit a and units digit b, 9(b − a) = 27 and a + b = 11. Thus a = 4 and b = 7."
+        },
+        {
+          "id": "mmw-ps-31",
+          "type": "prob",
+          "points": 1,
+          "text": "Section A has 24 students with a mean of 82. Section B has 36 students with a mean of 77. What is the combined mean score?",
+          "unit": "points",
+          "answer": 79,
+          "tolerance": 0,
+          "explanation": "Add the group totals 1,968 and 2,772, then divide by the combined count of 60."
+        },
+        {
+          "id": "mmw-ps-32",
+          "type": "prob",
+          "points": 1,
+          "text": "The reported mean of 40 scores is 76.5. One score entered as 39 should have been 93. What is the corrected mean?",
+          "unit": "points",
+          "answer": 77.85,
+          "tolerance": 0,
+          "explanation": "The sum increases by 54. The mean rises by 54/40 = 1.35."
+        },
+        {
+          "id": "mmw-ps-33",
+          "type": "prob",
+          "points": 1,
+          "text": "Five quizzes have a mean of 78. The lowest score, 62, is dropped and a new quiz score is added. The new five-score mean is 83. What was the new quiz score?",
+          "unit": "points",
+          "answer": 87,
+          "tolerance": 0,
+          "explanation": "The total rises from 390 to 415. The replacement must be 25 points higher than 62."
+        },
+        {
+          "id": "mmw-ps-34",
+          "type": "prob",
+          "points": 1,
+          "text": "A course grade is 30% assignments, 25% midterm and 45% final. A student earns 88 on assignments and 80 on the midterm. What minimum whole-number final score yields at least 85 overall, without rounding the grade?",
+          "unit": "points",
+          "answer": 86,
+          "tolerance": 0,
+          "explanation": "Solve 46.4 + 0.45x ≥ 85. The threshold is 85.777…, so the minimum integer is 86."
+        },
+        {
+          "id": "mmw-ps-35",
+          "type": "prob",
+          "points": 1,
+          "text": "A survey records daily study hours. Three students report 1 hour, seven report 2, six report 3 and four report 5. What is the median?",
+          "unit": "hours",
+          "answer": 2.5,
+          "tolerance": 0,
+          "explanation": "Among 20 responses, the 10th is 2 and the 11th is 3. Average these two values."
+        },
+        {
+          "id": "mmw-ps-36",
+          "type": "prob",
+          "points": 1,
+          "text": "Daily orders are 4, 6, 7, 9, 12, 15, 20 and 31. Using the median of each half for the quartiles, find the interquartile range.",
+          "unit": "orders",
+          "answer": 11,
+          "tolerance": 0,
+          "explanation": "The lower quartile is (6 + 7)/2 = 6.5. The upper quartile is (15 + 20)/2 = 17.5. Subtract."
+        },
+        {
+          "id": "mmw-ps-37",
+          "type": "prob",
+          "points": 1,
+          "text": "A dataset has Q1 = 18 and Q3 = 34. Using the 1.5 × IQR rule, what is the smallest integer that would be an upper outlier?",
+          "unit": "",
+          "answer": 59,
+          "tolerance": 0,
+          "explanation": "IQR = 16 and the upper fence is 34 + 24 = 58. An outlier must exceed 58."
+        },
+        {
+          "id": "mmw-ps-38",
+          "type": "prob",
+          "points": 1,
+          "text": "The entire population of four delivery times is 6, 8, 10 and 12 minutes. Compute the population variance.",
+          "unit": "minutes²",
+          "answer": 5,
+          "tolerance": 0,
+          "explanation": "The mean is 9. Divide the sum of squared deviations, 20, by the population size 4."
+        },
+        {
+          "id": "mmw-ps-39",
+          "type": "prob",
+          "points": 1,
+          "text": "A random sample of five daily counts is 3, 5, 7, 9 and 11. Find the sample variance.",
+          "unit": "",
+          "answer": 10,
+          "tolerance": 0,
+          "explanation": "The mean is 7 and the squared deviations total 40. Divide by n − 1 = 4."
+        },
+        {
+          "id": "mmw-ps-40",
+          "type": "prob",
+          "points": 1,
+          "text": "A dataset has mean 50 and standard deviation 8. Each value x is converted to 3x + 10. Find the coefficient of variation of the transformed data as a percentage.",
+          "unit": "%",
+          "answer": 15,
+          "tolerance": 0,
+          "explanation": "The new mean is 160 and the standard deviation is 24. The shift changes only the mean. Compute 100 × 24/160."
+        },
+        {
+          "id": "mmw-ps-41",
+          "type": "prob",
+          "points": 1,
+          "text": "An entrance test has mean 62 and standard deviation 8. A second test has mean 500 and standard deviation 80. What second-test score has the same z-score as 74 on the first?",
+          "unit": "points",
+          "answer": 620,
+          "tolerance": 0,
+          "explanation": "The first z-score is (74 − 62)/8 = 1.5. Move 1.5 standard deviations above 500."
+        },
+        {
+          "id": "mmw-ps-42",
+          "type": "prob",
+          "points": 1,
+          "text": "A normal distribution of 2,400 scores has mean 70 and standard deviation 6. Using the 68–95–99.7 rule, about how many scores exceed 82?",
+          "unit": "scores",
+          "answer": 60,
+          "tolerance": 0,
+          "explanation": "82 is two standard deviations above the mean. Half of the 5% outside the middle 95% is in the upper tail."
+        },
+        {
+          "id": "mmw-ps-43",
+          "type": "prob",
+          "points": 1,
+          "text": "Commutes are normally distributed with mean 40 minutes and standard deviation 5 minutes. Using the 68–95–99.7 rule, approximately what percentage last between 35 and 50 minutes?",
+          "unit": "%",
+          "answer": 81.5,
+          "tolerance": 0,
+          "explanation": "The interval runs from z = −1 to z = 2. Add the 34% below the mean to the 47.5% above it within these limits."
+        },
+        {
+          "id": "mmw-ps-44",
+          "type": "prob",
+          "points": 1,
+          "text": "A scholarship goes to the highest 10% of a normally distributed exam. The mean is 68 and the standard deviation is 12. Using z = 1.282 for the 90th percentile, find the cutoff to two decimal places.",
+          "unit": "points",
+          "answer": 83.38,
+          "tolerance": 0,
+          "explanation": "Use x = μ + zσ. The cutoff is 68 + 1.282 × 12 = 83.384 before rounding."
+        },
+        {
+          "id": "mmw-ps-45",
+          "type": "prob",
+          "points": 1,
+          "text": "A regression predicts monthly electricity use as 85 + 2.4h kWh, where h is equipment operating hours. Actual use was 410 kWh for 125 hours. Find the residual (actual minus predicted).",
+          "unit": "kWh",
+          "answer": 25,
+          "tolerance": 0,
+          "explanation": "The prediction is 85 + 2.4 × 125 = 385. Subtract that amount from 410."
+        },
+        {
+          "id": "mmw-ps-46",
+          "type": "prob",
+          "points": 1,
+          "text": "For a least-squares line predicting y from x, r = 0.75, the standard deviations of x and y are 4 and 12, and the means are 10 and 60. Predict y at x = 14.",
+          "unit": "",
+          "answer": 69,
+          "tolerance": 0,
+          "explanation": "The slope is r × sᵧ/sₓ = 2.25. The line passes through (10, 60), so add 2.25 × 4 to 60."
+        },
+        {
+          "id": "mmw-ps-47",
+          "type": "prob",
+          "points": 1,
+          "text": "In a simple linear regression with an intercept, the correlation is −0.8. What percentage of the variation in the response is unexplained by the fitted line?",
+          "unit": "%",
+          "answer": 36,
+          "tolerance": 0,
+          "explanation": "The explained fraction is r² = 0.64. Subtract from 1 and convert to a percentage."
+        },
+        {
+          "id": "mmw-ps-48",
+          "type": "prob",
+          "points": 1,
+          "text": "Make a truth table for three independent propositions P, Q and R. In how many of the eight rows is (P OR Q) → R false? Use inclusive OR.",
+          "unit": "rows",
           "answer": 3,
-          "explanation": "The fee is paid once. The cap includes equality, so exactly 80 participants are allowed."
+          "tolerance": 0,
+          "explanation": "An implication fails when its premise is true and conclusion false. Set R false. Three of the four pairs for P and Q make the premise true."
         },
         {
-          "id": "mmw-4",
-          "type": "mc",
+          "id": "mmw-ps-49",
+          "type": "prob",
           "points": 1,
-          "text": "Of 120 students, 76 use the library, 58 use the study hub and 25 use neither. How many use both?",
-          "choices": [
-            "39",
-            "14",
-            "25",
-            "56"
-          ],
-          "answer": 0,
-          "explanation": "The union has 120 − 25 = 95 students. Inclusion–exclusion gives 76 + 58 − 95 = 39."
+          "text": "A rule says that if a student receives funding, the student must submit both forms. Among 80 funded students, 69 submitted form A, 66 submitted B and 60 submitted both. How many funded students violate the rule?",
+          "unit": "students",
+          "answer": 20,
+          "tolerance": 0,
+          "explanation": "Only the intersection satisfies the required conjunction. Subtract the 60 compliant students from 80."
         },
         {
-          "id": "mmw-5",
-          "type": "mc",
+          "id": "mmw-ps-50",
+          "type": "prob",
           "points": 1,
-          "text": "A relation pairs each enrolled student ID with the courses that student takes. Every student takes at least one course and some take several. Why is this not a function from IDs to individual courses?",
-          "choices": [
-            "Several IDs can share a course.",
-            "Some courses might have no students.",
-            "Some IDs have more than one output.",
-            "The two sets differ in size."
-          ],
-          "answer": 2,
-          "explanation": "A function assigns exactly one output to each input. Different inputs may share the same output."
+          "text": "For four independent propositions P, Q, R and S, how many truth assignments make both P → Q and R → S true?",
+          "unit": "assignments",
+          "answer": 9,
+          "tolerance": 0,
+          "explanation": "Each implication is true in three of its four input pairs. The pairs are independent, giving 3 × 3 combinations."
         },
         {
-          "id": "mmw-6",
-          "type": "mc",
+          "id": "mmw-ps-51",
+          "type": "prob",
           "points": 1,
-          "text": "For integers a and b, define a ★ b = a + b + ab. Which integer e satisfies a ★ e = e ★ a = a for every integer a?",
-          "choices": [
-            "−1",
-            "0",
-            "1",
-            "2"
-          ],
-          "answer": 1,
-          "explanation": "Taking a = 0 forces e = 0. Substitution gives a + 0 + a·0 = a in either order."
+          "text": "A cooperative lends ₱36,000 at 7.5% annual simple interest for 20 months. With no fees or earlier payments, how much is due at maturity?",
+          "unit": "pesos",
+          "answer": 40500,
+          "tolerance": 0,
+          "explanation": "Convert 20 months to 20/12 years. Interest is ₱4,500. Add the principal."
         },
         {
-          "id": "mmw-7",
-          "type": "mc",
+          "id": "mmw-ps-52",
+          "type": "prob",
           "points": 1,
-          "text": "A student verifies that the first n odd numbers sum to n² for n from 1 to 100. Which next step proves the claim for every positive integer?",
-          "choices": [
-            "Check the next 100 cases.",
-            "Plot the 100 sums against n.",
-            "Check one very large prime value of n.",
-            "Verify the base case and show that adding 2k + 1 to k² gives (k + 1)²."
-          ],
-          "answer": 3,
-          "explanation": "The base case is 1 = 1². The induction step carries the formula from each k to k + 1, covering all positive integers."
+          "text": "An investment grows to ₱47,200 in 3 years at 6% annual simple interest. Find the original principal.",
+          "unit": "pesos",
+          "answer": 40000,
+          "tolerance": 0,
+          "explanation": "Use A = P(1 + rt). Divide 47,200 by 1 + 0.06 × 3."
         },
         {
-          "id": "mmw-8",
-          "type": "mc",
+          "id": "mmw-ps-53",
+          "type": "prob",
           "points": 1,
-          "text": "A student solves a transport problem and obtains 4.2 buses. Which action best illustrates Pólya’s looking-back step?",
-          "choices": [
-            "Check that five buses meet the capacity need and four do not.",
-            "List the passenger count and bus capacity.",
-            "Choose division as the strategy.",
-            "Divide the number of passengers by capacity."
-          ],
-          "answer": 0,
-          "explanation": "Looking back checks whether the computed result makes sense under the original constraints. Buses must be hired in whole units."
+          "text": "A ₱25,000 loan earns ₱2,250 in simple interest over 18 months. Find the annual interest rate as a percentage.",
+          "unit": "%",
+          "answer": 6,
+          "tolerance": 0,
+          "explanation": "Divide interest by principal times years. The rate is 2,250/(25,000 × 1.5) = 0.06."
         },
         {
-          "id": "mmw-9",
-          "type": "mc",
+          "id": "mmw-ps-54",
+          "type": "prob",
           "points": 1,
-          "text": "At a workshop, every pair of 18 participants exchanges contact information once. How many exchanges take place?",
-          "choices": [
-            "306",
-            "162",
-            "153",
-            "171"
-          ],
-          "answer": 2,
-          "explanation": "Each person meets 17 others. Counting 18 × 17 counts each pair twice, giving 306/2 = 153."
+          "text": "₱18,000 is deposited at 8% nominal annual interest compounded quarterly. What is the balance after 18 months? Round to two decimal places.",
+          "unit": "pesos",
+          "answer": 20270.92,
+          "tolerance": 0,
+          "explanation": "The quarterly rate is 2% and 18 months spans six quarters. Evaluate 18,000 × 1.02⁶."
         },
         {
-          "id": "mmw-10",
-          "type": "mc",
+          "id": "mmw-ps-55",
+          "type": "prob",
           "points": 1,
-          "text": "Six commute times in minutes are 12, 14, 15, 17, 19 and 103. The last value is corrected to 43. How do the mean and median change?",
-          "choices": [
-            "Both decrease by 10.",
-            "The mean decreases by 10 and the median stays at 16.",
-            "The mean decreases by 60 and the median stays at 16.",
-            "The mean stays fixed and the median decreases by 10."
-          ],
-          "answer": 1,
-          "explanation": "The sum falls by 60 across six observations. The middle two times remain 15 and 17."
+          "text": "Two accounts each start with ₱50,000 at 6% per year. One uses simple interest and the other compounds annually. How much more does the compound account hold after 3 years? Round to two decimal places.",
+          "unit": "pesos",
+          "answer": 550.8,
+          "tolerance": 0,
+          "explanation": "Subtract the simple balance of ₱59,000 from 50,000 × 1.06³."
         },
         {
-          "id": "mmw-11",
-          "type": "mc",
+          "id": "mmw-ps-56",
+          "type": "prob",
           "points": 1,
-          "text": "Class A has 20 students with mean score 84. Class B has 30 students with mean score 74 on the same test. What is the combined mean?",
-          "choices": [
-            "79",
-            "80",
-            "76",
-            "78"
-          ],
-          "answer": 3,
-          "explanation": "Weight each mean by class size. (20 × 84 + 30 × 74) / 50 = 78."
+          "text": "A student needs ₱30,000 in 2 years. How much should be deposited today at 5% annual interest compounded annually? Round the present value to two decimal places.",
+          "unit": "pesos",
+          "answer": 27210.88,
+          "tolerance": 0,
+          "explanation": "Discount the future amount for two compounding periods by dividing 30,000 by 1.05²."
         },
         {
-          "id": "mmw-12",
-          "type": "mc",
+          "id": "mmw-ps-57",
+          "type": "prob",
           "points": 1,
-          "text": "Two sections have the same mean of 75. Their population standard deviations are 4 and 12. What is the ratio of the second section’s variance to the first section’s variance?",
-          "choices": [
-            "9",
-            "3",
-            "8",
-            "36"
-          ],
-          "answer": 0,
-          "explanation": "Variance is the square of the standard deviation. The ratio is 12² / 4² = 9."
+          "text": "A bank advertises 12% nominal annual interest compounded monthly. Find the effective annual yield as a percentage, rounded to two decimal places.",
+          "unit": "%",
+          "answer": 12.68,
+          "tolerance": 0,
+          "explanation": "The monthly rate is 1%. Compute 100 × (1.01¹² − 1), rounding only at the end."
         },
         {
-          "id": "mmw-13",
-          "type": "mc",
+          "id": "mmw-ps-58",
+          "type": "prob",
           "points": 1,
-          "text": "Ana scored 86 on a test with mean 74 and standard deviation 8. Ben scored 90 on another test with mean 80 and standard deviation 10. Who scored higher relative to their own group, using z-scores?",
-          "choices": [
-            "Ben by 4 standard deviations",
-            "Ben by 0.5 standard deviations",
-            "Ana by 0.5 standard deviations",
-            "They have equal z-scores."
-          ],
-          "answer": 2,
-          "explanation": "Ana’s z-score is (86 − 74)/8 = 1.5. Ben’s is (90 − 80)/10 = 1.0."
+          "text": "An investor buys 200 shares at ₱48 each and pays ₱80 in purchase fees. Later the shares sell for ₱55 each with ₱100 in selling fees. Dividends total ₱300. Find the net profit.",
+          "unit": "pesos",
+          "answer": 1520,
+          "tolerance": 0,
+          "explanation": "The capital gain before fees is 200 × 7. Add ₱300 in dividends and subtract ₱180 in fees."
         },
         {
-          "id": "mmw-14",
-          "type": "mc",
+          "id": "mmw-ps-59",
+          "type": "prob",
           "points": 1,
-          "text": "Scores follow a normal distribution with mean 70 and standard deviation 5. Using the 68–95–99.7 rule, approximately what percentage of scores exceed 80?",
-          "choices": [
-            "5%",
-            "2.5%",
-            "16%",
-            "0.15%"
-          ],
-          "answer": 1,
-          "explanation": "80 is two standard deviations above the mean. About 5% lie outside the two-standard-deviation interval, split equally between the tails."
+          "text": "A bond with ₱20,000 face value pays a 7% annual coupon in two equal installments. It was bought for ₱17,500. Find the current yield as a percentage using the annual coupon income.",
+          "unit": "%",
+          "answer": 8,
+          "tolerance": 0,
+          "explanation": "Both installments total ₱1,400 per year. Divide by the purchase price and multiply by 100."
         },
         {
-          "id": "mmw-15",
-          "type": "mc",
+          "id": "mmw-ps-60",
+          "type": "prob",
           "points": 1,
-          "text": "A regression predicts a test score of 52 + 3.5h for h weekly study hours. A student studies 6 hours and scores 78. What is the residual, defined as observed minus predicted?",
-          "choices": [
-            "−5",
-            "21",
-            "73",
-            "+5"
-          ],
-          "answer": 3,
-          "explanation": "The prediction is 52 + 3.5 × 6 = 73. The observed score exceeds it by 5 points."
-        },
-        {
-          "id": "mmw-16",
-          "type": "mc",
-          "points": 1,
-          "text": "A survey finds r = −0.78 between commuting time and attendance rate. Which interpretation is warranted?",
-          "choices": [
-            "Longer commutes tend to accompany lower attendance, but the survey alone cannot establish causation.",
-            "Each extra minute causes attendance to fall by 0.78 percentage points.",
-            "Exactly 78% of students with long commutes are absent.",
-            "Commuting time explains 78% of the variation in attendance in a simple linear regression."
-          ],
-          "answer": 0,
-          "explanation": "Correlation measures linear association. It gives no slope or causal effect. In a simple regression with an intercept, r² is about 0.61."
-        },
-        {
-          "id": "mmw-17",
-          "type": "mc",
-          "points": 1,
-          "text": "A cooperative lends ₱24,000 at 6% annual simple interest for 15 months. What is the total due at maturity if there are no fees or earlier payments?",
-          "choices": [
-            "₱1,800",
-            "₱25,440",
-            "₱25,800",
-            "₱26,160"
-          ],
-          "answer": 2,
-          "explanation": "Convert 15 months to 1.25 years. Interest is 24,000 × 0.06 × 1.25 = ₱1,800. Add the principal."
-        },
-        {
-          "id": "mmw-18",
-          "type": "mc",
-          "points": 1,
-          "text": "₱10,000 earns 8% nominal annual interest compounded quarterly. How much more does it earn in one year than 8% simple interest on the same principal? Round to the nearest centavo.",
-          "choices": [
-            "₱32.00",
-            "₱24.32",
-            "₱824.32",
-            "₱16.00"
-          ],
-          "answer": 1,
-          "explanation": "Quarterly compounding gives 10,000(1.02)⁴ = 10,824.3216. Subtract the simple-interest balance of ₱10,800."
-        },
-        {
-          "id": "mmw-19",
-          "type": "mc",
-          "points": 1,
-          "text": "A bond with face value ₱10,000 pays an annual coupon of 6% of face value. An investor buys it for ₱9,600. What is the current yield, defined as annual coupon divided by purchase price?",
-          "choices": [
-            "4.00%",
-            "5.76%",
-            "6.00%",
-            "6.25%"
-          ],
-          "answer": 3,
-          "explanation": "The annual coupon is ₱600. The current yield is 600 / 9,600 = 0.0625."
-        },
-        {
-          "id": "mmw-20",
-          "type": "mc",
-          "points": 1,
-          "text": "A policy states that every approved project has a budget and a timeline. Which observation refutes the policy?",
-          "choices": [
-            "An approved project has a budget but lacks a timeline.",
-            "An unapproved project has both documents.",
-            "An unapproved project lacks both documents.",
-            "An approved project has both documents."
-          ],
-          "answer": 0,
-          "explanation": "The negation requires at least one approved project missing a budget or a timeline. An unapproved project cannot refute the implication."
-        },
-        {
-          "id": "mmw-21",
-          "type": "mc",
-          "points": 1,
-          "text": "If a report is audited, it has supporting documents. A report has supporting documents. Assuming the rule holds, what follows?",
-          "choices": [
-            "It must have been audited.",
-            "It cannot have been audited.",
-            "Its audit status is undetermined.",
-            "The rule must be false."
-          ],
-          "answer": 2,
-          "explanation": "The documents are necessary for an audit under this rule. Inferring an audit from the documents alone affirms the consequent."
-        },
-        {
-          "id": "mmw-22",
-          "type": "mc",
-          "points": 1,
-          "text": "Which statement is logically equivalent to ‘If a student submits the form, then the student receives a receipt’?",
-          "choices": [
-            "If the student receives a receipt, the student submitted the form.",
-            "If the student receives no receipt, the student did not submit the form.",
-            "If the student does not submit the form, the student receives no receipt.",
-            "The student submits the form if and only if the student receives a receipt."
-          ],
-          "answer": 1,
-          "explanation": "The contrapositive of P → Q is ¬Q → ¬P. Both are false only when P is true and Q is false."
-        },
-        {
-          "id": "mmw-23",
-          "type": "mc",
-          "points": 1,
-          "text": "All peer tutors are trained volunteers. Some peer tutors are science majors. Which conclusion must be true?",
-          "choices": [
-            "All science majors are trained volunteers.",
-            "All trained volunteers are peer tutors.",
-            "Some science majors are not trained volunteers.",
-            "Some trained volunteers are science majors."
-          ],
-          "answer": 3,
-          "explanation": "The peer tutors who are science majors also belong to the set of trained volunteers."
-        },
-        {
-          "id": "mmw-24",
-          "type": "mc",
-          "points": 1,
-          "text": "A stock bought for ₱50 pays a ₱2 dividend and is sold for ₱53 after one year. Ignoring fees and taxes, what is the total return as a percentage of the purchase price?",
-          "choices": [
-            "10%",
-            "6%",
-            "4%",
-            "9.43%"
-          ],
-          "answer": 0,
-          "explanation": "The capital gain is ₱3 and the dividend is ₱2. Divide the total gain of ₱5 by the original ₱50."
-        },
-        {
-          "id": "mmw-25",
-          "type": "mc",
-          "points": 1,
-          "text": "A campus survey reports that 90% of respondents have reliable internet. It was distributed only through a live online class. What most directly threatens the use of this estimate for all students?",
-          "choices": [
-            "The proportion is less than 100%.",
-            "The survey reports a percentage instead of a count.",
-            "Students with unreliable internet may be underrepresented.",
-            "A larger sample from the same online class would necessarily decrease the estimate."
-          ],
-          "answer": 2,
-          "explanation": "Students who cannot connect are less likely to be reached. Increasing the sample within that same group may preserve the coverage bias."
+          "text": "An investor splits ₱80,000 between two accounts earning 4% and 7% annual simple interest. Total interest after one year is ₱4,700. How much was invested at 7%?",
+          "unit": "pesos",
+          "answer": 50000,
+          "tolerance": 0,
+          "explanation": "At 4% alone, interest would be ₱3,200. The extra ₱1,500 comes from the 3-percentage-point difference. Divide 1,500 by 0.03."
         }
       ]
     }

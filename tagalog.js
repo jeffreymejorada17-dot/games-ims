@@ -1,7 +1,8 @@
 window.gamesTagalog = {
   'College':'Kolehiyo',
   'Explore quizzes for Grades 1–10 or take the college quiz in Mathematics in the Modern World (TGED 09).':'Tuklasin ang mga pagsusulit para sa Baitang 1–10 o sagutan ang pagsusulit sa kolehiyo sa Mathematics in the Modern World (TGED 09).',
-  'Apply patterns, mathematical language, logic, statistics and finance to everyday decisions. Choose one answer per question. Each question is worth one point.':'Gamitin ang mga padron, wika ng matematika, lohika, estadistika at pananalapi sa pang-araw-araw na pagpapasya. Pumili ng isang sagot sa bawat tanong. Bawat tanong ay may isang puntos.',
+  'Jump to a question':'Pumunta sa tanong',
+  'Solve 60 problems for 1 point each. Enter only the number, without units or symbols. For 15%, enter 15. Keep full precision until the last step and round only when asked.':'Lutasin ang 60 problema na tig-iisang puntos. Numero lang ang ilagay, walang yunit o simbolo. Para sa 15%, ilagay ang 15. Huwag mag-round off hanggang sa huling hakbang at gawin lamang ito kung hinihingi.',
   'Both Practice and Exam send your name, section, answers and score to the course Google Sheet. Wait for confirmation after submitting.':'Sa pagsasanay at pagsusulit, ipapadala sa Google Sheet ng kurso ang iyong pangalan, seksyon, mga sagot at marka. Hintayin ang kumpirmasyon pagkatapos magsumite.',
   'Games IMs':'Games IMs','My Progress':'Aking pag-unlad','Your answer':'Sagot mo','Sound on/off':'Buksan o patayin ang tunog',
   'Grade 2 · Blue':'Baitang 2 · Asul','Grade 3 · Orange':'Baitang 3 · Kahel','BLUE = GRADE 2':'ASUL = BAITANG 2','ORANGE = GRADE 3':'KAHEL = BAITANG 3',
