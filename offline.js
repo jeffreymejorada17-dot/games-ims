@@ -1,4 +1,4 @@
-// Games IMs: offline app + scores that wait for the internet.
+(function(){var s=document.createElement("script");s.src="music.js";document.head.appendChild(s)})(); // Games IMs: offline app + scores that wait for the internet. Also loads the background music.
 (function () {
     const KEY = "gamesims.pendingScores";
     const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
