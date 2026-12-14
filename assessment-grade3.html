@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563eb">
+<title>Math Assessment (Grade 3) | Games IMs</title>
+<style>
+  :root{
+    --blue:#2563eb; --blue-dark:#1d4ed8; --blue-soft:#eff6ff;
+    --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
+    --good:#16a34a; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2;
+    --sun:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:#f8fafc;line-height:1.5}
+  header{background:var(--blue);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  header h1{margin:0;font-size:1.35rem}
+  header nav a{color:#fff;text-decoration:none;margin-left:16px;font-weight:600;opacity:.9}
+  header nav a:hover{opacity:1;text-decoration:underline}
+  main{max-width:760px;margin:24px auto;padding:0 16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+  h2{margin-top:0;color:var(--blue-dark)}
+  label{font-weight:600;display:block;margin:14px 0 6px}
+  input[type=text]{width:100%;padding:12px;font-size:1.05rem;border:2px solid var(--line);border-radius:10px}
+  input[type=text]:focus{outline:none;border-color:var(--blue)}
+  .grade-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grade-pick button{padding:18px;font-size:1.15rem;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--ink)}
+  .grade-pick button.sel{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-dark)}
+  .games{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+  .games li{background:var(--blue-soft);color:var(--blue-dark);border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:600}
+  .btn{display:inline-block;padding:12px 22px;font-size:1.05rem;font-weight:700;border-radius:10px;border:none;cursor:pointer;background:var(--blue);color:#fff}
+  .btn:hover{background:var(--blue-dark)}
+  .btn:disabled{background:#94a3b8;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .btn.ghost:hover{background:var(--blue-soft)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .hint{color:var(--muted);font-size:.92rem}
+  .progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 18px}
+  .progress div{height:100%;background:var(--sun);transition:width .3s}
+  .badge{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700}
+  .qtext{font-size:1.35rem;font-weight:600;margin:16px 0}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;font-size:1.15rem;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink)}
+  .opt:hover{border-color:#93c5fd}
+  .opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+  .opt .let{flex:none;width:32px;height:32px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700}
+  .opt.sel .let{background:var(--blue);color:#fff}
+  .speak{background:none;border:2px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:.95rem}
+  .score{text-align:center}
+  .score .big{font-size:3rem;font-weight:800;color:var(--blue-dark);margin:6px 0}
+  .score .remark{font-size:1.2rem;font-weight:700}
+  table{width:100%;border-collapse:collapse;margin-top:14px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+  th{background:var(--blue-soft);color:var(--blue-dark)}
+  .review-item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+  .review-item.ok{border-left:6px solid var(--good)}
+  .review-item.no{border-left:6px solid var(--bad)}
+  .tag{font-weight:700;font-size:.85rem;padding:2px 8px;border-radius:6px}
+  .tag.ok{background:var(--good-soft);color:var(--good)}
+  .tag.no{background:var(--bad-soft);color:var(--bad)}
+  .why{color:var(--muted);margin-top:6px}
+  .hidden{display:none}
+  footer{text-align:center;color:var(--muted);padding:24px;font-size:.9rem}
+  @media print{
+    header nav,.no-print,footer{display:none!important}
+    body{background:#fff}
+    .card{box-shadow:none;border:none;padding:0}
+    .review-item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎮 Games IMs</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="math-games-collection.html">Math Games</a>
+    <a href="quiz.html">Quizzes</a>
+  </nav>
+</header>
+
+<main>
+  <!-- START SCREEN -->
+  <section id="start" class="card">
+    <h2>📝 Math Assessment: Grade 3</h2>
+    <p>Show what you learned from the Games IMs math games! Read each question and choose the best answer.</p>
+    <ul class="games" id="gameList"></ul>
+
+    <label for="name">Your name</label>
+    <input type="text" id="name" placeholder="Type your name" autocomplete="off">
+
+
+    <div class="row">
+      <span class="hint">15 items · Multiple choice · 🔊 tap “Read aloud” to hear a question</span>
+      <button class="btn" id="startBtn" disabled>Start ▶</button>
+    </div>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="quiz" class="card hidden">
+    <div class="row" style="margin-top:0">
+      <span class="badge" id="qGame"></span>
+      <span class="hint" id="qCount"></span>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="row" style="margin-top:0;justify-content:flex-end">
+      <button class="speak no-print" id="speakBtn" type="button">🔊 Read aloud</button>
+    </div>
+    <p class="qtext" id="qText"></p>
+    <div class="opts" id="opts"></div>
+    <div class="row">
+      <button class="btn ghost" id="backBtn">◀ Back</button>
+      <button class="btn" id="nextBtn" disabled>Next ▶</button>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="result" class="card hidden">
+    <div class="score">
+      <h2 id="rTitle">Great job!</h2>
+      <div class="hint" id="rWho"></div>
+      <div class="big" id="rScore"></div>
+      <div class="remark" id="rRemark"></div>
+    </div>
+
+    <h3>Score per game</h3>
+    <table>
+      <thead><tr><th>Game / Skill</th><th>Score</th></tr></thead>
+      <tbody id="rTable"></tbody>
+    </table>
+
+    <div class="row no-print">
+      <button class="btn ghost" id="againBtn">↺ Try again</button>
+      <button class="btn" id="printBtn">🖨 Print result</button>
+    </div>
+
+    <div class="row no-print" style="justify-content:center;margin-top:28px">
+      <button class="btn" id="showAnsBtn">👀 Show the answers</button>
+    </div>
+    <div id="reviewWrap" class="hidden">
+      <h3 style="margin-top:28px">Check your answers</h3>
+      <div id="review"></div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Games IMs | Interactive Learning Materials · Learn Through Play. Explore Through Discovery.</footer>
+
+<script>
+const GAMES = {
+  factory: "🏭 Number Factory: Place Value",
+  racing:  "🏎️ Racing: Addition & Subtraction",
+  pinball: "🎯 Pinball: Multiplication & Division",
+  cafe:    "🍰 Fraction Café: Fractions",
+  bridge:  "🌉 Bridge Builder: Money, Time & Measurement",
+  world:   "🌍 World Builder: Shapes",
+  detective:"🔍 Detective: Patterns"
+};
+
+// a = index of the correct option
+const BANK = {
+  2: [
+    {g:"factory", q:"In the number 457, what is the value of the digit 5?", o:["5","50","500","57"], a:1, w:"5 is in the tens place, so its value is 5 tens = 50."},
+    {g:"factory", q:"Which number has 3 hundreds, 0 tens, and 8 ones?", o:["38","308","380","803"], a:1, w:"3 hundreds = 300, 0 tens = 0, 8 ones = 8. 300 + 0 + 8 = 308."},
+    {g:"factory", q:"Which number is the GREATEST?", o:["698","869","896","689"], a:2, w:"Compare the hundreds first: 8 is bigger than 6. Then compare the tens: 9 is bigger than 6. So 896 is the greatest."},
+    {g:"racing", q:"236 + 145 = ?", o:["381","371","391","281"], a:0, w:"Ones: 6 + 5 = 11, write 1 and carry 1. Tens: 3 + 4 + 1 = 8. Hundreds: 2 + 1 = 3. The answer is 381."},
+    {g:"racing", q:"502 − 178 = ?", o:["324","334","424","376"], a:0, w:"Regroup, then subtract: 502 − 178 = 324. Check it: 324 + 178 = 502."},
+    {g:"racing", q:"Ana has 125 stickers. Her friend gives her 48 more. How many stickers does Ana have now?", o:["163","173","183","77"], a:1, w:"“Gives her more” means add: 125 + 48 = 173."},
+    {g:"pinball", q:"4 × 5 = ?", o:["9","20","25","45"], a:1, w:"4 groups of 5: 5 + 5 + 5 + 5 = 20."},
+    {g:"pinball", q:"Which one shows 3 groups of 2?", o:["2 + 2 + 2","3 + 2","3 + 3","2 + 2"], a:0, w:"3 groups of 2 means you add 2 three times: 2 + 2 + 2 = 6."},
+    {g:"pinball", q:"10 × 3 = ?", o:["13","30","33","103"], a:1, w:"3 groups of 10 = 10 + 10 + 10 = 30."},
+    {g:"cafe", q:"A pizza is cut into 4 equal parts. Ben eats 1 part. What fraction of the pizza did Ben eat?", o:["1/2","1/3","1/4","4/1"], a:2, w:"1 part out of 4 equal parts is 1/4 (one-fourth)."},
+    {g:"cafe", q:"Which fraction is the GREATEST?", o:["1/2","1/3","1/5","1/8"], a:0, w:"When the top number is 1, fewer parts means bigger parts. Halves are the biggest, so 1/2 is the greatest."},
+    {g:"bridge", q:"You have one ₱20 bill and three ₱5 coins. How much money do you have?", o:["₱23","₱25","₱35","₱45"], a:2, w:"Three ₱5 coins = ₱15. ₱20 + ₱15 = ₱35."},
+    {g:"bridge", q:"The short hand of the clock points to 3. The long hand points to 12. What time is it?", o:["12:03","3:00","3:12","12:15"], a:1, w:"The short hand shows the hour (3). The long hand on 12 means “o’clock.” It is 3:00."},
+    {g:"world", q:"How many sides does a triangle have?", o:["2","3","4","5"], a:1, w:"“Tri” means three. A triangle has 3 sides and 3 corners."},
+    {g:"detective", q:"What comes next? 5, 10, 15, 20, ___", o:["21","22","25","30"], a:2, w:"The pattern adds 5 each time (skip counting by 5s). 20 + 5 = 25."}
+  ],
+  3: [
+    {g:"factory", q:"In the number 4,732, what is the value of the digit 7?", o:["7","70","700","7,000"], a:2, w:"7 is in the hundreds place, so its value is 7 hundreds = 700."},
+    {g:"factory", q:"Round 3,468 to the nearest hundred.", o:["3,400","3,500","3,000","3,470"], a:1, w:"Look at the tens digit: 6. Since 6 is 5 or more, round up. 3,468 → 3,500."},
+    {g:"racing", q:"3,478 + 2,365 = ?", o:["5,733","5,833","5,843","6,843"], a:2, w:"Add and regroup: 8 + 5 = 13, 7 + 6 + 1 = 14, 4 + 3 + 1 = 8, 3 + 2 = 5. The answer is 5,843."},
+    {g:"racing", q:"6,005 − 2,348 = ?", o:["3,657","3,757","4,343","4,667"], a:0, w:"Regroup across the zeros: 6,005 − 2,348 = 3,657. Check it: 3,657 + 2,348 = 6,005."},
+    {g:"racing", q:"A library has 1,250 books. It gives away 475 books. How many books are left?", o:["775","825","875","1,725"], a:0, w:"“Gives away” means subtract: 1,250 − 475 = 775."},
+    {g:"pinball", q:"7 × 8 = ?", o:["48","54","56","63"], a:2, w:"7 × 8 = 56. Tip: “5, 6, 7, 8” → 56 = 7 × 8."},
+    {g:"pinball", q:"23 × 3 = ?", o:["26","66","69","96"], a:2, w:"3 × 3 ones = 9 ones. 3 × 2 tens = 6 tens. 60 + 9 = 69."},
+    {g:"pinball", q:"36 ÷ 4 = ?", o:["6","8","9","32"], a:2, w:"Think: 4 × ? = 36. Since 4 × 9 = 36, the answer is 9."},
+    {g:"pinball", q:"There are 6 boxes. Each box has 8 crayons. How many crayons are there in all?", o:["14","42","48","54"], a:2, w:"Equal groups means multiply: 6 × 8 = 48."},
+    {g:"cafe", q:"Which fraction is equal to 1/2?", o:["1/4","2/3","2/4","3/4"], a:2, w:"2/4 means 2 out of 4 equal parts, which is half of the whole. So 2/4 = 1/2."},
+    {g:"cafe", q:"Which fraction is the SMALLEST?", o:["3/8","5/8","6/8","7/8"], a:0, w:"All are eighths (same bottom number). Compare the top numbers: 3 is the smallest, so 3/8 is the smallest."},
+    {g:"bridge", q:"1 meter = ___ centimeters", o:["10","50","100","1,000"], a:2, w:"There are 100 centimeters in 1 meter."},
+    {g:"bridge", q:"Mia buys a pencil for ₱12 and a notebook for ₱25. She pays ₱50. How much is her change?", o:["₱13","₱15","₱23","₱37"], a:0, w:"Total cost: ₱12 + ₱25 = ₱37. Change: ₱50 − ₱37 = ₱13."},
+    {g:"world", q:"I have 4 sides and 4 square corners. Only my opposite sides are equal. What shape am I?", o:["Square","Rectangle","Triangle","Pentagon"], a:1, w:"A rectangle has 4 square corners and its opposite sides are equal. A square has ALL 4 sides equal."},
+    {g:"detective", q:"What comes next? 3, 7, 11, 15, ___", o:["17","18","19","20"], a:2, w:"The pattern adds 4 each time. 15 + 4 = 19."}
+  ]
+};
+
+const LETTERS = ["A","B","C","D"];
+let grade = "3", items = [], answers = [], idx = 0;
+const $ = id => document.getElementById(id);
+const show = id => ["start","quiz","result"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+
+// Start screen
+$("gameList").innerHTML = Object.values(GAMES).map(g => `<li>${g.split(":")[0]}</li>`).join("");
+$("name").oninput = checkStart;
+function checkStart(){ $("startBtn").disabled = !$("name").value.trim(); }
+
+$("startBtn").onclick = () => {
+  items = BANK[grade]; answers = new Array(items.length).fill(null); idx = 0;
+  show("quiz"); renderQ();
+};
+
+function renderQ(){
+  const it = items[idx];
+  $("qGame").textContent = GAMES[it.g].split(":")[0];
+  $("qCount").textContent = `Question ${idx+1} of ${items.length}`;
+  $("bar").style.width = `${(idx)/items.length*100}%`;
+  $("qText").textContent = `${idx+1}. ${it.q}`;
+  $("opts").innerHTML = it.o.map((t,i) =>
+    `<button class="opt ${answers[idx]===i?'sel':''}" data-i="${i}"><span class="let">${LETTERS[i]}</span><span>${t}</span></button>`).join("");
+  $("opts").querySelectorAll(".opt").forEach(b => b.onclick = () => { answers[idx] = +b.dataset.i; renderQ(); });
+  $("backBtn").style.visibility = idx === 0 ? "hidden" : "visible";
+  $("nextBtn").disabled = answers[idx] === null;
+  $("nextBtn").textContent = idx === items.length-1 ? "Finish ✔" : "Next ▶";
+}
+$("backBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
+$("nextBtn").onclick = () => {
+  if (answers[idx] === null) return;
+  if (idx < items.length-1){ idx++; renderQ(); } else finish();
+};
+
+$("speakBtn").onclick = () => {
+  if (!("speechSynthesis" in window)) return;
+  const it = items[idx];
+  const text = it.q.replace(/___/g,"blank").replace(/₱/g,"pesos ") + ". " +
+    it.o.map((t,i)=>`${LETTERS[i]}: ${t.replace(/₱/g,"")}${t.includes("₱")?" pesos":""}`).join(". ");
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = 0.85;
+  speechSynthesis.speak(u);
+};
+
+function remark(p){
+  if (p >= 90) return ["Outstanding! 🌟", "#16a34a"];
+  if (p >= 85) return ["Very Satisfactory! 👏", "#16a34a"];
+  if (p >= 80) return ["Satisfactory 👍", "#2563eb"];
+  if (p >= 75) return ["Fairly Satisfactory 🙂", "#f59e0b"];
+  return ["Keep practicing! Play the games again 💪", "#dc2626"];
+}
+
+function finish(){
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  const score = items.reduce((s,it,i) => s + (answers[i] === it.a ? 1 : 0), 0);
+  const pct = Math.round(score/items.length*100);
+  const [rm, col] = remark(pct);
+  const name = $("name").value.trim();
+  $("rTitle").textContent = pct >= 75 ? `Great job, ${name}!` : `Nice try, ${name}!`;
+  $("rWho").textContent = `Grade ${grade} · ${new Date().toLocaleDateString()}`;
+  $("rScore").textContent = `${score} / ${items.length}  (${pct}%)`;
+  $("rRemark").textContent = rm; $("rRemark").style.color = col;
+
+  const per = {};
+  items.forEach((it,i) => { per[it.g] = per[it.g] || [0,0]; per[it.g][1]++; if (answers[i] === it.a) per[it.g][0]++; });
+  $("rTable").innerHTML = Object.entries(per).map(([g,[c,t]]) =>
+    `<tr><td>${GAMES[g]}</td><td>${c} / ${t}${c<t?' <span class="hint">· play this game again</span>':' ✅'}</td></tr>`).join("");
+
+  $("review").innerHTML = items.map((it,i) => {
+    const ok = answers[i] === it.a;
+    return `<div class="review-item ${ok?'ok':'no'}">
+      <div><span class="tag ${ok?'ok':'no'}">${ok?'✔ Correct':'✘ Wrong'}</span> <strong>${i+1}. ${it.q}</strong></div>
+      <div style="margin-top:6px">Your answer: <strong>${LETTERS[answers[i]]}. ${it.o[answers[i]]}</strong>${ok?'':` · Correct answer: <strong>${LETTERS[it.a]}. ${it.o[it.a]}</strong>`}</div>
+      <div class="why">💡 ${it.w}</div></div>`;
+  }).join("");
+
+  try {
+    const log = JSON.parse(localStorage.getItem("gamesims_assessment") || "[]");
+    log.push({name, grade, score, total: items.length, pct, date: new Date().toISOString()});
+    localStorage.setItem("gamesims_assessment", JSON.stringify(log));
+  } catch(e) {}
+
+  $("reviewWrap").classList.add("hidden");
+  $("showAnsBtn").parentElement.classList.remove("hidden");
+  show("result"); window.scrollTo(0,0);
+}
+
+$("showAnsBtn").onclick = () => {
+  $("reviewWrap").classList.remove("hidden");
+  $("showAnsBtn").parentElement.classList.add("hidden");
+  $("reviewWrap").scrollIntoView({behavior:"smooth"});
+};
+
+$("againBtn").onclick = () => { show("start"); window.scrollTo(0,0); };
+$("printBtn").onclick = () => window.print();
+</script>
+</body>
+</html>
