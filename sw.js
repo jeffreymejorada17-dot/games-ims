@@ -1,11 +1,13 @@
 // Games IMs offline support.
 // When you change any file on the site, raise VERSION by 1 so phones download the new copy.
-const VERSION = "games-ims-v2";
+const VERSION = "games-ims-v4";
 const FILES = [
   "./",
   "Great-Scientists-Reviewer.pdf",
   "IS4-Typed-Notes.pdf",
   "Integrated-Science-Reviewer.pdf",
+  "assessment-grade2.html",
+  "assessment-grade3.html",
   "classroom.css",
   "classroom.js",
   "icons/apple-touch-icon.png",

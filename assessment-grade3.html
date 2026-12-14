@@ -27,6 +27,10 @@
   .grade-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .grade-pick button{padding:18px;font-size:1.15rem;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--ink)}
   .grade-pick button.sel{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-dark)}
+  .count-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .count-pick button{padding:16px;font-size:1.15rem;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--ink)}
+  .count-pick button small{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
+  .count-pick button.sel{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-dark)}
   .games{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
   .games li{background:var(--blue-soft);color:var(--blue-dark);border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:600}
   .btn{display:inline-block;padding:12px 22px;font-size:1.05rem;font-weight:700;border-radius:10px;border:none;cursor:pointer;background:var(--blue);color:#fff}
@@ -91,8 +95,15 @@
     <input type="text" id="name" placeholder="Type your name" autocomplete="off">
 
 
+    <label>How many items?</label>
+    <div class="count-pick">
+      <button type="button" data-n="5">5 items<small>Quick check</small></button>
+      <button type="button" data-n="10">10 items<small>Short test</small></button>
+      <button type="button" data-n="15">15 items<small>Full test</small></button>
+    </div>
+
     <div class="row">
-      <span class="hint">15 items · Multiple choice · 🔊 tap “Read aloud” to hear a question</span>
+      <span class="hint">Multiple choice · 🔊 tap “Read aloud” to hear a question</span>
       <button class="btn" id="startBtn" disabled>Start ▶</button>
     </div>
   </section>
@@ -203,11 +214,29 @@ const show = id => ["start","quiz","result"].forEach(s => $(s).classList.toggle(
 
 // Start screen
 $("gameList").innerHTML = Object.values(GAMES).map(g => `<li>${g.split(":")[0]}</li>`).join("");
+let count = null;
+document.querySelectorAll(".count-pick button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".count-pick button").forEach(x => x.classList.remove("sel"));
+  b.classList.add("sel"); count = +b.dataset.n; checkStart();
+});
 $("name").oninput = checkStart;
-function checkStart(){ $("startBtn").disabled = !$("name").value.trim(); }
+function checkStart(){ $("startBtn").disabled = !($("name").value.trim() && count); }
+
+// Pick items so every skill is covered: one from each game in turn, random within a game.
+const ORDER = ["factory","racing","pinball","cafe","bridge","world","detective"];
+function pickItems(bank, n){
+  if (n >= bank.length) return bank.slice();
+  const groups = ORDER.map(g => bank.map((it,i) => ({it,i})).filter(x => x.it.g === g)
+                                    .sort(() => Math.random() - 0.5));
+  const chosen = [];
+  while (chosen.length < n) {
+    for (const grp of groups) { if (chosen.length < n && grp.length) chosen.push(grp.shift()); }
+  }
+  return chosen.sort((a,b) => a.i - b.i).map(x => x.it);
+}
 
 $("startBtn").onclick = () => {
-  items = BANK[grade]; answers = new Array(items.length).fill(null); idx = 0;
+  items = pickItems(BANK[grade], count); answers = new Array(items.length).fill(null); idx = 0;
   show("quiz"); renderQ();
 };
 
@@ -255,7 +284,7 @@ function finish(){
   const [rm, col] = remark(pct);
   const name = $("name").value.trim();
   $("rTitle").textContent = pct >= 75 ? `Great job, ${name}!` : `Nice try, ${name}!`;
-  $("rWho").textContent = `Grade ${grade} · ${new Date().toLocaleDateString()}`;
+  $("rWho").textContent = `Grade ${grade} · ${items.length} items · ${new Date().toLocaleDateString()}`;
   $("rScore").textContent = `${score} / ${items.length}  (${pct}%)`;
   $("rRemark").textContent = rm; $("rRemark").style.color = col;
 
@@ -289,7 +318,7 @@ $("showAnsBtn").onclick = () => {
   $("reviewWrap").scrollIntoView({behavior:"smooth"});
 };
 
-$("againBtn").onclick = () => { show("start"); window.scrollTo(0,0); };
+$("againBtn").onclick = () => { show("start"); window.scrollTo(0,0); };  // name and item count stay selected
 $("printBtn").onclick = () => window.print();
 </script>
 </body>
