@@ -52,6 +52,12 @@ function recordResult(container, player, score, total) {
             status.textContent = "Score saved for your teacher.";
         } catch (err) {
             console.warn("Score not saved:", err);
+            // No internet: keep the score on this device and send it later.
+            if (window.queueScore && (!navigator.onLine || err instanceof TypeError)) {
+                window.queueScore(resultsEndpoint, {...result, playedAt: new Date().toISOString()});
+                status.textContent = "No internet right now. Your score is saved on this device and will be sent to your teacher automatically when there is internet.";
+                return;
+            }
             status.textContent = "Save could not be confirmed" + (err && err.message ? " (" + err.message + ")" : "") + ". ";
             const retry = document.createElement("button");
             retry.textContent = "Try saving again";

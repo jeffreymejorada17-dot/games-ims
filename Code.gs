@@ -4,7 +4,7 @@
 const SHEET_ID = "185xDS2DYu89s08eLsn3bS8Sek6yc4J22AdulDR4nGIM";
 const TAB = "Game Results";
 const HEADERS = ["Date and time", "Student", "Section", "Game", "Score", "Possible", "Percentage", "Remark", "Attempt ID"];
-const GAMES = {math: "Math Challenge", pinball: "Pinball Challenge", science: "Science Challenge", inventors: "Inventors Challenge"};
+const GAMES = {math: "Math Challenge", pinball: "Pinball Challenge", science: "Science Challenge", inventors: "Inventors Challenge", "let-challenge": "LET Challenge"};
 
 function reply(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
@@ -116,7 +116,10 @@ function doPost(e) {
       const ratio = r.score / r.total;
       const remark = ratio >= .9 ? "Outstanding!" : ratio >= .7 ? "Great job!" : ratio >= .5 ? "Good effort!" : "Keep practicing!";
       const text = v => "'" + v.trim();
-      sheet.appendRow([new Date(), text(r.name), text(r.section), GAMES[r.game], r.score, r.total, ratio, remark, r.id]);
+      // Scores played offline carry the time they were played (accepted if within the last 60 days).
+      const played = typeof r.playedAt === "string" ? new Date(r.playedAt) : null;
+      const when = played && !isNaN(played) && played <= new Date() && (new Date() - played) < 60 * 864e5 ? played : new Date();
+      sheet.appendRow([when, text(r.name), text(r.section), GAMES[r.game], r.score, r.total, ratio, remark, r.id]);
       sheet.getRange(sheet.getLastRow(), 7).setNumberFormat("0%");
       SpreadsheetApp.flush();
     }

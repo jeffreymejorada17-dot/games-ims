@@ -2,6 +2,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PBXLT839"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -223,6 +227,14 @@ footer {
         </div>
 
         <div class="game-card">
+            <div class="game-icon">🎓</div>
+            <h3>LET Challenge</h3>
+            <p>516 board-exam style items for the Licensure Examination for Teachers: General Education, Professional Education and Elementary Math & Science, with rationales.</p>
+            <button data-game="let-challenge">
+                Play LET Challenge
+            </button>
+        </div>
+        <div class="game-card">
             <div class="game-icon">🧑‍🔬</div>
             <h3>Inventors Challenge</h3>
             <p>Match great scientists with their inventions and discoveries, from Tesla's AC motor to Ada Lovelace's first algorithm.</p>
@@ -257,7 +269,7 @@ footer {
 
 <script>
 const byId = id => document.getElementById(id);
-const gameNames = {quiz: "Quizzes", "math-games-collection": "Math Games Collection", math: "Math Challenge", pinball: "Pinball Challenge", science: "Science Challenge", inventors: "Inventors Challenge"};
+const gameNames = {quiz: "Quizzes", "math-games-collection": "Math Games Collection", math: "Math Challenge", pinball: "Pinball Challenge", science: "Science Challenge", inventors: "Inventors Challenge", "let-challenge": "LET Challenge"};
 let selected;
 function updatePlayers() {
     const pair = selected === "pinball" && byId("players").value === "two";
@@ -296,5 +308,6 @@ window.addEventListener("pageshow", () => {
     if (Object.hasOwn(gameNames, game)) chooseGame(game);
 });
 </script>
+<script src="offline.js"></script>
 </body>
 </html>

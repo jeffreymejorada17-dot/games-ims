@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quizzes | Games IMs</title>
@@ -130,6 +134,83 @@ table.t tr:hover td{background:#f8faff}
 .chart{width:100%;height:auto}
 .sr{position:absolute;left:-9999px}
 @media(max-width:600px){header.site nav a{margin-left:10px;font-size:.92rem}.qtext{font-size:1.08rem}.panel{padding:15px}}
+/* ===== Games IMs Teacher Hub ===== */
+.hub{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+.hub>*{min-width:0}
+.hub-side{background:#fff;border-radius:22px;box-shadow:0 5px 18px rgba(0,0,0,.07);padding:16px 12px;position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+.hub-brand{display:flex;gap:10px;align-items:center;padding:4px 8px 12px;border-bottom:2px dashed var(--line);margin-bottom:8px}
+.hub-logo{width:42px;height:42px;border-radius:14px;background:conic-gradient(from 200deg,#3155c9,#7798ff,#ffcf4a,#1fa463,#3155c9);display:grid;place-items:center;font-size:22px;box-shadow:inset 0 0 0 4px #fff}
+.hub-brand b{display:block;font-size:1.02rem}.hub-brand span{font-size:.78rem;color:var(--muted)}
+.hub-nav{display:flex;flex-direction:column;gap:3px}
+.hub-nav button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:10px 12px;border-radius:14px;font-weight:bold;color:var(--ink);cursor:pointer;text-align:left;font-size:.95rem}
+.hub-nav button:hover{background:#f0f4ff}
+.hub-nav button.on{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 6px 14px #3155c955}
+.hub-nav button .ico{width:26px;text-align:center;font-size:1.1rem}
+.hub-nav button .cnt{margin-left:auto;background:var(--yellow);color:#24304a;border-radius:20px;padding:1px 8px;font-size:.75rem}
+.hub-nav .sep{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:10px 12px 2px}
+.hub-me{margin-top:10px;border-top:2px dashed var(--line);padding:12px 8px 0;display:flex;gap:10px;align-items:center}
+.hub-av{width:38px;height:38px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:900;color:#24304a;flex:none}
+.hub-me b{display:block;font-size:.92rem}.hub-me button{border:0;background:none;color:var(--blue);cursor:pointer;font-size:.78rem;padding:0;font-weight:bold}
+.hub-main{min-width:0}
+.hub-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.hub-top h2{font-size:clamp(1.35rem,3vw,1.8rem)}
+.hub-top .sub{color:var(--muted);font-size:.92rem}
+main:has(.hub){max-width:1340px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.kpi{position:relative;border-radius:20px;padding:16px 16px 14px;color:#fff;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.08);min-height:112px;border:0;text-align:left;font:inherit;cursor:pointer}
+.kpi::after{content:"";position:absolute;right:-24px;bottom:-24px;width:96px;height:96px;border-radius:50%;background:#ffffff22}
+.kpi .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;font-weight:bold;opacity:.92}
+.kpi .val{font-size:2.1rem;font-weight:900;line-height:1.15;margin:4px 0 2px}
+.kpi .hint{font-size:.8rem;opacity:.92}
+.kpi .em{position:absolute;right:14px;top:12px;font-size:1.6rem;z-index:1}
+.k1{background:linear-gradient(135deg,#3155c9,#6f8cff)}.k2{background:linear-gradient(135deg,#0ca678,#4cd4a5)}.k3{background:linear-gradient(135deg,#f08c00,#ffc04d)}.k4{background:linear-gradient(135deg,#7048e8,#a98bff)}.k5{background:linear-gradient(135deg,#e64980,#ff8cba)}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-bottom:14px}
+.hcard{background:#fff;border-radius:20px;padding:18px;box-shadow:0 5px 18px rgba(0,0,0,.07)}
+.wide{grid-column:span 2}
+@media(max-width:860px){.wide{grid-column:auto}}
+.hcard h3{font-size:1.02rem;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.hcard .big{font-size:2.2rem;font-weight:900}
+.meter{height:12px;background:#e8eefc;border-radius:10px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#f08c00,#ffcf4a,#1fa463)}
+.ring{width:118px;height:118px;flex:none}
+.mini-list{list-style:none;display:grid;gap:6px}
+.mini-list li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:#f6f8ff;font-size:.9rem}
+.mini-list li .r{margin-left:auto;font-weight:bold;white-space:nowrap}
+.chip{display:inline-block;border-radius:20px;padding:2px 9px;font-size:.74rem;font-weight:bold;background:#eef2fd}
+.spark{display:flex;align-items:flex-end;gap:4px;height:110px;padding-top:6px}
+.spark div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.spark i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#7798ff,#3155c9);min-height:3px}
+.spark i.z{background:#e3e9f7}
+.spark span{font-size:.66rem;color:var(--muted)}
+/* calendar */
+.cal-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.cal-head h3{margin:0 8px 0 0;min-width:170px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dow{font-size:.75rem;font-weight:bold;color:var(--muted);text-align:center;padding:4px 0}
+.cal .day{min-width:0;min-height:96px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:inherit}
+.cal .day:hover{border-color:var(--blue2)}
+.cal .day.out{opacity:.45}
+.cal .day.today{border-color:var(--blue);box-shadow:0 0 0 2px #3155c933}
+.cal .day .n{font-weight:900;font-size:.9rem}
+.cal .day.today .n{background:var(--blue);color:#fff;border-radius:8px;padding:0 7px;align-self:flex-start}
+.ev{font-size:.7rem;font-weight:bold;border-radius:7px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#24304a}
+.ev.test{background:#dbe4ff}.ev.note{background:#fff3bf}.ev.holiday{background:#ffe3e3}.ev.attendance{background:#d3f9d8}.ev.auto{background:#eef2fd;color:#3155c9}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:860px){
+  .hub{grid-template-columns:minmax(0,1fr)}
+  .hgrid{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi .val{font-size:1.7rem}
+  .hub-side{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px}
+  .hub-brand{border:0;margin:0;padding:4px}
+  .hub-nav{flex-direction:row;overflow-x:auto;width:100%;gap:6px;padding-bottom:4px}
+  .hub-nav button{white-space:nowrap;width:auto;padding:8px 12px}
+  .hub-nav .sep{display:none}
+  .hub-me{display:none}
+  .cal .day{min-height:64px;padding:4px}.cal .ev{display:none}.cal .day .dots{display:flex}
+}
+.cal .day .dots{display:none;gap:3px;flex-wrap:wrap}.cal .day .dots i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+@media print{.hub-side,.hub-top .row{display:none}.hub{display:block}}
 </style>
 <link rel="stylesheet" href="language.css">
 <link rel="stylesheet" href="mobile.css">
@@ -853,16 +934,208 @@ function barChart(items, max = 100, suffix = '%') {
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${items.map(([label, v], i) => `<text x="${L - 8}" y="${i * row + 21}" font-size="12" text-anchor="end" fill="#24304a">${esc(String(label).slice(0, 30))}</text><rect x="${L}" y="${i * row + 6}" width="${Math.max(2, (W - L - 60) * v / max)}" height="20" rx="6" fill="${suffix === '%' ? (v >= PASS_MARK ? '#1fa463' : v >= 50 ? '#f08c00' : '#e5484d') : '#3155c9'}"/><text x="${L + Math.max(2, (W - L - 60) * v / max) + 6}" y="${i * row + 21}" font-size="12" font-weight="bold" fill="#24304a">${v}${suffix}</text>`).join('')}</svg>`;
 }
 /* ================= TEACHER: SHEET SETUP, LOGIN + DASHBOARD ================= */
+/* ================= TEACHER HUB (Games IMs) ================= */
+// Short-lived cache so switching between hub pages does not reload the Google Sheet every time.
+const HUBC = { t: 0, quizzes: null, attempts: null };
+const hubFresh = () => Date.now() - HUBC.t < 60000;
+function hubForget() { HUBC.t = 0; HUBC.quizzes = HUBC.attempts = null; }
+(() => {
+  const q0 = DB.quizzes.bind(DB), a0 = DB.attempts.bind(DB);
+  DB.quizzes = async (all = false) => { if (!all) return q0(false); if (HUBC.quizzes && hubFresh()) return HUBC.quizzes; HUBC.quizzes = await q0(true); HUBC.t = HUBC.t || Date.now(); return HUBC.quizzes; };
+  DB.attempts = async () => { if (HUBC.attempts && hubFresh()) return HUBC.attempts; HUBC.attempts = await a0(); HUBC.t = HUBC.t || Date.now(); return HUBC.attempts; };
+  ['saveQuiz', 'deleteQuiz', 'gradeAttempt', 'deleteAttempt'].forEach(k => { const f = DB[k].bind(DB); DB[k] = async (...x) => { const r = await f(...x); hubForget(); return r; }; });
+})();
+const HUB_PAGES = [
+  ['sep', 'Dashboard'], ['overview', '🏠', 'Overview'], ['calendar', '📅', 'Class calendar'],
+  ['sep', 'Quizzes'], ['quizzes', '📚', 'My quizzes'], ['bank', '🗂️', 'Question bank'], ['grade', '📝', 'To check'],
+  ['sep', 'Learners'], ['students', '👥', 'Students'], ['results', '📊', 'Results'], ['summary', '📈', 'Class summary']
+];
+const teacherName = () => local.get('teacherName', '') || 'Teacher';
+const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Magandang umaga' : h < 18 ? 'Magandang hapon' : 'Magandang gabi'; };
+const avgOf = arr => arr.length ? round2(arr.reduce((s, a) => s + a.percent, 0) / arr.length) : 0;
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const stuKey = a => norm(a.name) + '|' + norm(a.section);
+
 async function teacher() {
   if (!isTeacher()) return teacherLogin();
-  const tab = sess.get('ttab', 'quizzes');
-  app.innerHTML = `<section class="hero"><div class="row"><div class="grow"><h2>🧑‍🏫 Teacher Dashboard</h2><p>📗 Connected to your Google Sheet. Quizzes and student results are saved in <b>${currentApi() === sharedApi ? 'Teacher Quizzes and Quiz Results' : 'your connected quiz tabs'}</b>.</p></div><button class="btn sec" id="logout">🔒 Log out</button></div></section>
-    <div class="tabs" role="tablist">${[['quizzes', '📚 My quizzes'], ['results', '📊 Results'], ['grade', '📝 To check'], ['summary', '📈 Class summary']].map(([k, n]) => `<button role="tab" data-tab="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}</div><div id="tabBody"><div class="panel empty">Loading from your Google Sheet…</div></div>`;
-  $('#logout').onclick = () => { sess.set('tpw', null); toast('Logged out.'); router(); };
-  $$('[data-tab]').forEach(b => b.onclick = () => { sess.set('ttab', b.dataset.tab); teacher(); });
-  try { await ({ quizzes: tabQuizzes, results: tabResults, grade: tabGrade, summary: tabSummary })[tab]($('#tabBody')); }
-  catch (e) { $('#tabBody').innerHTML = `<div class="panel fb no">⚠️ ${esc(e.message)}</div>`; if (/password/i.test(e.message)) sess.set('tpw', null); }
+  let tab = sess.get('ttab', 'overview');
+  if (!HUB_PAGES.some(p => p[0] === tab)) tab = 'overview';
+  const nm = teacherName();
+  app.innerHTML = `<div class="hub"><aside class="hub-side"><div class="hub-brand"><div class="hub-logo">🎓</div><div><b>Games IMs</b><span>Teacher Hub</span></div></div>
+      <nav class="hub-nav" aria-label="Teacher pages">${HUB_PAGES.map(p => p[0] === 'sep' ? `<div class="sep">${p[1]}</div>` : `<button data-tab="${p[0]}" class="${tab === p[0] ? 'on' : ''}"><span class="ico">${p[1]}</span>${p[2]}<span class="cnt" data-cnt="${p[0]}" hidden></span></button>`).join('')}</nav>
+      <div class="hub-me"><div class="hub-av">${esc(nm.trim().charAt(0).toUpperCase() || 'T')}</div><div><b>${esc(nm)}</b><button id="rename">✏️ Change name</button> · <button id="logout">🔒 Log out</button></div></div></aside>
+    <section class="hub-main"><div class="hub-top"><div class="grow"><h2 id="hubTitle"></h2><div class="sub">📗 Connected to ${currentApi() === sharedApi ? 'the shared class Google Sheet' : 'your own Google Sheet'} · <span id="synced">loading…</span></div></div>
+      <div class="row"><button class="btn sec sm" id="reload">🔄 Reload data</button><button class="btn good sm" id="hubNew">➕ New quiz</button></div></div>
+      <div id="student"></div><div id="tabBody"><div class="panel empty">Loading from your Google Sheet…</div></div></section></div>`;
+  $('#hubTitle').textContent = tab === 'overview' ? `${greet()}, ${nm}! 👋` : HUB_PAGES.find(p => p[0] === tab)[2];
+  $('#logout').onclick = () => { sess.set('tpw', null); hubForget(); toast('Logged out.'); router(); };
+  $('#rename').onclick = () => { const v = prompt('Your name on the Teacher Hub (e.g. Ms. Reyes):', local.get('teacherName', '')); if (v !== null) { local.set('teacherName', v.trim().slice(0, 40)); teacher(); } };
+  $('#reload').onclick = () => { hubForget(); teacher(); };
+  $('#hubNew').onclick = () => { sess.set('draft', null); location.hash = '#/edit/new'; };
+  $$('[data-tab]').forEach(b => b.onclick = () => { sess.set('ttab', b.dataset.tab); $('#student').innerHTML = ''; teacher(); });
+  try {
+    const [quizzes, attempts] = await Promise.all([DB.quizzes(true), DB.attempts()]);
+    $('#synced').textContent = 'updated ' + new Date(HUBC.t || Date.now()).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    const pend = attempts.filter(a => !a.preview && a.pending > 0).length, c = $('[data-cnt="grade"]');
+    if (pend) { c.textContent = pend; c.hidden = false; }
+    const pages = { overview: tabOverview, calendar: tabCalendar, quizzes: tabQuizzes, bank: tabBank, grade: tabGrade, students: tabStudents, results: tabResults, summary: tabSummary };
+    await pages[tab]($('#tabBody'), quizzes, attempts.filter(a => !a.preview));
+  } catch (e) { $('#tabBody').innerHTML = `<div class="panel fb no">⚠️ ${esc(e.message)}</div>`; if (/password/i.test(e.message)) sess.set('tpw', null); }
 }
+const goTab = t => { sess.set('ttab', t); teacher(); };
+
+/* ---------- Overview ---------- */
+function ringSvg(pct, color) {
+  const r = 46, c = 2 * Math.PI * r, v = Math.max(0, Math.min(100, pct));
+  return `<svg class="ring" viewBox="0 0 118 118" role="img" aria-label="${v}%"><circle cx="59" cy="59" r="${r}" fill="none" stroke="#e8eefc" stroke-width="14"/><circle cx="59" cy="59" r="${r}" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c * v / 100} ${c}" transform="rotate(-90 59 59)"/><text x="59" y="66" text-anchor="middle" font-size="22" font-weight="900" fill="#24304a">${Math.round(v)}%</text></svg>`;
+}
+async function tabOverview(box, quizzes, all) {
+  const pub = quizzes.filter(q => q.published).length;
+  const students = new Map(); all.forEach(a => { const k = stuKey(a); (students.get(k) || students.set(k, { name: a.name, section: a.section, list: [] }).get(k)).list.push(a); });
+  const avg = avgOf(all), pass = all.length ? Math.round(all.filter(a => a.percent >= PASS_MARK).length / all.length * 100) : 0;
+  const pend = all.filter(a => a.pending > 0).length;
+  const qCount = quizzes.reduce((s, q) => s + q.questions.length, 0);
+  const byType = {}; quizzes.forEach(q => q.questions.forEach(x => byType[x.type] = (byType[x.type] || 0) + 1));
+  const usedQ = new Set(); all.forEach(a => (a.details || []).forEach(d => usedQ.add(a.quizId + '|' + d.qid)));
+  const byQuiz = {}; all.forEach(a => (byQuiz[a.quizId] = byQuiz[a.quizId] || { t: a.quizTitle, l: [] }).l.push(a));
+  const ranked = Object.values(byQuiz).map(x => ({ t: x.t, n: x.l.length, p: avgOf(x.l) })).sort((a, b) => b.p - a.p);
+  const top = ranked[0];
+  const days = [...Array(14)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 13 + i); return d; });
+  const perDay = days.map(d => all.filter(a => dayKey(a.finishedAt) === dayKey(d)).length), maxDay = Math.max(1, ...perDay);
+  const studs = [...students.values()].map(s => ({ ...s, avg: avgOf(s.list), last: Math.max(...s.list.map(a => a.finishedAt)) }));
+  const help = studs.filter(s => s.avg < PASS_MARK).sort((a, b) => a.avg - b.avg).slice(0, 5);
+  const stars = studs.filter(s => s.list.length).sort((a, b) => b.avg - a.avg || b.list.length - a.list.length).slice(0, 5);
+  const recent = all.slice().sort((a, b) => b.finishedAt - a.finishedAt).slice(0, 6);
+  const todayEv = calEvents(quizzes, all).filter(e => e.day === dayKey(Date.now()));
+  const kpi = (cls, em, lbl, val, hint, tab) => `<button class="kpi ${cls}" data-go="${tab}"><span class="em">${em}</span><div class="lbl">${lbl}</div><div class="val">${val}</div><div class="hint">${hint}</div></button>`;
+  box.innerHTML = `<div class="kpis">
+      ${kpi('k1', '📚', 'Total quizzes', quizzes.length, `${quizzes.length - pub} draft${quizzes.length - pub === 1 ? '' : 's'}`, 'quizzes')}
+      ${kpi('k2', '🚀', 'Published', pub, 'open to students now', 'quizzes')}
+      ${kpi('k3', '📥', 'Submissions', all.length, `${perDay[13]} today`, 'results')}
+      ${kpi('k4', '👥', 'Students', students.size, `${new Set(all.map(a => norm(a.section))).size} section(s)`, 'students')}
+      ${kpi('k5', '📝', 'To check', pend, pend ? 'short answers waiting' : 'all caught up 🎉', 'grade')}</div>
+    <div class="hgrid">
+      <div class="hcard"><h3>📊 Average score</h3><div class="row" style="flex-wrap:nowrap">${ringSvg(avg, avg >= PASS_MARK ? '#1fa463' : avg >= 50 ? '#f08c00' : '#e5484d')}<div><div class="big">${avg}%</div><div class="muted small">across ${all.length} submission${all.length === 1 ? '' : 's'}</div><div class="meter" style="width:150px"><i style="width:${pass}%"></i></div><div class="small"><b>${pass}%</b> passed (≥ ${PASS_MARK}%)</div></div></div></div>
+      <div class="hcard"><h3>🏆 Top performing quiz</h3>${top ? `<b style="font-size:1.05rem">${esc(top.t)}</b><div class="big" style="color:var(--good)">${top.p}%</div><div class="muted small">${top.n} submission${top.n === 1 ? '' : 's'}</div>${ranked.length > 1 ? `<div class="small" style="margin-top:8px">Needs review: <b>${esc(ranked[ranked.length - 1].t)}</b> · ${ranked[ranked.length - 1].p}%</div>` : ''}` : '<p class="muted">No submissions yet. Share a student link to get started.</p>'}</div>
+      <div class="hcard"><h3>🗂️ Question bank</h3><div class="row" style="gap:22px"><div><div class="big">${qCount}</div><div class="muted small">questions</div></div><div><div class="big">${usedQ.size}</div><div class="muted small">answered by students</div></div></div>
+        <div class="row" style="gap:5px;margin:8px 0">${Object.entries(byType).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([t, n]) => `<span class="chip">${TYPES[t]?.i || ''} ${TYPES[t]?.n || t} · ${n}</span>`).join('')}</div><button class="btn sm sec" data-go="bank">Manage questions ▶</button></div></div>
+    <div class="hgrid">
+      <div class="hcard wide" style="min-width:0"><h3>📈 Submissions · last 14 days</h3><div class="spark">${perDay.map((n, i) => `<div title="${days[i].toDateString()}: ${n}"><b class="small">${n || ''}</b><i class="${n ? '' : 'z'}" style="height:${Math.max(3, n / maxDay * 80)}%"></i><span>${days[i].getDate()}</span></div>`).join('')}</div></div>
+      <div class="hcard"><h3>📅 Today</h3>${todayEv.length ? `<ul class="mini-list">${todayEv.slice(0, 5).map(e => `<li><span class="ev ${e.kind}">${esc(e.label)}</span></li>`).join('')}</ul>` : '<p class="muted small">Nothing scheduled today.</p>'}<button class="btn sm sec" data-go="calendar" style="margin-top:10px">Open calendar ▶</button></div></div>
+    <div class="hgrid">
+      <div class="hcard"><h3>🌟 Star learners</h3>${stars.length ? `<ul class="mini-list">${stars.map((s, i) => `<li><span>${['🥇', '🥈', '🥉', '⭐', '⭐'][i]}</span><a href="#" data-stu="${esc(s.name)}|${esc(s.section)}"><b>${esc(s.name)}</b></a><span class="chip">${esc(s.section)}</span><span class="r">${s.avg}%</span></li>`).join('')}</ul>` : '<p class="muted small">No students yet.</p>'}</div>
+      <div class="hcard"><h3>🤝 Needs a little help</h3>${help.length ? `<ul class="mini-list">${help.map(s => `<li><a href="#" data-stu="${esc(s.name)}|${esc(s.section)}"><b>${esc(s.name)}</b></a><span class="chip">${esc(s.section)}</span><span class="r" style="color:var(--bad)">${s.avg}%</span></li>`).join('')}</ul>` : `<p class="muted small">${all.length ? 'Everyone is at or above the passing mark. 🎉' : 'No students yet.'}</p>`}</div>
+      <div class="hcard"><h3>🕒 Recent activity</h3>${recent.length ? `<ul class="mini-list">${recent.map(a => `<li><span>${MODES[a.mode]?.i || '📝'}</span><span><b>${esc(a.name)}</b> <span class="muted small">· ${esc(a.quizTitle)}</span></span><a class="r" href="#/result/${encodeURIComponent(a.id)}" style="color:${a.percent >= PASS_MARK ? 'var(--good)' : 'var(--bad)'}">${a.percent}%</a></li>`).join('')}</ul>` : '<p class="muted small">No activity yet.</p>'}</div></div>`;
+  hubWire(box, all);
+}
+function hubWire(box, all) {
+  $$('[data-go]', box).forEach(b => b.onclick = () => goTab(b.dataset.go));
+  $$('[data-stu]', box).forEach(l => l.onclick = e => { e.preventDefault(); const [n, s] = l.dataset.stu.split('|'); studentPanel(all, n, s); });
+}
+
+/* ---------- Students ---------- */
+async function tabStudents(box, quizzes, all) {
+  const m = new Map(); all.forEach(a => { const k = stuKey(a); (m.get(k) || m.set(k, { name: a.name, section: a.section, list: [] }).get(k)).list.push(a); });
+  const rows = [...m.values()].map(s => { const l = s.list.sort((a, b) => a.finishedAt - b.finishedAt), n = l.length; const trend = n >= 2 ? round2(l[n - 1].percent - l[0].percent) : 0;
+    return { ...s, n, avg: avgOf(l), best: Math.max(...l.map(a => a.percent)), last: l[n - 1].finishedAt, trend, quizzes: new Set(l.map(a => a.quizId)).size }; });
+  const secs = [...new Set(rows.map(r => r.section))].sort();
+  const f = sess.get('stuF', { q: '', sec: '', sort: 'name' });
+  box.innerHTML = `<div class="panel"><div class="filters" style="grid-template-columns:2fr 1fr 1fr"><label class="f s">🔎 Search<input type="search" id="sq" value="${esc(f.q)}" placeholder="Student name"></label>
+      <label class="f">Section<select id="ss"><option value="">All sections</option>${secs.map(s => `<option ${s === f.sec ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
+      <label class="f">Sort by<select id="so">${[['name', 'Name (A–Z)'], ['avg', 'Average (high → low)'], ['low', 'Average (low → high)'], ['n', 'Most attempts'], ['last', 'Most recent']].map(([v, t]) => `<option value="${v}" ${f.sort === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+      <div class="row" style="margin-top:10px"><span class="grow muted" id="scount"></span><button class="btn yel sm" id="scsv">⬇️ Export class list</button></div></div>
+    <div class="panel"><div class="tbl-wrap" style="max-height:600px"><table class="t" id="st"></table></div></div>`;
+  let shown = [];
+  const draw = () => {
+    const F = { q: $('#sq').value, sec: $('#ss').value, sort: $('#so').value }; sess.set('stuF', F);
+    shown = rows.filter(r => (!F.q || norm(r.name).includes(norm(F.q))) && (!F.sec || r.section === F.sec));
+    const by = { name: (a, b) => a.name.localeCompare(b.name), avg: (a, b) => b.avg - a.avg, low: (a, b) => a.avg - b.avg, n: (a, b) => b.n - a.n, last: (a, b) => b.last - a.last }[F.sort];
+    shown.sort(by);
+    $('#scount').textContent = `${shown.length} student${shown.length === 1 ? '' : 's'}` + (shown.length ? ` · class average ${round2(shown.reduce((s, r) => s + r.avg, 0) / shown.length)}%` : '');
+    $('#st').innerHTML = `<tr><th>Student</th><th>Section</th><th>Attempts</th><th>Quizzes</th><th>Average</th><th>Best</th><th>Progress</th><th>Last active</th><th>Status</th></tr>` + (shown.length ? shown.map(r => `<tr><td><a href="#" data-stu="${esc(r.name)}|${esc(r.section)}"><b>${esc(r.name)}</b></a></td><td>${esc(r.section)}</td><td>${r.n}</td><td>${r.quizzes}</td>
+      <td><b style="color:${r.avg >= PASS_MARK ? 'var(--good)' : 'var(--bad)'}">${r.avg}%</b></td><td>${r.best}%</td><td>${r.n < 2 ? '<span class="muted">—</span>' : r.trend > 0 ? `<b style="color:var(--good)">▲ ${r.trend}</b>` : r.trend < 0 ? `<b style="color:var(--bad)">▼ ${Math.abs(r.trend)}</b>` : '＝'}</td>
+      <td class="small">${fmtDate(r.last)}</td><td>${r.avg >= 90 ? '<span class="pill done">🌟 Excellent</span>' : r.avg >= PASS_MARK ? '<span class="pill done">On track</span>' : '<span class="pill pend">Needs help</span>'}</td></tr>`).join('') : '<tr><td colspan="9" class="empty">No students yet.</td></tr>');
+    $$('[data-stu]', box).forEach(l => l.onclick = e => { e.preventDefault(); const [n, s] = l.dataset.stu.split('|'); studentPanel(all, n, s); });
+  };
+  ['#sq', '#ss', '#so'].forEach(s => $(s).addEventListener('input', draw));
+  $('#scsv').onclick = () => {
+    if (!shown.length) { toast('Nothing to export.', 'bad'); return; }
+    const cell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const lines = [['Student', 'Section', 'Attempts', 'Quizzes', 'Average %', 'Best %', 'Change %', 'Last active'], ...shown.map(r => [r.name, r.section, r.n, r.quizzes, r.avg, r.best, r.trend, new Date(r.last).toLocaleString()])].map(r => r.map(cell).join(','));
+    download(`class-list-${new Date().toISOString().slice(0, 10)}.csv`, '﻿' + lines.join('\r\n'), 'text/csv'); toast('⬇️ Class list downloaded.', 'good');
+  };
+  draw();
+}
+
+/* ---------- Question bank ---------- */
+async function tabBank(box, quizzes, all) {
+  const stat = {}; all.forEach(a => (a.details || []).forEach(d => { if (d.status === 'pending') return; const k = a.quizId + '|' + d.qid; stat[k] = stat[k] || { n: 0, ok: 0 }; stat[k].n++; stat[k].ok += d.max ? d.earned / d.max : 0; }));
+  const items = []; quizzes.forEach(q => q.questions.forEach((x, i) => { const s = stat[q.id + '|' + x.id]; items.push({ q, x, i, n: s ? s.n : 0, p: s ? round2(s.ok / s.n * 100) : null }); }));
+  const f = sess.get('bankF', { q: '', type: '', subj: '', sort: 'quiz' });
+  box.innerHTML = `<div class="panel"><div class="filters" style="grid-template-columns:2fr 1fr 1fr 1fr"><label class="f s">🔎 Search questions<input type="search" id="bq" value="${esc(f.q)}" placeholder="Words in the question"></label>
+      <label class="f">Type<select id="bt"><option value="">All types</option>${Object.entries(TYPES).map(([k, t]) => `<option value="${k}" ${f.type === k ? 'selected' : ''}>${t.i} ${t.n}</option>`).join('')}</select></label>
+      <label class="f">Subject<select id="bs"><option value="">All subjects</option>${SUBJECTS.map(s => `<option ${f.subj === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
+      <label class="f">Sort<select id="bo">${[['quiz', 'By quiz'], ['hard', 'Most missed first'], ['easy', 'Easiest first'], ['unused', 'Not yet answered']].map(([v, t]) => `<option value="${v}" ${f.sort === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+      <p class="small muted" style="margin-top:8px" id="bcount"></p></div><div id="bl"></div>`;
+  const draw = () => {
+    const F = { q: $('#bq').value, type: $('#bt').value, subj: $('#bs').value, sort: $('#bo').value }; sess.set('bankF', F);
+    let L = items.filter(it => (!F.q || norm(it.x.text).includes(norm(F.q))) && (!F.type || it.x.type === F.type) && (!F.subj || it.q.subject === F.subj));
+    if (F.sort === 'hard') L = L.filter(it => it.p !== null).sort((a, b) => a.p - b.p);
+    if (F.sort === 'easy') L = L.filter(it => it.p !== null).sort((a, b) => b.p - a.p);
+    if (F.sort === 'unused') L = L.filter(it => !it.n);
+    $('#bcount').textContent = `${L.length} of ${items.length} questions`;
+    $('#bl').innerHTML = L.length ? `<div class="panel"><div class="tbl-wrap" style="max-height:620px"><table class="t"><tr><th>#</th><th>Question</th><th>Type</th><th>Quiz</th><th>Points</th><th>Answered</th><th>% correct</th><th></th></tr>${L.slice(0, 400).map(it => `<tr><td>${it.i + 1}</td><td>${esc(String(it.x.text || '').replace(/\[\[(.+?)\]\]/g, '___').slice(0, 160))}</td><td class="small">${TYPES[it.x.type]?.i || ''} ${TYPES[it.x.type]?.n || it.x.type}</td><td class="small">${SUBJ_ICON[it.q.subject] || ''} ${esc(it.q.title)}</td><td>${it.x.points || 1}</td><td>${it.n}</td>
+      <td>${it.p === null ? '<span class="muted">—</span>' : `<b style="color:${it.p >= PASS_MARK ? 'var(--good)' : it.p >= 50 ? 'var(--warn)' : 'var(--bad)'}">${it.p}%</b>`}</td><td><a class="btn sm sec" href="#/edit/${encodeURIComponent(it.q.id)}">✏️</a></td></tr>`).join('')}</table></div>${L.length > 400 ? '<p class="small muted" style="margin-top:6px">Showing the first 400. Use the search to narrow down.</p>' : ''}</div>` : '<div class="panel empty">No questions match.</div>';
+  };
+  ['#bq', '#bt', '#bs', '#bo'].forEach(s => $(s).addEventListener('input', draw));
+  draw();
+}
+
+/* ---------- Class calendar ---------- */
+// Quiz activity is filled in automatically; the teacher's own entries are saved on this device.
+const calKey = () => 'calendar.' + (currentApi() || 'shared');
+const calMine = () => local.get(calKey(), []);
+function calEvents(quizzes, all) {
+  const out = calMine().map(e => ({ ...e, mine: true }));
+  const g = {}; all.forEach(a => { const k = dayKey(a.finishedAt) + '|' + a.quizId; (g[k] = g[k] || { day: dayKey(a.finishedAt), t: a.quizTitle, n: 0 }).n++; });
+  Object.values(g).forEach(x => out.push({ day: x.day, kind: 'auto', label: `📥 ${x.n} · ${x.t}` }));
+  return out;
+}
+const EV_KINDS = { test: '📝 Test', note: '🗒️ Note', holiday: '🎉 Holiday', attendance: '✅ Attendance' };
+async function tabCalendar(box, quizzes, all) {
+  const base = sess.get('calMonth', null), now = new Date();
+  const y = base ? base[0] : now.getFullYear(), m = base ? base[1] : now.getMonth();
+  const first = new Date(y, m, 1), start = new Date(y, m, 1 - first.getDay());
+  const evs = calEvents(quizzes, all), byDay = {}; evs.forEach(e => (byDay[e.day] = byDay[e.day] || []).push(e));
+  const cells = [...Array(42)].map((_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d; });
+  const lastRowNeeded = cells.slice(35).some(d => d.getMonth() === m);
+  box.innerHTML = `<div class="panel"><div class="cal-head"><h3>${first.toLocaleDateString([], { month: 'long', year: 'numeric' })}</h3>
+      <button class="btn sm sec" id="cprev">◀</button><button class="btn sm sec" id="ctoday">Today</button><button class="btn sm sec" id="cnext">▶</button><span class="grow"></span><button class="btn sm good" id="cadd">➕ Add entry</button></div>
+    <div class="cal">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<div class="dow">${d}</div>`).join('')}
+      ${cells.slice(0, lastRowNeeded ? 42 : 35).map(d => { const k = dayKey(d), L = byDay[k] || []; return `<button class="day ${d.getMonth() !== m ? 'out' : ''} ${k === dayKey(now) ? 'today' : ''}" data-day="${k}"><span class="n">${d.getDate()}</span>${L.slice(0, 3).map(e => `<span class="ev ${e.kind}">${esc(e.mine ? EV_KINDS[e.kind].split(' ')[0] + ' ' + e.label : e.label)}</span>`).join('')}${L.length > 3 ? `<span class="small muted">+${L.length - 3} more</span>` : ''}<span class="dots">${L.slice(0, 4).map(() => '<i></i>').join('')}</span></button>`; }).join('')}</div>
+    <div class="legend"><span class="ev auto">📥 Quiz submissions (automatic)</span>${Object.entries(EV_KINDS).map(([k, t]) => `<span class="ev ${k}">${t}</span>`).join('')}</div>
+    <p class="small muted" style="margin-top:8px">Your own entries are saved on this device and browser. Use ⬇️ to keep a copy.</p>
+    <div class="row" style="margin-top:6px"><button class="btn sm sec" id="cexp">⬇️ Download my entries</button><label class="btn sm sec">⬆️ Restore entries<input type="file" id="cimp" accept=".json" hidden></label></div></div>`;
+  const setMonth = (yy, mm) => { const d = new Date(yy, mm, 1); sess.set('calMonth', [d.getFullYear(), d.getMonth()]); teacher(); };
+  $('#cprev').onclick = () => setMonth(y, m - 1); $('#cnext').onclick = () => setMonth(y, m + 1); $('#ctoday').onclick = () => { sess.set('calMonth', null); teacher(); };
+  $('#cadd').onclick = () => calDay(dayKey(now), byDay);
+  $$('[data-day]', box).forEach(b => b.onclick = () => calDay(b.dataset.day, byDay));
+  $('#cexp').onclick = () => download('teacher-calendar.json', JSON.stringify(calMine(), null, 1), 'application/json');
+  $('#cimp').onchange = async e => { try { const arr = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(arr)) throw 0; local.set(calKey(), arr.filter(x => x && x.day && EV_KINDS[x.kind]).map(x => ({ id: x.id || uid('e'), day: String(x.day), kind: x.kind, label: String(x.label || '').slice(0, 80) }))); toast('Calendar restored.', 'good'); teacher(); } catch (err) { toast('That is not a calendar file.', 'bad'); } };
+}
+function calDay(day, byDay) {
+  const L = byDay[day] || [], d = new Date(day + 'T00:00');
+  const m = modal(`<h3>📅 ${d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</h3>
+    ${L.length ? `<ul class="mini-list" style="margin:10px 0">${L.map(e => `<li><span class="ev ${e.kind}">${esc(e.mine ? EV_KINDS[e.kind] : 'Quiz')}</span><span>${esc(e.label)}</span>${e.mine ? `<button class="btn sm bad r" data-del="${esc(e.id)}" aria-label="Delete entry">🗑</button>` : ''}</li>`).join('')}</ul>` : '<p class="muted" style="margin:8px 0">Nothing on this day yet.</p>'}
+    <form id="evf" autocomplete="off"><div class="grid" style="grid-template-columns:1fr 2fr;gap:8px"><label class="f">Type<select id="ek">${Object.entries(EV_KINDS).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>
+      <label class="f">What?<input type="text" id="el" maxlength="80" required placeholder="e.g. Science long test, Grade 5"></label></div>
+      <label class="f" style="margin-top:8px">Date<input type="date" id="ed" value="${day}" required></label>
+      <div class="row" style="margin-top:12px"><button class="btn good">➕ Add</button><button type="button" class="btn sec" id="cfNo">Close</button></div></form>`);
+  $('#cfNo', m).onclick = closeModal;
+  $$('[data-del]', m).forEach(b => b.onclick = () => { local.set(calKey(), calMine().filter(e => e.id !== b.dataset.del)); closeModal(); toast('Entry removed.'); teacher(); });
+  $('#evf', m).onsubmit = e => { e.preventDefault(); const label = $('#el', m).value.trim(), dd = $('#ed', m).value; if (!label || !dd) return; local.set(calKey(), [...calMine(), { id: uid('e'), day: dd, kind: $('#ek', m).value, label }]); closeModal(); toast('📅 Added to calendar.', 'good'); teacher(); };
+}
+
 function backendCode(pw) { return $('#gsCode').textContent.trim().replace('__TEACHER_PASSWORD__', JSON.stringify(pw)); }
 function teacherSetup() {
   const step = sess.get('setupStep', 1), pw = sess.get('setupPw', '');
@@ -1214,4 +1487,5 @@ async function editor(id) {
 retryCourseResults();
 router();
 </script>
+<script src="offline.js"></script>
 </body></html>

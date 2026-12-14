@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PBXLT839"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -121,8 +125,8 @@
         <div id="trayBox">
           <canvas class="tool" id="tray"></canvas>
           <div class="toolinfo">
-            <span>Caps: <span id="capCount">0</span> <span class="muted">· drag caps from the pile, or tap a circle</span></span>
-            <span><button id="showMe">Show me</button> <button id="clearTray">Clear</button></span>
+            <span>Total caps: <b id="capCount">?</b> <span class="muted" id="trayTip">· drag caps from the pile, or tap a circle. Count them yourself!</span></span>
+            <span><button id="showMe">Show me</button> <button id="showTotal">👁 Show total</button> <button id="clearTray">Clear</button></span>
           </div>
         </div>
         <div id="arrBox" style="display:none" hidden>
@@ -156,6 +160,7 @@
 <footer>Based on the Multiplication Pinball Challenge board game for multigrade Grade 2 and Grade 3 classes · MATATAG Mathematics G2 Q3 LC5 and G3 Q3 LC6</footer>
 
 <script src="scores-config.js"></script>
+<script src="offline.js"></script>
 <script src="classroom.js?v=grade-totals"></script>
 <script>
 (() => {
@@ -524,6 +529,8 @@ $("tabTray").onclick = () => setTab("tray"); $("tabArr").onclick = () => setTab(
 // ---------------------------------------------------------------- counting tray (10 circles)
 const tc = $("tray"), tx = tc.getContext("2d");
 let trayCaps = new Array(10).fill(0), drag = null, TS = 1;
+// The total stays hidden so the learner counts the caps; the teacher can reveal it.
+let totalShown = false, showTimer = null;
 const TW = 1000, TH = 560;
 function circ(i) { const r = Math.floor(i / 5), c = i % 5; return {x: 100 + c * 200, y: 110 + r * 210, R: 88}; }
 const PILE = {x: 500, y: 500};
@@ -574,7 +581,8 @@ function drawTray() {
   tx.fillStyle = NAVY; tx.font = `800 ${24*TS}px "Segoe UI",Arial`; tx.textAlign = "left";
   tx.fillText("caps", (PILE.x + 52)*TS, PILE.y*TS);
   if (drag && drag.moved) capAt(drag.x, drag.y, 26);
-  $("capCount").textContent = trayCaps.reduce((a, b) => a + b, 0);
+  $("capCount").textContent = totalShown ? trayCaps.reduce((a, b) => a + b, 0) : "?";
+  $("showTotal").textContent = totalShown ? "🙈 Hide total" : "👁 Show total";
 }
 function rrT(x, y, w, h, r) { tx.beginPath(); tx.roundRect ? tx.roundRect(x*TS, y*TS, w*TS, h*TS, r*TS) : tx.rect(x*TS, y*TS, w*TS, h*TS); }
 function trayPos(e) { const b = tc.getBoundingClientRect(); return {x: (e.clientX - b.left) / b.width * TW, y: (e.clientY - b.top) / b.height * TH}; }
@@ -600,15 +608,16 @@ tc.addEventListener("pointerup", e => {
   else if (drag.moved && ci >= 0 && trayCaps[ci] < 10) { trayCaps[ci]++; sfx.cap(); }
   drag = null; drawTray();
 });
-function clearTray() { trayCaps = new Array(10).fill(0); drawTray(); }
+function clearTray() { clearInterval(showTimer); trayCaps = new Array(10).fill(0); totalShown = false; $("trayTip").textContent = "· drag caps from the pile, or tap a circle. Count them yourself!"; drawTray(); }
+$("showTotal").onclick = () => { totalShown = !totalShown; drawTray(); };
 $("clearTray").onclick = clearTray;
 $("showMe").onclick = () => {
   if (!current) { fb.textContent = ""; return; }
   clearTray();
   const {a, b} = current, n = Math.min(a, 10);
   let i = 0;
-  const t = setInterval(() => {
-    const k = Math.floor(i / b); if (k >= n) { clearInterval(t); return; }
+  const t = showTimer = setInterval(() => {
+    const k = Math.floor(i / b); if (k >= n) { clearInterval(t); $("trayTip").textContent = "· " + n + " groups of " + b + ". Count all the caps. How many altogether?"; return; }
     trayCaps[k]++; sfx.cap(); drawTray(); i++;
   }, 110);
 };

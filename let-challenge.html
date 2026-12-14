@@ -1,0 +1,2976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M8WX59DB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LET Challenge | Games IMs</title>
+<meta name="description" content="A 516-item reviewer for the Licensure Examination for Teachers (LET): General Education, Professional Education and Elementary Math and Science, with Easy, Average and Difficult levels and a rationale for every choice.">
+<style>
+  :root{--navy:#1c2c60;--teal:#4b33b8;--teal2:#7b61ff;--yellow:#ffcc33;--green:#28aa5a;--red:#d24b4b;--ink:#222834;--muted:#5c6478;--bg:#f0f7f6}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(90deg,var(--teal),var(--teal2));color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header a{color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.18);padding:7px 14px;border-radius:999px}
+  header a:hover{background:rgba(255,255,255,.3)}
+  header h1{margin:0;font-size:clamp(20px,2.6vw,30px);flex:1}
+  #mute{background:rgba(255,255,255,.18);border:none;color:#fff;font-size:18px;border-radius:999px;padding:6px 12px;cursor:pointer}
+  main{max-width:1050px;margin:20px auto;padding:0 16px}
+  .card{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 6px 20px rgba(20,60,60,.1);margin-bottom:16px}
+  h2{margin:0 0 6px;color:var(--navy)}
+  .muted{color:var(--muted)}
+  .cover{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px;margin-top:14px}
+  .cov{border:3px solid #dfe9e8;border-radius:18px;padding:14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .12s,border-color .12s}
+  .cov:hover{transform:translateY(-3px);border-color:var(--teal2)}
+  .cov.on{border-color:var(--teal);background:#e9f7f5}
+  .cov .ic{font-size:30px}
+  .cov b{display:block;font-size:17px;margin:6px 0 2px;color:var(--navy)}
+  .cov small{color:var(--muted);line-height:1.4;display:block}
+  .settings{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin-top:18px}
+  .seg{display:inline-flex;background:#eef3f3;border-radius:999px;padding:4px}
+  .seg button{border:none;background:none;padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--muted);font-size:15px}
+  .seg button.on{background:var(--teal);color:#fff}
+  .big{font-size:20px;font-weight:800;padding:14px 30px;border:none;border-radius:16px;background:var(--yellow);color:var(--navy);cursor:pointer;box-shadow:0 5px 0 #d9a400}
+  .big:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a400}
+  .big:disabled{opacity:.5;cursor:not-allowed}
+  .ghost{font-size:16px;font-weight:700;padding:12px 22px;border:none;border-radius:14px;background:#eef3f3;color:var(--navy);cursor:pointer;text-decoration:none;display:inline-block}
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:10px}
+  .lv{border:3px solid #dfe9e8;border-radius:18px;padding:12px 14px;background:#fff;cursor:pointer;font:inherit;text-align:left;color:inherit}
+  .lv b{display:block;font-size:19px;color:var(--navy)}
+  .lv small{color:var(--muted)}
+  .lv:hover{transform:translateY(-2px)}
+  .lv.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+  .lvtag{font-weight:700;padding:5px 12px;border-radius:999px;font-size:14px;color:#fff}
+  .notes{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .tag{background:#e9f7f5;color:var(--teal);font-weight:700;padding:5px 12px;border-radius:999px;font-size:14px}
+  .stats{display:flex;gap:10px;font-weight:700}
+  .stats span{background:#f3f6f6;padding:5px 12px;border-radius:999px}
+  .stats span:empty{display:none}
+  .bar{height:12px;background:#e2ecea;border-radius:999px;overflow:hidden;margin:6px 0 16px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal2));transition:width .3s}
+  .qnum{color:var(--muted);font-weight:700}
+  .question{font-size:clamp(19px,2.4vw,25px);font-weight:700;line-height:1.45;margin:8px 0 18px}
+  .opts{display:grid;grid-template-columns:1fr;gap:10px}
+  .opt{display:flex;gap:12px;align-items:center;text-align:left;border:3px solid #dfe9e8;background:#fff;border-radius:16px;padding:12px 14px;font:inherit;font-size:18px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .opt:hover:not(:disabled){border-color:var(--teal2);background:#f5fbfa}
+  .opt .l{flex:0 0 34px;height:34px;border-radius:50%;background:#eef3f3;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy)}
+  .opt.right{border-color:var(--green);background:#eafaf0}
+  .opt.right .l{background:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:#fdeeee}
+  .opt.wrong .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  .rat{display:none;margin-top:16px;border-radius:16px;padding:14px 16px;background:#f4f8f8;line-height:1.5}
+  .rat.show{display:block;animation:pop .3s ease}
+  .rat h3{margin:0 0 8px;font-size:20px}
+  .rat ul{list-style:none;padding:0;margin:0}
+  .rat li{padding:8px 10px;border-radius:10px;margin:6px 0;background:#fff;border-left:6px solid #cfd8d8}
+  .rat li.c{border-left-color:var(--green)}
+  .rat li.w{border-left-color:var(--red)}
+  .rat li b{margin-right:4px}
+  @keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+  .actions{display:flex;justify-content:flex-end;margin-top:14px;gap:10px;flex-wrap:wrap}
+  .timer.low{color:var(--red)}
+  .result{text-align:center}
+  .stars{font-size:48px;letter-spacing:6px;color:#ffb800}
+  .score{font-size:56px;font-weight:900;color:var(--navy);margin:6px 0}
+  table.br{width:100%;border-collapse:collapse;margin-top:14px;text-align:left;font-size:15px}
+  table.br td,table.br th{padding:7px 8px;border-bottom:1px solid #e3ecea}
+  table.br .meter{height:10px;background:#e2ecea;border-radius:999px;overflow:hidden;min-width:90px}
+  table.br .meter i{display:block;height:100%}
+  .review{text-align:left;margin-top:16px}
+  .review details{border-radius:12px;margin-bottom:8px;background:#f7faf9;padding:10px 12px;line-height:1.45}
+  .review details.ok{border-left:6px solid var(--green)}
+  .review details.no{border-left:6px solid var(--red)}
+  .review summary{cursor:pointer;font-weight:600}
+  .review p{margin:6px 0}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+  .hide{display:none}
+  .burst{position:fixed;pointer-events:none;font-size:26px;animation:fly 1s ease-out forwards;z-index:9}
+  @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+</style>
+<link rel="stylesheet" href="classroom.css?v=20261212">
+<link rel="stylesheet" href="language.css">
+<link rel="stylesheet" href="mobile.css">
+<script defer src="tagalog.js"></script>
+<script defer src="language.js"></script>
+</head>
+<body>
+<header class="game-header">
+  <a href="index.html">← Games IMs</a>
+  <h1>🎓 LET Challenge</h1>
+  <button id="mute" title="Sound on/off">🔊</button>
+</header>
+
+<div class="player-strip" id="playerStrip"></div>
+<main>
+  <section id="start">
+    <div class="card">
+      <h2>1. Choose your level</h2>
+      <div class="levels" id="levels"></div>
+      <div id="coverBox"><h2 style="margin-top:20px">2. Choose what to review</h2>
+      <div class="cover" id="cover"></div></div>
+      <div class="muted" style="margin-top:12px">516 board-exam style items (172 per level) for the Licensure Examination for Teachers: General Education, Professional Education and Specialization in Elementary Math and Science. After each answer you will see why the correct choice is right and why each wrong choice is wrong. Choose 🌈 Mock Board for a mixed exam.</div>
+      <div class="settings">
+        <div><b>Number of items</b><br><div class="seg" id="nSeg"><button data-n="20" class="on">20</button><button data-n="50">50</button><button data-n="100">100</button><button data-n="150">150</button></div></div>
+        <div><b>Timer per item</b><br><div class="seg" id="tSeg"><button data-t="0" class="on">Off</button><button data-t="60">60 s</button><button data-t="40">40 s</button></div></div>
+        <div style="margin-left:auto"><button class="big" id="go" disabled>Start ▶</button></div>
+      </div>
+      <div class="muted" id="poolNote" style="margin-top:8px"></div>
+      <div class="notes"><a class="ghost" href="science.html">🔬 Science Challenge</a><a class="ghost" href="inventors.html">🧑‍🔬 Inventors Challenge</a><span class="muted">Tip: the timer at 60 s per item is close to real LET pacing.</span></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="card">
+      <div class="topbar">
+        <span><span class="lvtag" id="lvtag"></span> <span class="tag" id="qtag">Topic</span></span>
+        <div class="stats"><span>✅ <b id="pts">0</b></span><span>🔥 <b id="streak">0</b></span><span class="timer" id="timer"></span></div>
+      </div>
+      <div class="qnum" id="qnum"></div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="question" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="rat" id="rat"></div>
+      <div class="actions">
+        <button class="ghost" id="quit">Quit</button>
+        <button class="big hide" id="next">Next ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hide">
+    <div class="card result">
+      <h2 id="rTitle"></h2>
+      <div class="stars" id="rStars"></div>
+      <div class="score" id="rScore"></div>
+      <div class="muted" id="rMsg"></div>
+      <div id="savedResult"></div>
+      <div class="actions" style="justify-content:center">
+        <button class="ghost" id="retake">Retake my mistakes</button>
+        <button class="ghost" id="again">New quiz, same settings</button>
+        <button class="big" id="choose">Change coverage</button>
+      </div>
+      <table class="br" id="breakdown"></table>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<footer>LET Challenge · General Education, Professional Education and Elementary Math & Science · A practice reviewer, not an official PRC examination · Games IMs</footer>
+
+<script src="scores-config.js"></script>
+<script src="offline.js"></script>
+<script src="classroom.js?v=grade-totals"></script>
+<script>
+const BANK = [];
+function N(lv, t, q, opts) { BANK.push({lv, t, q, o: opts.map(x => x[0]), r: opts.map((x, i) => (i === 0 ? "Correct. " : "") + x[1]), a: 0}); }
+// ===== GENERAL EDUCATION · English =====
+N("e","eng","Choose the correct verb: “Each of the students ___ a laptop.”",[
+ ["has","“Each” is singular, so it takes a singular verb."],
+ ["have","“Have” is plural; the subject “each” is singular."],
+ ["are having","Wrong number and an unnecessary progressive form."],
+ ["were having","Wrong tense and wrong number."]]);
+N("e","eng","Which sentence uses the correct pronoun?",[
+ ["Between you and me, the test was easy.","“Between” is a preposition, so it takes the object pronoun “me.”"],
+ ["Between you and I, the test was easy.","“I” is a subject pronoun; objects of prepositions need “me.”"],
+ ["Between yourself and I, the test was easy.","Both pronouns are used incorrectly."],
+ ["Between you and myself, the test was easy.","Reflexive “myself” needs an antecedent in the same clause."]]);
+N("e","eng","“The classroom was a zoo after the bell rang.” This is an example of:",[
+ ["Metaphor","It compares two unlike things directly, without “like” or “as.”"],
+ ["Simile","A simile uses “like” or “as.”"],
+ ["Personification","Personification gives human traits to non-human things."],
+ ["Hyperbole","Hyperbole is deliberate exaggeration, such as “I’ve told you a million times.”"]]);
+N("e","eng","What is the antonym of “benevolent”?",[
+ ["Malevolent","Benevolent means kind; malevolent means wishing harm."],
+ ["Generous","Generous is close to a synonym."],
+ ["Charitable","Charitable is close to a synonym."],
+ ["Gentle","Gentle is related in meaning, not opposite."]]);
+N("e","eng","Which word is spelled correctly?",[
+ ["Necessary","One c, double s."],
+ ["Neccessary","Only one c is needed."],
+ ["Necesary","It needs a double s."],
+ ["Neccesary","Wrong number of both c and s."]]);
+N("e","eng","Who wrote the novel Noli Me Tangere (1887)?",[
+ ["José Rizal","Rizal published it in Berlin in 1887."],
+ ["Francisco Balagtas","Balagtas wrote Florante at Laura."],
+ ["Andrés Bonifacio","Bonifacio wrote poems such as “Pag-ibig sa Tinubuang Lupa.”"],
+ ["Marcelo H. del Pilar","Del Pilar was a propagandist who edited La Solidaridad."]]);
+N("e","eng","“The wind whispered through the trees.” This figure of speech is:",[
+ ["Personification","The wind is given a human action, whispering."],
+ ["Onomatopoeia","Onomatopoeia imitates sounds, such as “buzz.”"],
+ ["Simile","There is no “like” or “as.”"],
+ ["Irony","Irony is a contrast between expectation and reality."]]);
+N("e","eng","Which is a complete sentence?",[
+ ["The children played in the rain.","It has a subject and a verb and expresses a complete thought."],
+ ["Because the children played in the rain.","This is a dependent clause, a fragment."],
+ ["Playing in the rain all afternoon.","There is no subject or finite verb."],
+ ["The children who played in the rain.","There is a subject with a clause but no main verb."]]);
+N("e","eng","The main idea of a paragraph is usually stated in the:",[
+ ["Topic sentence","The topic sentence states what the paragraph is mostly about."],
+ ["Supporting details","Details support or explain the main idea."],
+ ["Transitional words","Transitions connect ideas."],
+ ["Title only","Titles name the topic but may not state the main idea."]]);
+N("e","eng","What is the plural of “criterion”?",[
+ ["Criteria","It is a Greek-origin noun: criterion (singular), criteria (plural)."],
+ ["Criterions","This is not the standard plural."],
+ ["Criterias","“Criteria” is already plural."],
+ ["Criterion","This is the singular form."]]);
+N("e","eng","Choose the correct article: “She is ___ honest teacher.”",[
+ ["an","“Honest” begins with a vowel sound because the h is silent."],
+ ["a","“A” comes before consonant sounds."],
+ ["the","“The” is definite; the sentence introduces her as one of many."],
+ ["no article","A singular countable noun needs an article here."]]);
+N("e","eng","“Neither the teacher nor the students ___ ready.”",[
+ ["were","With neither…nor, the verb agrees with the nearer subject, “students” (plural)."],
+ ["was","“Was” would agree only if the nearer subject were singular."],
+ ["is","Wrong tense and number."],
+ ["has been","Wrong number for “students.”"]]);
+N("a","eng","Which sentence is in the passive voice?",[
+ ["The report was submitted by the principal.","The subject receives the action: be + past participle + by-phrase."],
+ ["The principal submitted the report.","This is active voice; the subject does the action."],
+ ["The principal is submitting the report.","This is active progressive."],
+ ["The principal will submit the report.","This is active future."]]);
+N("a","eng","“If I ___ you, I would study harder.”",[
+ ["were","The subjunctive “were” is used for unreal or hypothetical conditions."],
+ ["was","Formal English uses “were” in contrary-to-fact conditions."],
+ ["am","“Am” states a real present fact, not a hypothetical."],
+ ["will be","Future tense does not fit the conditional."]]);
+N("a","eng","Which word best completes the analogy? BOOK : LIBRARY :: PAINTING : ___",[
+ ["Gallery","Books are kept in libraries; paintings are kept in galleries."],
+ ["Artist","The artist makes the painting; that is creator, not place."],
+ ["Canvas","The canvas is the material, not the place."],
+ ["Frame","A frame holds one painting; it is not a collection place."]]);
+N("a","eng","The reader’s skill of reading “between the lines” is:",[
+ ["Inferential comprehension","Inferring means drawing conclusions not directly stated."],
+ ["Literal comprehension","Literal comprehension is recalling facts directly stated."],
+ ["Decoding","Decoding is turning letters into sounds and words."],
+ ["Skimming","Skimming is reading quickly for the gist."]]);
+N("a","eng","“The fire station burned down.” This is an example of:",[
+ ["Situational irony","The outcome is the opposite of what is expected."],
+ ["Verbal irony","Verbal irony is saying the opposite of what one means."],
+ ["Dramatic irony","In dramatic irony the audience knows more than the characters."],
+ ["Paradox","A paradox is a seemingly contradictory but true statement."]]);
+N("a","eng","Identify the error: “Me and my sister goes to school early.”",[
+ ["Both the pronoun (should be “My sister and I”) and the verb (should be “go”)","A compound subject needs the subject pronoun “I” and a plural verb."],
+ ["Only the verb “goes”","The pronoun “me” is also wrong as a subject."],
+ ["Only the pronoun “me”","The verb must also be plural."],
+ ["There is no error","There are two errors."]]);
+N("a","eng","A word that sounds the same as another but differs in meaning and spelling (e.g., “their/there”) is a:",[
+ ["Homophone","Homophones share sound but differ in meaning and spelling."],
+ ["Synonym","Synonyms have similar meanings."],
+ ["Antonym","Antonyms have opposite meanings."],
+ ["Homograph","Homographs share spelling, not necessarily sound (e.g., lead/lead)."]]);
+N("a","eng","Which sentence has correct parallel structure?",[
+ ["She likes reading, writing, and drawing.","All three items use the same -ing form."],
+ ["She likes reading, to write, and drawing.","“To write” breaks the pattern."],
+ ["She likes to read, writing, and to draw.","The forms are mixed."],
+ ["She likes reading, writes, and drawing.","“Writes” is a finite verb, not a gerund."]]);
+N("a","eng","The term for the struggle between opposing forces in a story is:",[
+ ["Conflict","Conflict drives the plot (person vs. person, self, nature, society)."],
+ ["Climax","The climax is the turning point of highest tension."],
+ ["Exposition","The exposition introduces characters and setting."],
+ ["Resolution","The resolution ties up the conflict."]]);
+N("a","eng","Which is a compound-complex sentence?",[
+ ["Although it rained, we went out, and we had fun.","Two independent clauses plus one dependent clause."],
+ ["We went out, and we had fun.","This is compound: two independent clauses only."],
+ ["Although it rained, we went out.","This is complex: one independent and one dependent clause."],
+ ["We went out.","This is simple: one independent clause."]]);
+N("d","eng","Choose the sentence with a dangling modifier:",[
+ ["Walking to school, the rain soaked my bag.","It sounds like the rain was walking to school."],
+ ["Walking to school, I got soaked by the rain.","The modifier correctly describes “I.”"],
+ ["The rain soaked my bag as I walked to school.","There is no dangling modifier."],
+ ["I walked to school, and the rain soaked my bag.","This is clear and correct."]]);
+N("d","eng","“His words were a double-edged sword.” The figure of speech and its meaning are:",[
+ ["Metaphor: his words could help and harm at the same time","A double-edged sword cuts both ways."],
+ ["Simile: his words were sharp like a sword","There is no “like” or “as,” so it is not a simile."],
+ ["Hyperbole: his words were exaggerated","The point is two effects, not exaggeration."],
+ ["Personification: his words could fight","No human trait is given to an object."]]);
+N("d","eng","Which sentence is correctly punctuated?",[
+ ["The test, which was long, ended at noon.","A nonrestrictive clause is set off by commas."],
+ ["The test which was long, ended at noon.","A comma is missing before “which.”"],
+ ["The test, which was long ended at noon.","A comma is missing after “long.”"],
+ ["The test that was long, ended at noon.","Restrictive “that” clauses take no commas."]]);
+N("d","eng","In “I wish I had studied harder,” the verb form expresses:",[
+ ["Regret about a past situation (past perfect subjunctive)","“Wish + had + past participle” refers to an unreal past."],
+ ["A future plan","No future time is expressed."],
+ ["A present habit","It is about a past situation."],
+ ["A command","It is not imperative."]]);
+N("d","eng","Which word is used incorrectly? “The principal will affect a new policy that will effect every student.”",[
+ ["Both: it should be “effect a new policy” and “affect every student”","“Effect” (verb) means to bring about; “affect” means to influence."],
+ ["Only “affect”","“Effect” is also misused at the end."],
+ ["Only “effect”","“Affect” is also misused at the start."],
+ ["Neither","Both words are swapped."]]);
+N("d","eng","A poem of 14 lines in iambic pentameter is a:",[
+ ["Sonnet","Petrarchan and Shakespearean sonnets have 14 lines."],
+ ["Haiku","A haiku has three lines (5-7-5 syllables)."],
+ ["Limerick","A limerick has five lines with an AABBA rhyme."],
+ ["Free verse","Free verse has no fixed meter or rhyme."]]);
+N("d","eng","“The teacher gave the students their papers.” What is the function of “the students”?",[
+ ["Indirect object","It tells to whom the direct object (papers) was given."],
+ ["Direct object","“Their papers” is the direct object."],
+ ["Subject","“The teacher” is the subject."],
+ ["Object of a preposition","No preposition precedes it."]]);
+N("d","eng","Which reading strategy asks learners to Survey, Question, Read, Recite and Review?",[
+ ["SQ3R","SQ3R stands for Survey, Question, Read, Recite, Review."],
+ ["KWL","KWL means Know, Want to know, Learned."],
+ ["DRTA","DRTA is the Directed Reading-Thinking Activity, built on predicting."],
+ ["Think-Pair-Share","This is a cooperative discussion strategy."]]);
+N("d","eng","Identify the logical fallacy: “Everyone is buying this phone, so it must be the best.”",[
+ ["Bandwagon (appeal to popularity)","Popularity does not prove quality."],
+ ["Ad hominem","Ad hominem attacks the person, not the argument."],
+ ["Red herring","A red herring distracts with an irrelevant point."],
+ ["Slippery slope","A slippery slope claims one step leads to extreme results."]]);
+N("d","eng","Which sentence shows correct subject-verb agreement with a collective noun acting as one unit?",[
+ ["The committee has approved the budget.","The committee acts as a single unit, so the verb is singular."],
+ ["The committee have approved the budget.","In American usage this is treated as singular when acting as one."],
+ ["The committee are approving their budget.","This mixes plural agreement with acting as a unit."],
+ ["The committee approve the budget.","A singular unit needs “approves.”"]]);
+N("d","eng","The literary device in “Parting is such sweet sorrow” is:",[
+ ["Oxymoron","It pairs contradictory words: sweet and sorrow."],
+ ["Alliteration","Alliteration repeats initial consonant sounds."],
+ ["Metonymy","Metonymy substitutes a related name (e.g., “the crown” for a king)."],
+ ["Apostrophe","An apostrophe addresses an absent person or thing."]]);
+
+// ===== GENERAL EDUCATION · Filipino =====
+N("e","fil","Alin ang pangngalang pantangi?",[
+ ["Maynila","Tiyak na pangalan ng lugar ito kaya nagsisimula sa malaking titik."],
+ ["lungsod","Pambalana ito, pangkalahatang tawag."],
+ ["paaralan","Pambalana ito."],
+ ["guro","Pambalana ito."]]);
+N("e","fil","Sino ang sumulat ng “Florante at Laura”?",[
+ ["Francisco Balagtas","Kilala rin siya bilang Francisco Baltazar."],
+ ["José Rizal","Si Rizal ang sumulat ng Noli at El Fili."],
+ ["Lope K. Santos","Siya ang sumulat ng “Banaag at Sikat” at ng balarila."],
+ ["Amado V. Hernandez","Siya ang sumulat ng “Mga Ibong Mandaragit.”"]]);
+N("e","fil","Ano ang tawag sa salitang naglalarawan ng pangngalan?",[
+ ["Pang-uri","Inilalarawan nito ang pangngalan o panghalip."],
+ ["Pang-abay","Inilalarawan nito ang pandiwa, pang-uri o kapwa pang-abay."],
+ ["Pandiwa","Nagsasaad ito ng kilos."],
+ ["Pangatnig","Nag-uugnay ito ng salita o sugnay."]]);
+N("e","fil","“Ang buhay ay parang gulong.” Anong tayutay ito?",[
+ ["Pagtutulad (simile)","Gumagamit ito ng “parang,” “tulad,” o “gaya.”"],
+ ["Pagwawangis","Tuwirang paghahambing ang pagwawangis, walang “parang.”"],
+ ["Pagmamalabis","Labis na pagpapahayag ang pagmamalabis."],
+ ["Pagsasatao","Binibigyan nito ng katangiang pantao ang bagay."]]);
+N("e","fil","Ano ang kasingkahulugan ng “marikit”?",[
+ ["Maganda","Ang marikit ay maganda o kaakit-akit."],
+ ["Mabait","Iba ang kahulugan nito, ugali ang tinutukoy."],
+ ["Matalino","Katalinuhan ang tinutukoy nito."],
+ ["Masipag","Kasipagan ang tinutukoy nito."]]);
+N("e","fil","Alin ang pandiwa sa pangungusap: “Masayang naglaro ang mga bata.”",[
+ ["naglaro","Nagsasaad ito ng kilos."],
+ ["masaya","Pang-abay na pamaraan ito rito."],
+ ["mga","Pantukoy ito ng dami."],
+ ["bata","Pangngalan ito."]]);
+N("e","fil","Ilan ang titik sa makabagong alpabetong Filipino?",[
+ ["28","Kasama na ang C, F, J, Ñ, Q, V, X, Z at NG."],
+ ["20","20 ang titik ng lumang Abakada."],
+ ["26","26 ang titik ng alpabetong Ingles."],
+ ["31","Walang alpabetong Filipino na may 31 titik."]]);
+N("e","fil","Ano ang tawag sa maikling akdang may aral na karaniwang hayop ang tauhan?",[
+ ["Pabula","Halimbawa nito ang “Ang Pagong at ang Matsing.”"],
+ ["Alamat","Ipinaliliwanag ng alamat ang pinagmulan ng bagay o lugar."],
+ ["Epiko","Mahabang tula ang epiko tungkol sa kabayanihan."],
+ ["Parabula","Kuwentong may aral ang parabula, kadalasang galing sa Bibliya."]]);
+N("e","fil","Ano ang salitang-ugat ng “pinagsumikapan”?",[
+ ["sikap","Ang mga panlapi ay pinag-, -um- at -an."],
+ ["sumikap","May gitlaping -um- pa ito."],
+ ["pinag","Panlapi ito, hindi salitang-ugat."],
+ ["kapan","Bahagi lamang ito ng salita."]]);
+N("e","fil","Alin ang panghalip panao?",[
+ ["siya","Pumapalit ito sa pangalan ng tao."],
+ ["ito","Panghalip pamatlig ito."],
+ ["sino","Panghalip pananong ito."],
+ ["lahat","Panghalip panaklaw ito."]]);
+N("e","fil","Anong aspekto ng pandiwa ang “kumakain”?",[
+ ["Imperpektibo (nagaganap)","Kasalukuyang ginagawa o hindi pa tapos ang kilos."],
+ ["Perpektibo (naganap na)","Halimbawa ng perpektibo ang “kumain.”"],
+ ["Kontemplatibo (magaganap)","Halimbawa ng kontemplatibo ang “kakain.”"],
+ ["Perpektibong katatapos","Halimbawa nito ang “kakakain.”"]]);
+N("a","fil","“Ang kanyang puso ay bato.” Anong tayutay ito?",[
+ ["Pagwawangis (metapora)","Tuwiran ang paghahambing, walang “parang” o “tulad.”"],
+ ["Pagtutulad","Gumagamit ang pagtutulad ng “parang” o “tulad.”"],
+ ["Pagtawag","Kinakausap ng pagtawag ang bagay na wala."],
+ ["Pagpapalit-tawag","Ginagamit nito ang kaugnay na pangalan."]]);
+N("a","fil","Ano ang tawag sa salitang nag-uugnay ng dalawang salita, parirala o sugnay, gaya ng “at,” “ngunit,” “dahil”?",[
+ ["Pangatnig","Pang-ugnay ito sa pagitan ng mga salita at sugnay."],
+ ["Pang-angkop","Pang-angkop ang “na,” “-ng,” “-g.”"],
+ ["Pang-ukol","Pang-ukol ang “sa,” “ayon sa,” “para sa.”"],
+ ["Pantukoy","Pantukoy ang “ang,” “si,” “ang mga.”"]]);
+N("a","fil","Sino ang tinaguriang “Ama ng Wikang Pambansa”?",[
+ ["Manuel L. Quezon","Isinulong niya ang pagkakaroon ng wikang pambansa."],
+ ["Lope K. Santos","Siya ang “Ama ng Balarilang Pilipino.”"],
+ ["José Rizal","Pambansang bayani si Rizal."],
+ ["Emilio Aguinaldo","Unang pangulo ng Republika si Aguinaldo."]]);
+N("a","fil","Ano ang pokus ng pandiwa sa “Binili ni Ana ang aklat”?",[
+ ["Pokus sa layon (tagatanggap ng kilos)","“Ang aklat” ang paksa at tumatanggap ng kilos."],
+ ["Pokus sa tagaganap (aktor)","Si Ana ang tagaganap, pero wala siya sa “ang.”"],
+ ["Pokus sa ganapan","Lugar ang paksa sa pokus sa ganapan."],
+ ["Pokus sa sanhi","Dahilan ang paksa sa pokus sa sanhi."]]);
+N("a","fil","Aling pangungusap ang gumamit nang tama ng “ng” at “nang”?",[
+ ["Kumain siya nang mabilis.","Ginagamit ang “nang” bilang pang-abay na pamaraan."],
+ ["Kumain siya ng mabilis.","Dapat “nang” kapag naglalarawan ng paraan ng kilos."],
+ ["Bumili nang tinapay si Ana.","Dapat “ng” bago ang pangngalang layon."],
+ ["Umalis siya ng maaga.","Dapat “nang” kapag inilalarawan kung paano o kailan."]]);
+N("a","fil","Ano ang epiko ng mga Ilokano?",[
+ ["Biag ni Lam-ang","Ito ang kilalang epiko ng Ilocos."],
+ ["Hudhud","Epiko ito ng mga Ifugao."],
+ ["Darangen","Epiko ito ng mga Maranao."],
+ ["Hinilawod","Epiko ito ng mga Sulod sa Panay."]]);
+N("a","fil","Anong uri ng pangungusap ang “Pakiabot ang aklat”?",[
+ ["Pautos o pakiusap","Humihingi o nag-uutos ito ng kilos."],
+ ["Pasalaysay","Nagsasabi ng impormasyon ang pasalaysay."],
+ ["Patanong","Nagtatanong ang patanong."],
+ ["Padamdam","Nagpapahayag ng matinding damdamin ang padamdam."]]);
+N("a","fil","Ano ang kahulugan ng idyomang “nagbibilang ng poste”?",[
+ ["Walang trabaho","Palakad-lakad lamang daw siya sa kalsada."],
+ ["Masipag magtrabaho","Kabaligtaran ito ng kahulugan."],
+ ["Mahusay sa matematika","Hindi literal ang kahulugan."],
+ ["Taga-kabit ng kuryente","Hindi literal ang idyoma."]]);
+N("a","fil","Ang salitang “bahay-kubo” ay halimbawa ng tambalang salitang:",[
+ ["Hindi nagbabago ang kahulugan (malatambalan)","Bahay pa rin ang tinutukoy, na yari sa kubo."],
+ ["Nagbabago ang kahulugan (ganap)","Sa ganap na tambalan, bago ang kahulugan, gaya ng “bahaghari.”"],
+ ["Inuulit","Hindi ito pag-uulit ng salitang-ugat."],
+ ["Maylapi","Walang panlapi ito."]]);
+N("a","fil","Ano ang wikang pambansa ng Pilipinas ayon sa Saligang Batas 1987?",[
+ ["Filipino","Nakasaad ito sa Artikulo XIV, Seksyon 6."],
+ ["Tagalog","Batayan ang Tagalog, pero Filipino ang pambansang wika."],
+ ["Pilipino","Tawag ito noong 1959–1987."],
+ ["Ingles","Opisyal na wika ang Ingles, pero hindi pambansang wika."]]);
+N("a","fil","Ano ang tawag sa salitang magkatulad ang baybay pero magkaiba ang diin at kahulugan, gaya ng “BUhay” at “buHAY”?",[
+ ["Homograpo (magkatulad ang baybay, magkaiba ang diin)","Pareho ang baybay pero nag-iiba ang kahulugan dahil sa diin."],
+ ["Sinonimo","Magkasingkahulugan ang sinonimo."],
+ ["Antonimo","Magkasalungat ang antonimo."],
+ ["Idyoma","Pahayag na may di-literal na kahulugan ang idyoma."]]);
+N("d","fil","Alin ang halimbawa ng pagmamalabis (hyperbole)?",[
+ ["Bumaha ng luha sa burol ng lolo.","Sobrang pagpapahayag ito ng dami ng iyak."],
+ ["Kasing-tamis ng asukal ang ngiti niya.","Pagtutulad ito."],
+ ["Sumayaw ang mga dahon sa hangin.","Pagsasatao ito."],
+ ["O, buwan, ikaw ang saksi.","Pagtawag (apostrophe) ito."]]);
+N("d","fil","Sa “Si Juan ay nagluto ng adobo para sa kaarawan ng ina,” anong pokus ang pandiwa?",[
+ ["Pokus sa tagaganap","Si Juan, ang gumawa ng kilos, ang paksa."],
+ ["Pokus sa layon","Kung layon, magiging “Niluto ni Juan ang adobo.”"],
+ ["Pokus sa tagatanggap","Kung tagatanggap, magiging “Ipinagluto ni Juan ang ina.”"],
+ ["Pokus sa kagamitan","Walang kasangkapang paksa."]]);
+N("d","fil","Anong teorya ng pinagmulan ng wika ang nagsasabing nagmula ang wika sa panggagaya sa tunog ng kalikasan at hayop?",[
+ ["Bow-wow","Ginagaya raw ng tao ang tunog ng kalikasan."],
+ ["Pooh-pooh","Nagmula raw ang wika sa bulalas ng damdamin."],
+ ["Ding-dong","May likas na tunog raw ang bawat bagay."],
+ ["Yo-he-ho","Nagmula raw ang wika sa tunog habang sama-samang nagtatrabaho."]]);
+N("d","fil","Ano ang tawag sa barayti ng wika na nakabatay sa heograpikong lugar, gaya ng Tagalog-Batangas?",[
+ ["Dayalek","Nag-iiba ang wika ayon sa rehiyon o lugar."],
+ ["Idyolek","Ito ang natatanging paraan ng pagsasalita ng isang tao."],
+ ["Sosyolek","Nakabatay ito sa pangkat panlipunan."],
+ ["Register","Nakabatay ito sa larangan o sitwasyon."]]);
+N("d","fil","Sa “Ipinambili niya ng gamot ang pera,” anong pokus ang pandiwa?",[
+ ["Pokus sa gamit (instrumental)","Ang pera, ang ginamit sa kilos, ang paksa."],
+ ["Pokus sa layon","Gamot sana ang paksa."],
+ ["Pokus sa tagaganap","“Niya” ang tagaganap, wala sa paksa."],
+ ["Pokus sa direksyon","Walang direksyong paksa."]]);
+N("d","fil","Ano ang tawag sa salitang kinakaltas ang ilang tunog, gaya ng “di” mula sa “hindi”?",[
+ ["Pagkakaltas (syncope o apocope)","May tunog na nawawala sa salita."],
+ ["Metatesis","Nagpapalit ng posisyon ang mga tunog sa metatesis."],
+ ["Asimilasyon","Nagbabago ang tunog dahil sa katabing tunog sa asimilasyon."],
+ ["Paglilipat-diin","Paglipat ito ng diin."]]);
+N("d","fil","Anong pagbabagong morpoponemiko ang “pang + bayan = pambayan”?",[
+ ["Asimilasyon","Nagiging m ang ng dahil sa kasunod na b."],
+ ["Metatesis","Wala ritong nagpalit ng posisyon."],
+ ["Pagpapalit","Ang pagpapalit ay gaya ng d→r, halimbawa “marami.”"],
+ ["Pagkakaltas","Walang tunog na nawala."]]);
+N("d","fil","Sino ang may-akda ng “Mga Ibong Mandaragit”?",[
+ ["Amado V. Hernandez","Nobela niya ito tungkol sa katiwalian sa lipunan."],
+ ["Lope K. Santos","Kanya ang “Banaag at Sikat.”"],
+ ["Liwayway Arceo","Kanya ang “Canal de la Reina.”"],
+ ["Lualhati Bautista","Kanya ang “Dekada ’70.”"]]);
+N("d","fil","Ayon sa teorya ng panitikan, anong pananaw ang nakatuon sa pakikibaka ng mga uri sa lipunan (mayaman laban sa mahirap)?",[
+ ["Marxismo","Tinitingnan nito ang tunggalian ng uri at kapangyarihang pang-ekonomiya."],
+ ["Feminismo","Nakatuon ito sa papel at karanasan ng kababaihan."],
+ ["Romantisismo","Nakatuon ito sa damdamin at imahinasyon."],
+ ["Humanismo","Nakatuon ito sa kakayahan at dignidad ng tao."]]);
+N("d","fil","Ano ang wastong gamit ng “daw/raw”?",[
+ ["“Masaya raw siya.”","“Raw” ang ginagamit pagkatapos ng salitang nagtatapos sa patinig."],
+ ["“Masaya daw siya.”","“Raw” dapat kapag nagtatapos sa patinig ang naunang salita."],
+ ["“Umalis raw siya.”","Dapat “daw” pagkatapos ng katinig (s)."],
+ ["“Hindi daw siya.”","Nagtatapos sa patinig ang “hindi,” kaya “raw” ang tama."]]);
+// ===== GENERAL EDUCATION · Mathematics =====
+N("e","gmath","What is 15% of 240?",[
+ ["36","0.15 × 240 = 36."],
+ ["24","24 is 10% of 240."],
+ ["16","This divides 240 by 15."],
+ ["3.6","The decimal point is misplaced."]]);
+N("e","gmath","Simplify: 3 + 4 × 2",[
+ ["11","Multiply first (4 × 2 = 8), then add 3 (PEMDAS)."],
+ ["14","This adds first; multiplication comes before addition."],
+ ["10","This is not the result of any correct order."],
+ ["24","This multiplies all three numbers."]]);
+N("e","gmath","What is the next number? 2, 6, 18, 54, ___",[
+ ["162","Each term is multiplied by 3."],
+ ["108","This multiplies by 2."],
+ ["72","This adds 18."],
+ ["58","This adds 4."]]);
+N("e","gmath","What is the area of a rectangle 8 cm long and 5 cm wide?",[
+ ["40 cm²","Area = length × width = 8 × 5."],
+ ["26 cm","26 cm is the perimeter."],
+ ["13 cm²","This adds the sides."],
+ ["80 cm²","This doubles the correct area."]]);
+N("e","gmath","Which is a prime number?",[
+ ["29","29 has exactly two factors: 1 and 29."],
+ ["21","21 = 3 × 7."],
+ ["27","27 = 3 × 9."],
+ ["33","33 = 3 × 11."]]);
+N("e","gmath","Convert 3/4 to a percent.",[
+ ["75%","3 ÷ 4 = 0.75 = 75%."],
+ ["34%","Digits are not percents."],
+ ["43%","Digits reversed."],
+ ["0.75%","0.75 must be multiplied by 100."]]);
+N("e","gmath","Solve: x + 7 = 15",[
+ ["x = 8","Subtract 7 from both sides."],
+ ["x = 22","This adds instead of subtracting."],
+ ["x = 7","7 is the number added, not x."],
+ ["x = 15","15 is the total, not x."]]);
+N("e","gmath","What is the mean of 4, 8, 10, 6, 12?",[
+ ["8","Sum = 40; 40 ÷ 5 = 8."],
+ ["10","10 is one of the values, not the average."],
+ ["6","6 is one of the values."],
+ ["40","40 is the sum, not the mean."]]);
+N("e","gmath","How many sides does a hexagon have?",[
+ ["6","Hexa- means six."],
+ ["5","A pentagon has 5 sides."],
+ ["7","A heptagon has 7 sides."],
+ ["8","An octagon has 8 sides."]]);
+N("e","gmath","What is the value of 2³?",[
+ ["8","2 × 2 × 2 = 8."],
+ ["6","This multiplies 2 × 3."],
+ ["9","This is 3²."],
+ ["5","This adds 2 + 3."]]);
+N("e","gmath","A shirt costs ₱500 and is sold at 20% off. What is the sale price?",[
+ ["₱400","20% of 500 = 100; 500 − 100 = 400."],
+ ["₱480","This subtracts ₱20, not 20%."],
+ ["₱100","₱100 is the discount, not the price."],
+ ["₱600","This adds the discount."]]);
+N("a","gmath","Solve: 2x − 5 = 3x + 4",[
+ ["x = −9","Subtract 2x: −5 = x + 4, so x = −9."],
+ ["x = 9","The sign is wrong."],
+ ["x = −1","This combines the constants incorrectly."],
+ ["x = 1","Both sign and value are wrong."]]);
+N("a","gmath","The ratio of boys to girls is 3:5. If there are 40 pupils, how many are girls?",[
+ ["25","40 ÷ 8 parts = 5 per part; girls = 5 × 5 = 25."],
+ ["15","15 is the number of boys."],
+ ["24","This uses 3/5 of 40."],
+ ["8","8 is the number of parts."]]);
+N("a","gmath","A car travels 180 km in 2.5 hours. What is its average speed?",[
+ ["72 km/h","180 ÷ 2.5 = 72."],
+ ["90 km/h","This divides by 2."],
+ ["450 km/h","This multiplies instead of dividing."],
+ ["60 km/h","This divides by 3."]]);
+N("a","gmath","What is the probability of getting a sum of 7 when two dice are rolled?",[
+ ["1/6","6 favorable outcomes out of 36: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1)."],
+ ["1/12","This counts only 3 outcomes."],
+ ["7/36","The sum is not the number of outcomes."],
+ ["1/36","That is the chance of one specific pair."]]);
+N("a","gmath","Find the median of 3, 9, 4, 7, 10, 2.",[
+ ["5.5","Ordered: 2, 3, 4, 7, 9, 10; the middle two are 4 and 7; (4 + 7) ÷ 2 = 5.5."],
+ ["4","This takes only one middle value."],
+ ["7","This takes only one middle value."],
+ ["5.83","5.83 is the mean."]]);
+N("a","gmath","What is the GCF of 36 and 48?",[
+ ["12","36 = 2²·3², 48 = 2⁴·3; common: 2²·3 = 12."],
+ ["6","6 is a common factor but not the greatest."],
+ ["144","144 is the LCM."],
+ ["4","4 is a common factor but not the greatest."]]);
+N("a","gmath","Factor completely: x² − 9",[
+ ["(x + 3)(x − 3)","It is a difference of two squares."],
+ ["(x − 3)²","This expands to x² − 6x + 9."],
+ ["(x + 9)(x − 1)","This expands to x² + 8x − 9."],
+ ["x(x − 9)","This expands to x² − 9x."]]);
+N("a","gmath","A circle has a radius of 7 cm. What is its area? (Use π = 22/7.)",[
+ ["154 cm²","πr² = 22/7 × 49 = 154."],
+ ["44 cm²","44 cm is the circumference."],
+ ["22 cm²","This uses r instead of r²."],
+ ["308 cm²","This doubles the area."]]);
+N("a","gmath","If 5 workers finish a job in 12 days, how many days will 6 workers take at the same rate?",[
+ ["10 days","Work = 5 × 12 = 60 worker-days; 60 ÷ 6 = 10 (inverse proportion)."],
+ ["14.4 days","This treats it as a direct proportion."],
+ ["13 days","This adds one day per extra worker."],
+ ["11 days","This subtracts one day per extra worker."]]);
+N("a","gmath","What is the slope of the line through (1, 2) and (3, 8)?",[
+ ["3","(8 − 2) ÷ (3 − 1) = 6 ÷ 2 = 3."],
+ ["1/3","This inverts rise over run."],
+ ["6","6 is the rise only."],
+ ["2","2 is the run only."]]);
+N("a","gmath","Simple interest on ₱10,000 at 5% per year for 3 years is:",[
+ ["₱1,500","I = Prt = 10,000 × 0.05 × 3."],
+ ["₱500","₱500 is for one year only."],
+ ["₱11,500","This is the total amount, not the interest."],
+ ["₱150","The decimal is misplaced."]]);
+N("d","gmath","The sum of three consecutive even integers is 78. What is the largest?",[
+ ["28","n + (n + 2) + (n + 4) = 78 → n = 24; the largest is 28."],
+ ["26","26 is the middle integer."],
+ ["24","24 is the smallest."],
+ ["30","30 does not belong to the set."]]);
+N("d","gmath","Ana is 4 times as old as her son. In 20 years she will be twice his age. How old is Ana now?",[
+ ["40","4s + 20 = 2(s + 20) → s = 10, so Ana is 40."],
+ ["20","20 is not consistent with both conditions."],
+ ["10","10 is the son’s age."],
+ ["60","60 is Ana’s age in 20 years."]]);
+N("d","gmath","How many ways can 5 students be arranged in a row?",[
+ ["120","5! = 5 × 4 × 3 × 2 × 1 = 120."],
+ ["25","This computes 5 × 5."],
+ ["60","This is 5!/2."],
+ ["15","This adds 1 + 2 + 3 + 4 + 5."]]);
+N("d","gmath","Solve the system: x + y = 10 and x − y = 4.",[
+ ["x = 7, y = 3","Adding: 2x = 14 → x = 7; y = 3."],
+ ["x = 3, y = 7","This swaps the values."],
+ ["x = 6, y = 4","This does not satisfy x − y = 4."],
+ ["x = 5, y = 5","This does not satisfy x − y = 4."]]);
+N("d","gmath","What is the 20th term of the arithmetic sequence 5, 8, 11, …?",[
+ ["62","aₙ = a₁ + (n − 1)d = 5 + 19 × 3 = 62."],
+ ["65","This uses 20 × 3 + 5."],
+ ["60","This uses 20 × 3."],
+ ["59","This uses 18 × 3 + 5."]]);
+N("d","gmath","A box contains 4 red and 6 blue balls. Two are drawn without replacement. What is the probability that both are red?",[
+ ["2/15","(4/10) × (3/9) = 12/90 = 2/15."],
+ ["4/25","This assumes replacement: (4/10)²."],
+ ["1/5","This adds the probabilities incorrectly."],
+ ["2/5","2/5 is the chance for one red draw."]]);
+N("d","gmath","The roots of x² − 5x + 6 = 0 are:",[
+ ["2 and 3","(x − 2)(x − 3) = 0."],
+ ["−2 and −3","The signs are wrong."],
+ ["1 and 6","1 × 6 = 6 but 1 + 6 ≠ 5."],
+ ["5 and 6","These are the coefficients."]]);
+N("d","gmath","A rectangle’s length is 3 m more than its width. Its area is 40 m². What is its width?",[
+ ["5 m","w(w + 3) = 40 → w² + 3w − 40 = 0 → (w + 8)(w − 5) = 0, so w = 5."],
+ ["8 m","8 m is the length."],
+ ["4 m","4 × 7 = 28, not 40."],
+ ["10 m","10 × 13 = 130, not 40."]]);
+N("d","gmath","Test scores have mean 80 and standard deviation 5. A score of 90 is how many standard deviations above the mean?",[
+ ["2","z = (90 − 80) ÷ 5 = 2."],
+ ["10","10 is the raw difference."],
+ ["0.5","This divides 5 by 10."],
+ ["18","This divides 90 by 5."]]);
+N("d","gmath","Which number is irrational?",[
+ ["√2","Its decimal neither ends nor repeats."],
+ ["√16","√16 = 4, a whole number."],
+ ["0.333…","A repeating decimal is rational (1/3)."],
+ ["22/7","Any fraction of integers is rational."]]);
+N("d","gmath","If log₂ x = 5, then x =",[
+ ["32","2⁵ = 32."],
+ ["10","This multiplies 2 × 5."],
+ ["25","This computes 5²."],
+ ["7","This adds 2 + 5."]]);
+
+// ===== GENERAL EDUCATION · Science =====
+N("e","gsci","Which organelle is called the powerhouse of the cell?",[
+ ["Mitochondrion","It releases energy through cellular respiration."],
+ ["Nucleus","The nucleus controls cell activities and holds DNA."],
+ ["Ribosome","Ribosomes make proteins."],
+ ["Chloroplast","Chloroplasts carry out photosynthesis in plants."]]);
+N("e","gsci","What gas do plants take in for photosynthesis?",[
+ ["Carbon dioxide","CO₂ + water + light → glucose + oxygen."],
+ ["Oxygen","Oxygen is released by photosynthesis."],
+ ["Nitrogen","Plants take nitrogen mostly through the soil, not for photosynthesis."],
+ ["Hydrogen","Hydrogen comes from water, not taken in as gas."]]);
+N("e","gsci","What is the chemical symbol for sodium?",[
+ ["Na","From the Latin natrium."],
+ ["S","S is sulfur."],
+ ["So","There is no element with symbol So."],
+ ["Sd","There is no element with symbol Sd."]]);
+N("e","gsci","Which planet is closest to the Sun?",[
+ ["Mercury","Mercury orbits closest to the Sun."],
+ ["Venus","Venus is second."],
+ ["Earth","Earth is third."],
+ ["Mars","Mars is fourth."]]);
+N("e","gsci","The pH of pure water is:",[
+ ["7","Pure water is neutral."],
+ ["0","0 is extremely acidic."],
+ ["14","14 is extremely basic."],
+ ["1","1 is strongly acidic."]]);
+N("e","gsci","Which organ pumps blood throughout the body?",[
+ ["Heart","The heart is the pump of the circulatory system."],
+ ["Lungs","The lungs exchange gases."],
+ ["Liver","The liver processes nutrients and toxins."],
+ ["Kidneys","The kidneys filter blood and form urine."]]);
+N("e","gsci","What force pulls objects toward the center of the Earth?",[
+ ["Gravity","Gravity attracts masses toward each other."],
+ ["Friction","Friction opposes motion between surfaces."],
+ ["Magnetism","Magnetism acts on magnetic materials."],
+ ["Buoyancy","Buoyancy pushes objects up in fluids."]]);
+N("e","gsci","Water changing from liquid to gas is called:",[
+ ["Evaporation","Liquid → gas."],
+ ["Condensation","Gas → liquid."],
+ ["Freezing","Liquid → solid."],
+ ["Melting","Solid → liquid."]]);
+N("e","gsci","Which is a renewable energy source?",[
+ ["Solar energy","Sunlight is replenished naturally."],
+ ["Coal","Coal is a fossil fuel that takes millions of years to form."],
+ ["Natural gas","Natural gas is a fossil fuel."],
+ ["Petroleum","Petroleum is a fossil fuel."]]);
+N("e","gsci","The basic unit of heredity is the:",[
+ ["Gene","Genes are DNA segments that carry traits."],
+ ["Cell wall","The cell wall gives plant cells support."],
+ ["Tissue","A tissue is a group of similar cells."],
+ ["Vacuole","A vacuole stores materials in the cell."]]);
+N("e","gsci","Which layer of the Earth do we live on?",[
+ ["Crust","The thin, rocky outer layer."],
+ ["Mantle","The mantle lies below the crust."],
+ ["Outer core","The outer core is liquid metal deep below."],
+ ["Inner core","The inner core is the solid center."]]);
+N("a","gsci","In pea plants, tall (T) is dominant over short (t). What fraction of offspring from Tt × Tt will be short?",[
+ ["1/4","Punnett square: TT, Tt, Tt, tt; only tt is short."],
+ ["1/2","1/2 are heterozygous Tt."],
+ ["3/4","3/4 are tall."],
+ ["0","Two Tt parents can produce tt offspring."]]);
+N("a","gsci","Newton’s second law states that:",[
+ ["Force equals mass times acceleration (F = ma)","More force gives more acceleration; more mass gives less."],
+ ["An object at rest stays at rest unless acted on","This is the first law (inertia)."],
+ ["Every action has an equal and opposite reaction","This is the third law."],
+ ["Energy cannot be created or destroyed","This is the law of conservation of energy."]]);
+N("a","gsci","Which blood type is called the universal donor?",[
+ ["O negative","It has no A, B or Rh antigens."],
+ ["AB positive","AB+ is the universal recipient."],
+ ["A positive","A+ can give only to A+ and AB+."],
+ ["B negative","B− can be given only to B and AB recipients."]]);
+N("a","gsci","What type of chemical bond forms when electrons are shared?",[
+ ["Covalent bond","Atoms share electron pairs, as in H₂O."],
+ ["Ionic bond","Electrons are transferred in ionic bonds, as in NaCl."],
+ ["Metallic bond","Electrons are pooled in a “sea” in metals."],
+ ["Hydrogen bond","This is a weaker attraction between molecules."]]);
+N("a","gsci","In a food chain, which organisms are the producers?",[
+ ["Green plants","They make their own food by photosynthesis."],
+ ["Herbivores","Herbivores are primary consumers."],
+ ["Decomposers","Decomposers break down dead matter."],
+ ["Carnivores","Carnivores eat other animals."]]);
+N("a","gsci","What causes the phases of the Moon?",[
+ ["The changing amount of the Moon’s sunlit half that we see as it orbits Earth","The Moon reflects sunlight; our view of the lit side changes."],
+ ["Earth’s shadow covering the Moon","That happens only during a lunar eclipse."],
+ ["Clouds blocking the Moon","Phases occur in clear skies too."],
+ ["The Moon changing its shape","The Moon’s shape never changes."]]);
+N("a","gsci","Which of the following is a chemical change?",[
+ ["Burning paper","New substances (ash, gases) form."],
+ ["Melting ice","It is still water; only the state changes."],
+ ["Cutting wood","Only the size or shape changes."],
+ ["Dissolving sugar in water","The sugar can be recovered by evaporation; it is a physical change."]]);
+N("a","gsci","Which part of the plant conducts water from the roots to the leaves?",[
+ ["Xylem","Xylem carries water and minerals upward."],
+ ["Phloem","Phloem carries food (sugars) throughout the plant."],
+ ["Stomata","Stomata are leaf pores for gas exchange."],
+ ["Root hairs","Root hairs absorb water but do not carry it up."]]);
+N("a","gsci","An object is dropped and falls freely. Ignoring air resistance, its speed after 2 s is about:",[
+ ["19.6 m/s","v = gt = 9.8 × 2."],
+ ["9.8 m/s","That is the speed after 1 s."],
+ ["4.9 m/s","4.9 m is the distance fallen after 1 s."],
+ ["39.2 m/s","That is the speed after 4 s."]]);
+N("a","gsci","Which gas makes up most of Earth’s atmosphere?",[
+ ["Nitrogen","About 78%."],
+ ["Oxygen","About 21%."],
+ ["Carbon dioxide","About 0.04%."],
+ ["Argon","About 0.9%."]]);
+N("d","gsci","During which phase of mitosis do sister chromatids separate and move to opposite poles?",[
+ ["Anaphase","The centromeres split and chromatids are pulled apart."],
+ ["Metaphase","Chromosomes line up at the middle in metaphase."],
+ ["Prophase","Chromosomes condense in prophase."],
+ ["Telophase","Nuclei re-form in telophase."]]);
+N("d","gsci","How many moles are in 36 g of water (H₂O, molar mass 18 g/mol)?",[
+ ["2 mol","36 ÷ 18 = 2."],
+ ["18 mol","18 is the molar mass."],
+ ["0.5 mol","This divides 18 by 36."],
+ ["648 mol","This multiplies instead of dividing."]]);
+N("d","gsci","A 2 kg object moves at 3 m/s. What is its kinetic energy?",[
+ ["9 J","KE = ½mv² = ½ × 2 × 9."],
+ ["6 J","This uses mv."],
+ ["18 J","This forgets the ½."],
+ ["3 J","This uses only v."]]);
+N("d","gsci","Which process produces gametes with half the chromosome number?",[
+ ["Meiosis","Meiosis produces haploid cells for reproduction."],
+ ["Mitosis","Mitosis produces identical diploid cells."],
+ ["Binary fission","This is asexual reproduction in bacteria."],
+ ["Fertilization","Fertilization combines gametes, restoring the full number."]]);
+N("d","gsci","Balance: __H₂ + __O₂ → __H₂O",[
+ ["2, 1, 2","2H₂ + O₂ → 2H₂O gives 4 H and 2 O on each side."],
+ ["1, 1, 1","Oxygen is not balanced."],
+ ["1, 2, 2","Hydrogen is not balanced."],
+ ["2, 2, 2","Oxygen is not balanced."]]);
+N("d","gsci","Why do we see lightning before we hear thunder?",[
+ ["Light travels much faster than sound","Light is about 300,000 km/s; sound is about 343 m/s in air."],
+ ["Thunder happens after lightning ends","They happen at almost the same time."],
+ ["Sound needs no medium","Sound needs a medium; that is not the reason."],
+ ["Our eyes react faster than our ears","The delay is due to wave speed, not our senses."]]);
+N("d","gsci","Which type of rock forms from cooled magma or lava?",[
+ ["Igneous","Granite and basalt are examples."],
+ ["Sedimentary","Sedimentary rock forms from compacted sediments."],
+ ["Metamorphic","Metamorphic rock forms by heat and pressure changing existing rock."],
+ ["Organic","This is not one of the three main rock types."]]);
+N("d","gsci","An enzyme speeds up a reaction by:",[
+ ["Lowering the activation energy","Enzymes are biological catalysts."],
+ ["Increasing the temperature of the cell","Enzymes do not heat the cell."],
+ ["Being used up in the reaction","Enzymes are reused, not consumed."],
+ ["Changing the products formed","Enzymes do not change the products, only the rate."]]);
+N("d","gsci","In a series circuit with two identical bulbs, if one bulb burns out:",[
+ ["The other bulb also goes off","A series circuit has only one path for current."],
+ ["The other bulb gets brighter","No current flows at all."],
+ ["The other bulb stays the same","The circuit is broken."],
+ ["Only the broken bulb stops","That happens in a parallel circuit."]]);
+N("d","gsci","The greenhouse effect is mainly caused by gases that:",[
+ ["Trap infrared (heat) radiation emitted by Earth’s surface","CO₂, methane and water vapor absorb outgoing heat."],
+ ["Block all sunlight from reaching Earth","Sunlight still reaches Earth."],
+ ["Destroy the ozone layer","Ozone depletion is a different issue."],
+ ["Cool the upper atmosphere only","The effect warms the lower atmosphere."]]);
+
+// ===== GENERAL EDUCATION · Social Science & Philippine History =====
+N("e","soc","Where was José Rizal executed on December 30, 1896?",[
+ ["Bagumbayan (now Rizal Park, Luneta)","He was shot there by a firing squad."],
+ ["Fort Santiago","He was imprisoned there before the execution."],
+ ["Calamba, Laguna","Calamba is his birthplace."],
+ ["Dapitan","Dapitan was his place of exile (1892–1896)."]]);
+N("e","soc","When is Philippine Independence Day celebrated?",[
+ ["June 12","Independence was proclaimed in Kawit, Cavite, on June 12, 1898."],
+ ["July 4","July 4, 1946 is when the US recognized independence (now Philippine-American Friendship Day)."],
+ ["August 21","This marks Ninoy Aquino Day."],
+ ["November 30","This is Bonifacio Day."]]);
+N("e","soc","Who founded the Katipunan?",[
+ ["Andrés Bonifacio","It was founded on July 7, 1892."],
+ ["Emilio Aguinaldo","Aguinaldo later led the revolutionary government."],
+ ["Apolinario Mabini","Mabini was the “Brains of the Revolution.”"],
+ ["José Rizal","Rizal founded La Liga Filipina."]]);
+N("e","soc","What are the three branches of the Philippine government?",[
+ ["Executive, Legislative, Judicial","This is the separation of powers in the 1987 Constitution."],
+ ["National, Regional, Local","These are levels of government, not branches."],
+ ["President, Senate, Barangay","These mix positions and units."],
+ ["Military, Police, Courts","These are not the three branches."]]);
+N("e","soc","Which law requires the study of Rizal’s life and works in schools?",[
+ ["RA 1425 (Rizal Law)","Passed in 1956."],
+ ["RA 7836","This is the Philippine Teachers Professionalization Act."],
+ ["RA 10533","This is the Enhanced Basic Education Act (K to 12)."],
+ ["RA 4670","This is the Magna Carta for Public School Teachers."]]);
+N("e","soc","In economics, when the demand for a good rises and supply stays the same, its price usually:",[
+ ["Rises","More buyers compete for the same supply."],
+ ["Falls","Prices fall when supply exceeds demand."],
+ ["Stays exactly the same","Prices respond to changes in demand."],
+ ["Becomes zero","Prices do not disappear."]]);
+N("e","soc","The ASEAN was founded in 1967 in:",[
+ ["Bangkok, Thailand","Through the Bangkok Declaration."],
+ ["Manila, Philippines","Manila was not the founding venue."],
+ ["Jakarta, Indonesia","Jakarta hosts the ASEAN Secretariat."],
+ ["Singapore","Singapore is a founding member, not the venue."]]);
+N("e","soc","Who was the first President of the Philippine Republic (1899)?",[
+ ["Emilio Aguinaldo","He headed the First (Malolos) Republic."],
+ ["Manuel L. Quezon","Quezon was President of the Commonwealth (1935)."],
+ ["Andrés Bonifacio","Bonifacio led the Katipunan."],
+ ["Sergio Osmeña","Osmeña succeeded Quezon in the Commonwealth."]]);
+N("e","soc","The study of human society and social behavior is:",[
+ ["Sociology","It studies groups, institutions and social relations."],
+ ["Anthropology","Anthropology studies humans and cultures, including origins."],
+ ["Psychology","Psychology studies the individual mind and behavior."],
+ ["Geography","Geography studies places and the Earth’s surface."]]);
+N("e","soc","Ferdinand Magellan’s expedition reached the Philippines in:",[
+ ["1521","He landed in Homonhon and later died in the Battle of Mactan."],
+ ["1492","Columbus reached the Americas in 1492."],
+ ["1565","Legazpi established Spanish settlement in 1565."],
+ ["1898","1898 is the year of Philippine independence."]]);
+N("e","soc","Who defeated Magellan in the Battle of Mactan?",[
+ ["Lapulapu","He led the native forces on April 27, 1521."],
+ ["Rajah Humabon","Humabon was an ally of Magellan in Cebu."],
+ ["Rajah Sulayman","Sulayman resisted the Spaniards in Manila."],
+ ["Diego Silang","Silang led a revolt in Ilocos in 1762."]]);
+N("a","soc","The Philippine Constitution currently in force was ratified in:",[
+ ["1987","Ratified by plebiscite on February 2, 1987."],
+ ["1973","The 1973 Constitution was the Marcos-era charter."],
+ ["1935","The 1935 Constitution was for the Commonwealth."],
+ ["1899","The Malolos Constitution was in 1899."]]);
+N("a","soc","Inflation means:",[
+ ["A general increase in prices that lowers money’s purchasing power","The same peso buys less."],
+ ["A decrease in the general price level","That is deflation."],
+ ["An increase in the number of jobs","That is employment growth."],
+ ["A rise in exports","That is trade growth."]]);
+N("a","soc","Who is known as the “Brains of the Katipunan”?",[
+ ["Emilio Jacinto","He wrote the Kartilya ng Katipunan."],
+ ["Apolinario Mabini","Mabini is the “Brains of the Revolution.”"],
+ ["Marcelo H. del Pilar","Del Pilar led the Propaganda Movement in Spain."],
+ ["Graciano López Jaena","He founded La Solidaridad."]]);
+N("a","soc","The 1986 People Power Revolution took place mainly along:",[
+ ["EDSA","Epifanio de los Santos Avenue."],
+ ["Mendiola","Mendiola is near Malacañang, site of other protests."],
+ ["Roxas Boulevard","This is a bayside road in Manila."],
+ ["España Boulevard","This is in Sampaloc, Manila."]]);
+N("a","soc","The Gross Domestic Product (GDP) measures:",[
+ ["The total market value of final goods and services produced within a country in a period","It measures economic output inside the borders."],
+ ["The total money in circulation","That is the money supply."],
+ ["The government’s budget","That is public spending."],
+ ["The income of citizens abroad only","That is part of GNI, not GDP."]]);
+N("a","soc","The Philippines lies within the “Pacific Ring of Fire,” which explains its frequent:",[
+ ["Earthquakes and volcanic eruptions","Tectonic plates meet and subduct there."],
+ ["Snowfall","The Philippines is tropical."],
+ ["Droughts only","Droughts are not caused by the Ring of Fire."],
+ ["Tsunamis from glaciers","Glaciers are not involved."]]);
+N("a","soc","The Malolos Congress (1898–1899) is significant because it:",[
+ ["Drafted the first democratic constitution in Asia","It established the First Philippine Republic."],
+ ["Signed the Treaty of Paris","The Treaty of Paris was signed by Spain and the US."],
+ ["Created the Katipunan","The Katipunan was founded in 1892."],
+ ["Declared martial law","Martial law was declared in 1972."]]);
+N("a","soc","Which term refers to the belief that one’s own culture is superior to others?",[
+ ["Ethnocentrism","Judging other cultures by one’s own standards."],
+ ["Cultural relativism","This judges a culture by its own context."],
+ ["Xenocentrism","This prefers foreign cultures over one’s own."],
+ ["Acculturation","This is adopting traits of another culture."]]);
+N("a","soc","The Treaty of Paris (December 10, 1898) resulted in:",[
+ ["Spain ceding the Philippines to the United States for US$20 million","It ended the Spanish-American War."],
+ ["Philippine independence","Independence was proclaimed but not recognized."],
+ ["Japanese occupation","The Japanese occupation began in 1941–42."],
+ ["The founding of the Commonwealth","The Commonwealth began in 1935."]]);
+N("a","soc","“Opportunity cost” is:",[
+ ["The value of the next best alternative given up when making a choice","Every choice has a trade-off."],
+ ["The price paid in cash","Opportunity cost is not only money."],
+ ["The total cost of production","That is a production concept."],
+ ["A tax on imports","That is a tariff."]]);
+N("d","soc","The Tydings–McDuffie Act (1934) provided for:",[
+ ["A ten-year Commonwealth transition before Philippine independence","The Commonwealth was inaugurated in 1935."],
+ ["Immediate independence in 1935","Independence was set after a transition."],
+ ["US statehood for the Philippines","Statehood was never granted."],
+ ["The creation of the Philippine Assembly in 1907","That was under the Philippine Organic Act of 1902."]]);
+N("d","soc","Which article of the 1987 Constitution is the Bill of Rights?",[
+ ["Article III","It lists civil and political rights."],
+ ["Article II","Article II is the Declaration of Principles and State Policies."],
+ ["Article VI","Article VI is the Legislative Department."],
+ ["Article XIV","Article XIV covers Education, Science, Arts, Culture and Sports."]]);
+N("d","soc","When the price of a good rises by 10% and quantity demanded falls by 30%, demand is:",[
+ ["Elastic","Elasticity = 30% ÷ 10% = 3, greater than 1."],
+ ["Inelastic","Inelastic demand has elasticity below 1."],
+ ["Unit elastic","Unit elastic would be exactly 1."],
+ ["Perfectly inelastic","Quantity would not change at all."]]);
+N("d","soc","The Pact of Biak-na-Bato (1897) led to:",[
+ ["Aguinaldo’s exile to Hong Kong in exchange for payment and promised reforms","It was a temporary truce with Spain."],
+ ["The execution of Bonifacio","Bonifacio was executed in May 1897, before the pact."],
+ ["The founding of the Katipunan","That was in 1892."],
+ ["The Treaty of Paris","That was in 1898 between Spain and the US."]]);
+N("d","soc","Max Weber’s concept of the “Protestant ethic” explains:",[
+ ["How religious values encouraged hard work and capitalism","Weber linked Calvinist beliefs to the rise of capitalism."],
+ ["The class struggle between workers and owners","That is Karl Marx’s view."],
+ ["Social facts and suicide rates","That is Émile Durkheim’s work."],
+ ["The looking-glass self","That is Charles Horton Cooley’s idea."]]);
+N("d","soc","Which body has the sole power to initiate impeachment cases in the Philippines?",[
+ ["House of Representatives","Article XI of the 1987 Constitution gives this power to the House."],
+ ["Senate","The Senate tries and decides impeachment cases."],
+ ["Supreme Court","The Court does not initiate impeachment."],
+ ["Office of the Ombudsman","The Ombudsman may itself be impeached."]]);
+N("d","soc","The “cry” that started the Philippine Revolution in August 1896 involved:",[
+ ["Katipuneros tearing their cédulas (community tax certificates)","It symbolized defiance against Spanish rule."],
+ ["Rizal’s execution","Rizal was executed in December 1896."],
+ ["The signing of the Malolos Constitution","That was in 1899."],
+ ["The Battle of Mactan","That was in 1521."]]);
+N("d","soc","Fiscal policy refers to government use of:",[
+ ["Taxes and public spending to influence the economy","It is managed by the executive and legislature."],
+ ["Interest rates and money supply","That is monetary policy by the central bank (BSP)."],
+ ["Import quotas only","Quotas are trade policy."],
+ ["Price ceilings only","These are price controls."]]);
+N("d","soc","Which explains why the Philippines has many languages?",[
+ ["Its archipelagic geography isolated communities, allowing separate languages to develop","Over 7,000 islands separated groups for centuries."],
+ ["Spanish colonizers created them","Most Philippine languages predate colonization."],
+ ["They were imported from Europe","Philippine languages are Austronesian."],
+ ["All came from English","English arrived only in 1898."]]);
+N("d","soc","The concept of “bayanihan” best reflects which Filipino value?",[
+ ["Community cooperation and helping one another","Neighbors traditionally helped move a house together."],
+ ["Individual competition","Bayanihan is collective, not individual."],
+ ["Utang na loob only","Gratitude is related but not the core of bayanihan."],
+ ["Hiya (shame)","Hiya is a different social value."]]);
+N("d","soc","Under the 1987 Constitution, the President serves a term of:",[
+ ["Six years without re-election","Article VII, Section 4."],
+ ["Four years with one re-election","That is the US system."],
+ ["Six years with one re-election","The President is not eligible for re-election."],
+ ["Three years","Three years is the term of local officials and House members."]]);
+// ===== PROFESSIONAL EDUCATION · Child & Adolescent Development =====
+N("e","dev","According to Piaget, a 5-year-old who believes that a tall, thin glass holds more juice than a short, wide one is in the:",[
+ ["Preoperational stage","Children about 2–7 years old lack conservation."],
+ ["Sensorimotor stage","This covers birth to about 2 years."],
+ ["Concrete operational stage","Children about 7–11 years old can conserve."],
+ ["Formal operational stage","This begins around 11–12 years with abstract thinking."]]);
+N("e","dev","Erikson’s stage for adolescents (about 12–18 years) is:",[
+ ["Identity vs. role confusion","Teens try to answer “Who am I?”"],
+ ["Industry vs. inferiority","This is for school-age children (about 6–11)."],
+ ["Intimacy vs. isolation","This is for young adults."],
+ ["Trust vs. mistrust","This is for infants."]]);
+N("e","dev","Object permanence develops during which Piagetian stage?",[
+ ["Sensorimotor","Infants learn that objects exist even when out of sight."],
+ ["Preoperational","By then object permanence is already present."],
+ ["Concrete operational","Conservation, not object permanence, develops here."],
+ ["Formal operational","This stage is about abstract reasoning."]]);
+N("e","dev","Who proposed the Zone of Proximal Development (ZPD)?",[
+ ["Lev Vygotsky","The ZPD is what a learner can do with help but not yet alone."],
+ ["Jean Piaget","Piaget proposed the cognitive stages."],
+ ["Erik Erikson","Erikson proposed psychosocial stages."],
+ ["Lawrence Kohlberg","Kohlberg proposed stages of moral development."]]);
+N("e","dev","A Grade 2 teacher praises pupils for finishing tasks to build their sense of competence. This addresses Erikson’s stage of:",[
+ ["Industry vs. inferiority","School-age children need to feel capable and productive."],
+ ["Autonomy vs. shame and doubt","This is for toddlers."],
+ ["Initiative vs. guilt","This is for preschoolers (about 3–5)."],
+ ["Generativity vs. stagnation","This is for middle adulthood."]]);
+N("e","dev","Which describes egocentrism in young children?",[
+ ["Difficulty seeing a situation from another person’s point of view","Typical of the preoperational stage."],
+ ["Being selfish on purpose","Egocentrism is cognitive, not a moral flaw."],
+ ["Thinking abstractly about the future","That is formal operational thought."],
+ ["Understanding conservation of mass","That is concrete operational thought."]]);
+N("e","dev","Heredity refers to:",[
+ ["Traits passed from parents to children through genes","Nature, as opposed to environment (nurture)."],
+ ["Skills learned at school","Those are environmental influences."],
+ ["The influence of peers","That is environmental."],
+ ["Cultural practices","Culture is environmental."]]);
+N("e","dev","Gross motor skills involve:",[
+ ["Large muscle movements such as running and jumping","Large muscles of the arms, legs and trunk."],
+ ["Small movements such as writing","That is fine motor skill."],
+ ["Thinking and memory","That is cognitive development."],
+ ["Speaking and listening","That is language development."]]);
+N("a","dev","A child says, “I will not steal because I might get punished.” This reflects Kohlberg’s:",[
+ ["Preconventional level","Morality is based on punishment and reward."],
+ ["Conventional level","This is based on approval and following rules or laws."],
+ ["Postconventional level","This is based on universal ethical principles."],
+ ["Formal operational stage","That is Piaget, not Kohlberg."]]);
+N("a","dev","Bronfenbrenner’s ecological theory places the family and school in the:",[
+ ["Microsystem","The child’s immediate, direct environment."],
+ ["Mesosystem","The mesosystem is the links between microsystems (e.g., parent–teacher)."],
+ ["Exosystem","The exosystem affects the child indirectly (e.g., a parent’s workplace)."],
+ ["Macrosystem","The macrosystem is the wider culture and values."]]);
+N("a","dev","A teacher gives hints and gradually removes help as pupils master a skill. This practice is called:",[
+ ["Scaffolding","Temporary support within the ZPD, then withdrawn."],
+ ["Assimilation","Assimilation is fitting new information into existing schemas."],
+ ["Conditioning","Conditioning is behaviorist learning through stimuli."],
+ ["Accommodation","Accommodation is changing schemas to fit new information."]]);
+N("a","dev","A learner changes her idea that “all four-legged animals are dogs” after seeing a cat. Piaget calls this:",[
+ ["Accommodation","The schema is modified to fit new experience."],
+ ["Assimilation","Assimilation would label the cat a dog."],
+ ["Equilibration","Equilibration is the overall balancing process."],
+ ["Centration","Centration is focusing on one aspect only."]]);
+N("a","dev","Which is characteristic of the concrete operational stage?",[
+ ["Logical thinking about real, concrete objects (e.g., conservation, classification)","Typical of about 7–11 years."],
+ ["Hypothetical-deductive reasoning","That is formal operational."],
+ ["Learning through senses and movement only","That is sensorimotor."],
+ ["Symbolic play with egocentrism","That is preoperational."]]);
+N("a","dev","Adolescents who feel that everyone is watching them experience what Elkind called the:",[
+ ["Imaginary audience","Teens believe others are as focused on them as they are."],
+ ["Personal fable","The personal fable is believing one is unique or invincible."],
+ ["Identity foreclosure","This is committing to an identity without exploration (Marcia)."],
+ ["Object permanence","This is an infant concept."]]);
+N("a","dev","Gardner’s theory states that a pupil who learns best by moving and touching has strong:",[
+ ["Bodily-kinesthetic intelligence","Learning through movement and hands-on activity."],
+ ["Logical-mathematical intelligence","This involves reasoning and numbers."],
+ ["Interpersonal intelligence","This involves understanding others."],
+ ["Naturalist intelligence","This involves recognizing patterns in nature."]]);
+N("a","dev","According to Erikson, failure in the infancy stage leads to:",[
+ ["Mistrust","Trust vs. mistrust depends on consistent care."],
+ ["Inferiority","Inferiority belongs to the school-age stage."],
+ ["Role confusion","Role confusion belongs to adolescence."],
+ ["Despair","Despair belongs to late adulthood."]]);
+N("a","dev","Which statement about development is a generally accepted principle?",[
+ ["Development proceeds from head to toe (cephalocaudal) and from center outward (proximodistal)","Infants control the head before the legs."],
+ ["All children develop at exactly the same rate","Rates vary among individuals."],
+ ["Development stops at adolescence","Development continues across the lifespan."],
+ ["Heredity alone determines development","Both heredity and environment interact."]]);
+N("d","dev","A teacher asks learners, “What would happen if gravity were twice as strong?” and they reason hypothetically. Their stage is:",[
+ ["Formal operational","Abstract, hypothetical thinking about possibilities."],
+ ["Concrete operational","Concrete thinkers struggle with hypotheticals."],
+ ["Preoperational","Preoperational children lack logical operations."],
+ ["Sensorimotor","Infants think through action, not ideas."]]);
+N("d","dev","Marcia’s identity status of a teen who chose a career only because her parents decided it, without exploring options, is:",[
+ ["Foreclosure","Commitment without exploration."],
+ ["Moratorium","Moratorium is exploring without commitment yet."],
+ ["Achievement","Achievement is commitment after exploration."],
+ ["Diffusion","Diffusion is neither exploring nor committing."]]);
+N("d","dev","A student obeys the school rules because “that is what good students do and teachers will approve.” This is Kohlberg’s:",[
+ ["Conventional level, Stage 3 (good boy/good girl orientation)","Morality based on approval and being seen as good."],
+ ["Conventional level, Stage 4 (law and order)","Stage 4 focuses on duty and maintaining social order."],
+ ["Preconventional level, Stage 2","Stage 2 is about personal reward or exchange."],
+ ["Postconventional level, Stage 5","Stage 5 is about social contract and individual rights."]]);
+N("d","dev","Vygotsky believed that “private speech” (children talking to themselves while working) is:",[
+ ["A tool for guiding and regulating their own thinking","It later becomes inner speech."],
+ ["A sign of egocentrism to be discouraged","That is closer to Piaget’s early view."],
+ ["A symptom of a language disorder","It is normal and helpful."],
+ ["Irrelevant to learning","Vygotsky saw it as central to self-regulation."]]);
+N("d","dev","In Bronfenbrenner’s model, a parent losing a job, which then affects the child at home, is an influence from the:",[
+ ["Exosystem","Settings that affect the child indirectly."],
+ ["Microsystem","The microsystem is where the child directly participates."],
+ ["Chronosystem","The chronosystem is change over time."],
+ ["Macrosystem","The macrosystem is broad culture and ideology."]]);
+N("d","dev","Which best supports the idea that development is the result of both nature and nurture?",[
+ ["Identical twins raised apart show similar traits but also clear differences","Shared genes explain similarities; different environments explain differences."],
+ ["All children learn to walk at exactly 12 months","Timing varies; this ignores both factors."],
+ ["Children of teachers always become teachers","This is a stereotype, not evidence."],
+ ["Intelligence is fixed at birth","This ignores environment."]]);
+N("d","dev","A Grade 1 pupil can count objects but cannot explain why 5 + 3 = 3 + 5. Piaget would say he still lacks:",[
+ ["Reversibility and full logical operations","These develop in the concrete operational stage."],
+ ["Object permanence","He already understands objects exist."],
+ ["Sensorimotor coordination","He can already count objects."],
+ ["Hypothetical reasoning","That is not needed for this concrete task."]]);
+N("d","dev","Freud’s psychosexual stage that roughly matches the elementary school years, when energy goes into school and friendships, is the:",[
+ ["Latency stage","About age 6 to puberty."],
+ ["Phallic stage","About ages 3–6."],
+ ["Anal stage","About ages 1–3."],
+ ["Genital stage","Puberty onward."]]);
+
+// ===== PROFESSIONAL EDUCATION · Facilitating Learning (learning theories) =====
+N("e","learn","Pavlov’s experiment with dogs demonstrated:",[
+ ["Classical conditioning","A neutral stimulus (bell) came to trigger salivation."],
+ ["Operant conditioning","That is Skinner: behavior shaped by consequences."],
+ ["Observational learning","That is Bandura."],
+ ["Insight learning","That is Köhler’s work with apes."]]);
+N("e","learn","Giving a sticker for every correct answer is an example of:",[
+ ["Positive reinforcement","Adding a pleasant stimulus to increase a behavior."],
+ ["Negative reinforcement","This removes an unpleasant stimulus to increase a behavior."],
+ ["Punishment","Punishment decreases a behavior."],
+ ["Extinction","Extinction removes reinforcement so behavior fades."]]);
+N("e","learn","Bandura’s Bobo doll experiment showed that children learn by:",[
+ ["Observing and imitating models","Social (observational) learning."],
+ ["Trial and error only","That is Thorndike’s idea."],
+ ["Rewards only","Children imitated even without direct rewards."],
+ ["Discovering on their own","That is Bruner’s emphasis."]]);
+N("e","learn","At the base of Maslow’s hierarchy of needs are:",[
+ ["Physiological needs","Food, water, rest come first."],
+ ["Self-actualization","This is at the top."],
+ ["Esteem needs","These are near the top."],
+ ["Belongingness","These come after safety needs."]]);
+N("e","learn","Thorndike’s Law of Effect states that:",[
+ ["Behaviors followed by satisfying results are more likely to be repeated","Satisfaction strengthens the connection."],
+ ["Practice alone makes perfect","That relates to the Law of Exercise."],
+ ["Learners must be ready to learn","That is the Law of Readiness."],
+ ["Learning happens through observation","That is Bandura."]]);
+N("e","learn","Intrinsic motivation comes from:",[
+ ["The learner’s own interest and enjoyment","The activity itself is rewarding."],
+ ["Grades and prizes","These are extrinsic motivators."],
+ ["Fear of punishment","This is extrinsic."],
+ ["Praise from parents","Praise is an external reward."]]);
+N("e","learn","Which learning theory sees learners as active builders of their own knowledge?",[
+ ["Constructivism","Learners construct meaning from experience."],
+ ["Behaviorism","Behaviorism focuses on observable responses."],
+ ["Classical conditioning","This is a behaviorist process."],
+ ["Essentialism","This is a philosophy of education, not a learning theory."]]);
+N("e","learn","Bruner’s three modes of representation, in order, are:",[
+ ["Enactive, iconic, symbolic","Action → images → symbols and language."],
+ ["Iconic, enactive, symbolic","The order is wrong."],
+ ["Symbolic, iconic, enactive","This reverses the order."],
+ ["Sensory, motor, verbal","These are not Bruner’s terms."]]);
+N("a","learn","A teacher stops calling on a pupil who shouts answers, and the shouting gradually stops. This is:",[
+ ["Extinction","Removing the reinforcement (attention) weakens the behavior."],
+ ["Positive punishment","Nothing unpleasant was added."],
+ ["Negative reinforcement","Nothing unpleasant was removed to increase a behavior."],
+ ["Shaping","Shaping reinforces steps toward a target behavior."]]);
+N("a","learn","Excusing pupils from homework when they finish classwork well (to increase finishing classwork) is:",[
+ ["Negative reinforcement","An unpleasant task is removed to increase a desired behavior."],
+ ["Positive reinforcement","Nothing pleasant is added here."],
+ ["Negative punishment","That removes something pleasant to decrease behavior."],
+ ["Positive punishment","That adds something unpleasant to decrease behavior."]]);
+N("a","learn","Ausubel’s “advance organizer” is used to:",[
+ ["Link new material to what learners already know before the lesson","It supports meaningful reception learning."],
+ ["Punish late learners","It has nothing to do with discipline."],
+ ["Replace the lesson","It introduces, not replaces, the lesson."],
+ ["Test learners at the end","It is used at the beginning."]]);
+N("a","learn","Bandura’s four processes of observational learning are:",[
+ ["Attention, retention, reproduction, motivation","The learner must notice, remember, be able to do and want to do."],
+ ["Readiness, exercise, effect, practice","These are Thorndike’s laws plus practice."],
+ ["Engage, explore, explain, evaluate","These are parts of the 5E model."],
+ ["Enactive, iconic, symbolic, verbal","These are Bruner’s modes plus one extra."]]);
+N("a","learn","Which is the best application of Gestalt theory in teaching?",[
+ ["Present the whole picture first, then the parts","Gestalt: the whole is more than the sum of its parts."],
+ ["Reward every correct response","That is behaviorist."],
+ ["Have learners imitate a model","That is social learning."],
+ ["Drill facts repeatedly","That is the Law of Exercise."]]);
+N("a","learn","Rewarding a learner only after a variable number of correct responses (like a slot machine) produces:",[
+ ["Behavior that is very resistant to extinction (variable-ratio schedule)","Unpredictable rewards keep responses high."],
+ ["Behavior that stops immediately","Variable schedules make behavior persistent."],
+ ["Behavior only right after a reward","That pattern fits fixed-interval schedules."],
+ ["No learning at all","Partial reinforcement still produces learning."]]);
+N("a","learn","Metacognition means:",[
+ ["Thinking about one’s own thinking","Planning, monitoring and evaluating one’s own learning."],
+ ["Memorizing facts quickly","That is rote memory."],
+ ["Learning in groups","That is cooperative learning."],
+ ["Thinking with emotions","That is affective processing."]]);
+N("a","learn","Kolb’s experiential learning cycle begins with:",[
+ ["Concrete experience","Then reflective observation, abstract conceptualization and active experimentation."],
+ ["Abstract conceptualization","This is the third stage."],
+ ["Active experimentation","This is the fourth stage."],
+ ["Reflective observation","This is the second stage."]]);
+N("d","learn","A shy pupil gradually volunteers more after being praised first for raising her hand halfway, then fully, then answering. The technique is:",[
+ ["Shaping (successive approximations)","Each step closer to the goal is reinforced."],
+ ["Modeling","Modeling is showing the behavior to imitate."],
+ ["Chaining","Chaining links separate behaviors into a sequence."],
+ ["Satiation","Satiation is overexposure to a reinforcer."]]);
+N("d","learn","Information processing theory says new information is lost quickly unless it is:",[
+ ["Attended to and rehearsed or encoded into long-term memory","Short-term memory is limited and brief."],
+ ["Ignored","Ignored information is lost."],
+ ["Kept only in sensory memory","Sensory memory lasts less than seconds."],
+ ["Learned without meaning","Meaningful encoding improves retention."]]);
+N("d","learn","Miller’s “magical number” suggests that short-term memory holds about:",[
+ ["7 ± 2 items","Chunking can help hold more information."],
+ ["2 ± 1 items","This is too few."],
+ ["20 ± 5 items","This is too many without chunking."],
+ ["Unlimited items","That describes long-term memory."]]);
+N("d","learn","Gagné’s first event of instruction is:",[
+ ["Gaining attention","Then inform objectives, stimulate recall, and so on."],
+ ["Providing feedback","This comes later (event 7)."],
+ ["Assessing performance","This is event 8."],
+ ["Enhancing retention and transfer","This is the last event."]]);
+N("d","learn","A teacher assigns a task slightly beyond what pupils can do alone, with peer support. This best applies:",[
+ ["Vygotsky’s ZPD with more knowledgeable others","Learning happens with guidance just beyond current ability."],
+ ["Piaget’s sensorimotor stage","That stage is about infants."],
+ ["Pavlov’s classical conditioning","No stimulus pairing is involved."],
+ ["Maslow’s physiological needs","No basic need is addressed."]]);
+N("d","learn","Weiner’s attribution theory says learners who believe failure is due to lack of effort (not ability) are more likely to:",[
+ ["Keep trying, because effort is internal and controllable","Controllable causes support persistence."],
+ ["Give up, because ability cannot change","That follows attributing failure to fixed ability."],
+ ["Blame the teacher","That is an external attribution."],
+ ["Feel helpless","Learned helplessness follows uncontrollable attributions."]]);
+N("d","learn","Which practice best reflects Dweck’s “growth mindset”?",[
+ ["Praising effort and strategies: “You worked hard and tried a new method.”","This teaches that ability grows with effort."],
+ ["Praising intelligence: “You’re so smart.”","This can foster a fixed mindset."],
+ ["Avoiding challenging tasks","Growth mindset embraces challenges."],
+ ["Grouping learners permanently by ability","This can reinforce fixed beliefs."]]);
+N("d","learn","Cognitive load theory recommends:",[
+ ["Breaking complex tasks into smaller steps and avoiding unnecessary information","Working memory is limited."],
+ ["Presenting all information at once","This overloads working memory."],
+ ["Adding decorative but unrelated pictures","These add extraneous load."],
+ ["Removing all worked examples","Worked examples reduce load for novices."]]);
+N("d","learn","Self-determination theory (Deci & Ryan) says intrinsic motivation grows when learners feel:",[
+ ["Autonomy, competence and relatedness","These three psychological needs support motivation."],
+ ["Fear, pressure and competition","These undermine intrinsic motivation."],
+ ["Only rewards and grades","These are extrinsic."],
+ ["Isolation from peers","Relatedness is a need, not isolation."]]);
+
+// ===== PROFESSIONAL EDUCATION · Principles & Strategies of Teaching =====
+N("e","teach","Which statement is a SMART learning objective?",[
+ ["At the end of the lesson, the pupils will be able to identify the parts of a plant with 80% accuracy.","It is specific, measurable, attainable, relevant and time-bound."],
+ ["Pupils will understand plants.","“Understand” is vague and not measurable."],
+ ["The teacher will discuss plants.","Objectives describe learner outcomes, not teacher actions."],
+ ["Pupils will appreciate nature forever.","It is not measurable or time-bound."]]);
+N("e","teach","Which strategy moves from specific examples to a general rule?",[
+ ["Inductive method","Examples first, then the generalization."],
+ ["Deductive method","The rule first, then examples."],
+ ["Lecture method","Lecture is a teacher-centered delivery."],
+ ["Drill","Drill is repeated practice."]]);
+N("e","teach","In cooperative learning, the Jigsaw technique means:",[
+ ["Each member learns one part and teaches it to the group","Learners depend on each other to complete the whole."],
+ ["Learners compete individually","That is competitive learning."],
+ ["The teacher lectures the whole class","That is direct instruction."],
+ ["Learners solve puzzles only","The name is a metaphor."]]);
+N("e","teach","Bloom’s revised taxonomy, from lowest to highest, is:",[
+ ["Remember, understand, apply, analyze, evaluate, create","Anderson and Krathwohl revised it in 2001."],
+ ["Knowledge, comprehension, application, analysis, synthesis, evaluation","This is the original 1956 version."],
+ ["Create, evaluate, analyze, apply, understand, remember","This is highest to lowest."],
+ ["Apply, remember, understand, create, analyze, evaluate","The order is mixed."]]);
+N("e","teach","Which question promotes higher-order thinking?",[
+ ["Why do you think the character made that choice?","It requires analysis and evaluation."],
+ ["What is the name of the main character?","This is recall."],
+ ["Where did the story happen?","This is recall."],
+ ["How many characters are there?","This is recall."]]);
+N("e","teach","Differentiated instruction means:",[
+ ["Adjusting content, process, products or environment to learners’ needs","Tomlinson’s model responds to readiness, interest and profile."],
+ ["Giving the same task to everyone","That ignores learner differences."],
+ ["Separating learners permanently by ability","Differentiation is flexible."],
+ ["Teaching only advanced learners","All learners are included."]]);
+N("e","teach","Wait time after asking a question should be about:",[
+ ["3–5 seconds","Longer wait time leads to better, fuller answers."],
+ ["Less than 1 second","Too short for thinking."],
+ ["30 seconds always","Too long for most questions."],
+ ["No wait time","Learners need time to think."]]);
+N("e","teach","The 4As lesson plan format follows:",[
+ ["Activity, Analysis, Abstraction, Application","Experience first, then meaning, generalization, and use."],
+ ["Attention, Activity, Assessment, Assignment","These are not the 4As."],
+ ["Abstraction, Activity, Analysis, Application","The order is wrong."],
+ ["Ask, Answer, Assess, Apply","These are not the 4As."]]);
+N("a","teach","A teacher demonstrates a skill, does it with the learners, then lets them do it alone. This is the:",[
+ ["Gradual release of responsibility (I do, we do, you do)","Responsibility shifts from teacher to learner."],
+ ["Lecture method","Learners would not practice."],
+ ["Discovery approach","Discovery begins without demonstration."],
+ ["Jigsaw method","Jigsaw is peer teaching."]]);
+N("a","teach","Problem-based learning starts with:",[
+ ["A real, ill-structured problem that learners investigate","Learning happens while solving the problem."],
+ ["A lecture on all the content","Content is learned through the problem."],
+ ["A quiz on facts","Assessment is not the starting point."],
+ ["Memorizing the solution","Learners build solutions themselves."]]);
+N("a","teach","Which classroom practice best follows the principle “learning is an active process”?",[
+ ["Pupils conduct an experiment and explain their results","They do and think, not just listen."],
+ ["Pupils copy notes from the board","This is mostly passive."],
+ ["Pupils listen to a long lecture","Listening alone is passive."],
+ ["Pupils watch the teacher solve problems","Watching alone is passive."]]);
+N("a","teach","Which is a characteristic of the Socratic method?",[
+ ["Asking a series of probing questions to lead learners to discover ideas","Questioning drives understanding."],
+ ["Giving rewards for correct answers","That is behaviorist."],
+ ["Memorizing definitions","That is rote learning."],
+ ["Showing a video only","That is media use."]]);
+N("a","teach","A teacher uses a KWL chart. The “L” column is filled in:",[
+ ["After the lesson, listing what was learned","K and W come before the lesson."],
+ ["Before the lesson, listing prior knowledge","That is the K column."],
+ ["During the lesson, listing questions","That is the W column."],
+ ["Never; it is optional","It closes the learning loop."]]);
+N("a","teach","Which classroom management approach focuses on preventing misbehavior through engaging lessons and clear routines?",[
+ ["Proactive (preventive) management","Kounin’s “withitness” and smooth transitions prevent problems."],
+ ["Punitive management","It reacts with punishment."],
+ ["Laissez-faire management","It gives little structure."],
+ ["Corporal punishment","Prohibited and harmful."]]);
+N("a","teach","Project-based learning culminates in:",[
+ ["A product or presentation that answers a driving question","Learners create a public product."],
+ ["A multiple-choice test only","Projects emphasize authentic products."],
+ ["A teacher lecture","The learners lead the work."],
+ ["No outcome","There is always a product or performance."]]);
+N("a","teach","Which is the best way to begin a lesson on fractions with Grade 3 pupils?",[
+ ["Let them divide a real pizza or paper into equal parts","Concrete experience before symbols."],
+ ["Write the definition of a fraction on the board","Abstract symbols too early."],
+ ["Give a long test","Assessment is not a good start."],
+ ["Assign homework immediately","There is nothing to practice yet."]]);
+N("a","teach","Kounin’s term “withitness” refers to a teacher who:",[
+ ["Knows what is happening in all parts of the classroom at all times","Learners sense the teacher is aware."],
+ ["Is always with the principal","Not related."],
+ ["Follows the newest trends","Not related."],
+ ["Teaches with technology","Not related."]]);
+N("d","teach","A teacher notices that a group consistently finishes early. The BEST differentiated response is:",[
+ ["Give tiered extension tasks that deepen the same concept","Challenge without simply adding busywork."],
+ ["Give them more of the same worksheet","More of the same is busywork."],
+ ["Let them rest until others finish","Learning time is wasted."],
+ ["Ask them to do the teacher’s errands","It does not address learning."]]);
+N("d","teach","Which objective is at the “Create” level of Bloom’s revised taxonomy?",[
+ ["Design an experiment to test which paper towel absorbs the most water","Designing produces a new, original product."],
+ ["List the parts of a flower","That is Remember."],
+ ["Explain why ice floats","That is Understand."],
+ ["Compare two short stories","That is Analyze."]]);
+N("d","teach","The flipped classroom model means:",[
+ ["Learners study new content at home (videos, readings) and use class time for practice and discussion","The usual order of homework and lecture is reversed."],
+ ["The teacher and learners swap seats","Not literally."],
+ ["Lessons are taught backward","Content is not reversed."],
+ ["There is no homework","Pre-class study is the homework."]]);
+N("d","teach","A teacher asks, “Which is heavier, a kilo of cotton or a kilo of iron?” to surface a misconception. This approach is:",[
+ ["Using a discrepant event or conceptual-change questioning","It challenges a misconception so learners can rebuild their ideas."],
+ ["Rote drill","No repetition is involved."],
+ ["Behavior modification","No reinforcement is involved."],
+ ["Lecture","The teacher is prompting thinking, not telling."]]);
+N("d","teach","Which best describes Understanding by Design (backward design)?",[
+ ["Identify desired results, determine acceptable evidence, then plan learning experiences","Wiggins and McTighe start from the goals."],
+ ["Plan activities first, then write objectives","That is the reverse."],
+ ["Write the test after teaching","Evidence is planned before instruction."],
+ ["Teach the textbook from the last chapter","Backward design is not about the order of chapters."]]);
+N("d","teach","In a multigrade class, the best strategy for teaching Grades 2 and 3 a related math skill at the same time is:",[
+ ["A common theme with grade-differentiated tasks and peer support","Both grades share a context, but tasks match each grade’s competency."],
+ ["Teaching only Grade 3 and letting Grade 2 wait","This neglects one grade."],
+ ["Giving both grades identical tasks always","This ignores grade-level competencies."],
+ ["Separating them into different rooms","Multigrade teaching uses one room."]]);
+N("d","teach","Which question is a convergent question?",[
+ ["What is the capital of the Philippines?","It has one correct answer."],
+ ["How might our town change in 50 years?","This is divergent; many answers are possible."],
+ ["What would you do if you were the hero?","This is divergent."],
+ ["How else could we solve this problem?","This is divergent."]]);
+N("d","teach","Which practice best reflects “assessment for learning” during instruction?",[
+ ["Using exit tickets to adjust tomorrow’s lesson","Information is used to improve learning right away."],
+ ["Giving a final exam at the end of the quarter","That is assessment of learning (summative)."],
+ ["Ranking learners for honors","That is summative and norm-referenced."],
+ ["Recording grades without feedback","Feedback and adjustment are missing."]]);
+
+// ===== PROFESSIONAL EDUCATION · Assessment of Learning =====
+N("e","assess","A test that measures what it is supposed to measure is:",[
+ ["Valid","Validity is accuracy of measurement."],
+ ["Reliable","Reliability is consistency."],
+ ["Objective","Objectivity means scoring does not depend on the scorer."],
+ ["Practical","Practicality is ease of use."]]);
+N("e","assess","An assessment given before instruction to find out what learners already know is:",[
+ ["Diagnostic (pre-assessment)","It identifies prior knowledge and gaps."],
+ ["Summative","Summative comes at the end."],
+ ["Formative","Formative happens during instruction."],
+ ["Placement only after the course","Placement is usually before."]]);
+N("e","assess","The most frequently occurring score in a set is the:",[
+ ["Mode","The value that appears most often."],
+ ["Mean","The mean is the average."],
+ ["Median","The median is the middle value."],
+ ["Range","The range is highest minus lowest."]]);
+N("e","assess","A scoring guide with criteria and levels of performance is a:",[
+ ["Rubric","It describes what each level looks like."],
+ ["Checklist only","A checklist marks presence or absence, not levels."],
+ ["Anecdotal record","This is a written note of an observed event."],
+ ["Test blueprint","A blueprint is a table of specifications."]]);
+N("e","assess","Under DepEd Order 8, s. 2015, the three components of classroom assessment for grading are:",[
+ ["Written work, performance tasks, quarterly assessment","Weights vary by learning area."],
+ ["Quizzes, recitation, attendance","These are old or partial categories."],
+ ["Projects, homework, conduct","Conduct is not a graded component."],
+ ["Midterm, finals, attendance","These are not the DepEd components."]]);
+N("e","assess","A table of specifications (TOS) is used to:",[
+ ["Make sure test items match the objectives and content taught","It supports content validity."],
+ ["Rank learners","It is a planning tool, not a ranking tool."],
+ ["Record attendance","Not related."],
+ ["Compute grades","Not its purpose."]]);
+N("e","assess","Which test type has the highest chance of guessing correctly?",[
+ ["True or false","A 50% chance per item."],
+ ["Essay","Guessing is minimal."],
+ ["Completion","Learners must supply the answer."],
+ ["Four-option multiple choice","A 25% chance per item."]]);
+N("e","assess","Formative assessment is mainly used to:",[
+ ["Monitor learning and give feedback during instruction","It guides teaching and learning."],
+ ["Give final grades","That is summative."],
+ ["Rank schools","That is large-scale assessment."],
+ ["Select honor pupils","That is summative and norm-referenced."]]);
+N("a","assess","In item analysis, a difficulty index (p) of 0.85 means the item is:",[
+ ["Easy","85% of learners answered it correctly."],
+ ["Difficult","Difficult items have low p values."],
+ ["Average","Average items are about 0.30–0.70."],
+ ["Discriminating","Difficulty and discrimination are different indices."]]);
+N("a","assess","An item answered correctly by more low-scoring than high-scoring learners has a discrimination index that is:",[
+ ["Negative, so the item should be revised or rejected","Good items favor high scorers."],
+ ["Positive and excellent","Positive means high scorers did better."],
+ ["Zero","Zero means no difference."],
+ ["Exactly 1","1 means only high scorers got it right."]]);
+N("a","assess","A test given twice to the same group with similar results shows:",[
+ ["Test-retest reliability","Consistency over time."],
+ ["Content validity","Validity concerns what is measured."],
+ ["Inter-rater reliability","That concerns agreement between scorers."],
+ ["Face validity","That concerns how the test looks."]]);
+N("a","assess","A criterion-referenced test interprets a score by comparing it to:",[
+ ["A set standard or mastery level","For example, 80% mastery of the competencies."],
+ ["Other learners’ scores","That is norm-referenced."],
+ ["The class average only","That is relative standing."],
+ ["The teacher’s opinion","Criteria are predefined."]]);
+N("a","assess","Scores: 70, 75, 80, 85, 90. What is the range?",[
+ ["20","90 − 70 = 20."],
+ ["80","80 is the mean and median."],
+ ["5","5 is the gap between scores."],
+ ["160","This adds the extremes."]]);
+N("a","assess","Which is the best example of authentic assessment?",[
+ ["Pupils plan a healthy meal within a ₱150 budget","It mirrors a real-life task."],
+ ["Pupils answer a 50-item true or false test","This is a traditional test."],
+ ["Pupils memorize the food pyramid","This is recall."],
+ ["Pupils copy a recipe","Copying is not authentic performance."]]);
+N("a","assess","A holistic rubric differs from an analytic rubric because it:",[
+ ["Gives one overall score for the whole performance","Analytic rubrics score each criterion separately."],
+ ["Scores each criterion separately","That is analytic."],
+ ["Has no criteria at all","It still has descriptors for each level."],
+ ["Is only for math","Rubrics fit any subject."]]);
+N("a","assess","A portfolio is best used to show:",[
+ ["Growth and progress over time","It collects learner work across a period."],
+ ["A single test score","That is one data point."],
+ ["Attendance","Not its purpose."],
+ ["The teacher’s lesson plans","It is a learner portfolio."]]);
+N("a","assess","Which multiple-choice guideline is correct?",[
+ ["Make all options plausible and similar in length","Clues from length or silly options reduce validity."],
+ ["Make the correct answer always the longest","This gives a clue."],
+ ["Use “all of the above” often","This can reward partial knowledge."],
+ ["Put the correct answer always in option C","A pattern can be guessed."]]);
+N("d","assess","Scores are mostly high with a few very low scores, giving a long tail to the left. The distribution is:",[
+ ["Negatively skewed","The tail points to the lower scores; the test may have been easy."],
+ ["Positively skewed","The tail would point to the high scores."],
+ ["Normal","A normal curve is symmetrical."],
+ ["Bimodal","Bimodal has two peaks."]]);
+N("d","assess","In a negatively skewed distribution, the usual order of measures from lowest to highest is:",[
+ ["Mean < median < mode","Low extreme scores pull the mean down."],
+ ["Mode < median < mean","That is positive skew."],
+ ["Mean = median = mode","That is a normal distribution."],
+ ["Median < mean < mode","The mean is usually lowest in negative skew."]]);
+N("d","assess","A learner’s score is at the 84th percentile. This means:",[
+ ["The learner scored higher than about 84% of the group","Percentile rank shows relative standing."],
+ ["The learner answered 84% of items correctly","That is a percent-correct score."],
+ ["The learner failed","84th percentile is above average."],
+ ["84 learners scored lower","It is a percentage, not a count."]]);
+N("d","assess","Two teachers score the same essays and give very different marks. This is a problem of:",[
+ ["Inter-rater reliability","Use a common rubric and calibrate raters."],
+ ["Content validity","The issue is scoring consistency, not content."],
+ ["Test-retest reliability","The test was not given twice."],
+ ["Practicality","The problem is not cost or time."]]);
+N("d","assess","A teacher computes the discrimination index as (U − L) ÷ n, where 15 of 20 upper-group and 5 of 20 lower-group learners answer correctly. D =",[
+ ["0.50","(15 − 5) ÷ 20 = 0.50, a very good item."],
+ ["0.25","This divides by 40."],
+ ["1.00","1.00 would need all upper and no lower learners correct."],
+ ["10","10 is the raw difference."]]);
+N("d","assess","Which item flaw most threatens validity?",[
+ ["A grammatical clue: “An ___ is a…” when only one option begins with a vowel","Test-wise learners can answer without the knowledge."],
+ ["Clear instructions","Clear instructions improve validity."],
+ ["Items matched to objectives","This supports validity."],
+ ["Plausible distractors","These improve item quality."]]);
+N("d","assess","In the normal curve, about what percentage of scores fall within ±1 standard deviation of the mean?",[
+ ["68%","About 68% within ±1 SD, 95% within ±2 SD, 99.7% within ±3 SD."],
+ ["50%","50% fall below the mean."],
+ ["95%","95% fall within ±2 SD."],
+ ["99.7%","99.7% fall within ±3 SD."]]);
+N("d","assess","Under DO 8, s. 2015, the minimum transmuted grade to pass a learning area is:",[
+ ["75","Grades below 75 mean “Did Not Meet Expectations.”"],
+ ["60","60 is the lowest possible transmuted grade."],
+ ["70","70 is below the passing mark."],
+ ["80","80 is “Satisfactory,” above the minimum."]]);
+// ===== PROFESSIONAL EDUCATION · Curriculum =====
+N("e","curr","The curriculum that is actually delivered by the teacher in class is the:",[
+ ["Taught curriculum","What teachers implement in the classroom."],
+ ["Written curriculum","The official documents and guides."],
+ ["Hidden curriculum","Unplanned lessons learned from the school environment."],
+ ["Recommended curriculum","Proposed by experts and agencies."]]);
+N("e","curr","Values like punctuality learned from the school’s routines, though not in any lesson plan, are part of the:",[
+ ["Hidden curriculum","Unintended or implicit learning."],
+ ["Written curriculum","These are not in documents."],
+ ["Assessed curriculum","This is what is tested."],
+ ["Supported curriculum","This refers to resources such as textbooks."]]);
+N("e","curr","Which law institutionalized the K to 12 Basic Education Program?",[
+ ["RA 10533","Enhanced Basic Education Act of 2013."],
+ ["RA 9155","Governance of Basic Education Act of 2001."],
+ ["RA 7836","Philippine Teachers Professionalization Act of 1994."],
+ ["RA 10157","Kindergarten Education Act of 2012."]]);
+N("e","curr","Which document lists the content and performance standards and learning competencies per grade in DepEd?",[
+ ["Curriculum Guide (CG)","It specifies standards and competencies."],
+ ["School Form 1","SF1 is the learner register."],
+ ["Report card (SF9)","SF9 shows learner progress."],
+ ["Daily Time Record","A DTR records attendance of employees."]]);
+N("e","curr","Textbooks, laboratories and computers that help implement the curriculum make up the:",[
+ ["Supported curriculum","Resources that support teaching."],
+ ["Learned curriculum","What learners actually learn."],
+ ["Hidden curriculum","Unplanned lessons."],
+ ["Recommended curriculum","Expert recommendations."]]);
+N("e","curr","The principle that content becomes broader and deeper as learners move up the grades is called:",[
+ ["Spiral progression","Topics are revisited with increasing complexity."],
+ ["Rote learning","Rote learning is memorization."],
+ ["Mastery learning","Mastery learning requires mastery before moving on."],
+ ["Departmentalization","This is about teacher assignment."]]);
+N("e","curr","Mother Tongue-Based Multilingual Education was introduced in K to 12 to:",[
+ ["Use the learner’s first language in the early grades to strengthen literacy and understanding","Learners understand best in a familiar language."],
+ ["Replace English in all grades","English is still taught."],
+ ["Eliminate Filipino","Filipino remains a subject."],
+ ["Teach only foreign languages","It focuses on the first language."]]);
+N("e","curr","“Curriculum mapping” is mainly used to:",[
+ ["Check alignment and gaps among standards, lessons and assessments across grades","It shows what is taught and when."],
+ ["Draw maps in Social Studies","It is not a geography activity."],
+ ["Assign classrooms","Not related."],
+ ["Record attendance","Not related."]]);
+N("a","curr","Ralph Tyler’s rationale begins curriculum planning with:",[
+ ["Defining the educational purposes (objectives)","Then selecting, organizing and evaluating learning experiences."],
+ ["Choosing textbooks","Materials come after objectives."],
+ ["Writing the final exam","Evaluation is the last question."],
+ ["Grouping learners","Not Tyler’s first question."]]);
+N("a","curr","Hilda Taba’s curriculum model is known as:",[
+ ["A grassroots, inductive model that starts with teachers","Teachers design units for their learners first."],
+ ["A top-down, deductive model","That is closer to Tyler’s approach."],
+ ["A model with no objectives","Taba includes objectives."],
+ ["A purely national testing model","Not related."]]);
+N("a","curr","A subject-centered curriculum design focuses on:",[
+ ["Organized content of academic disciplines","For example, separate Math, Science, History."],
+ ["Learners’ interests only","That is learner-centered."],
+ ["Community problems only","That is problem-centered."],
+ ["Hidden lessons","Not a design type."]]);
+N("a","curr","Linking Science and Math by measuring plant growth and graphing the data is an example of:",[
+ ["Curriculum integration (interdisciplinary)","Two subjects connect around one activity."],
+ ["Spiral progression","Spiral is revisiting topics over the grades."],
+ ["Hidden curriculum","This is planned, not hidden."],
+ ["Departmentalization","Not related."]]);
+N("a","curr","Curriculum evaluation that happens while a program is still being developed is:",[
+ ["Formative evaluation","It improves the program during development."],
+ ["Summative evaluation","Summative judges the finished program."],
+ ["Norm-referenced testing","This is about learner scores."],
+ ["Placement testing","Not about the curriculum."]]);
+N("a","curr","Under the original K to 12 Senior High School design (RA 10533, implemented from 2016), the four tracks were:",[
+ ["Academic; Technical-Vocational-Livelihood; Sports; Arts and Design","Learners choose a track for Grades 11–12."],
+ ["Science, English, Math, Filipino","These are subjects, not tracks."],
+ ["Elementary, Secondary, Tertiary","These are levels."],
+ ["Public, Private, Charter","These are school types."]]);
+N("a","curr","The “learned curriculum” refers to:",[
+ ["What learners actually acquire as a result of instruction","It may differ from what was taught."],
+ ["What the teacher plans","That is the written or taught curriculum."],
+ ["What experts recommend","That is the recommended curriculum."],
+ ["What is tested","That is the assessed curriculum."]]);
+N("a","curr","Contextualization in the K to 12 curriculum means:",[
+ ["Relating lessons to the learners’ local setting, culture and experiences","For example, using local crops in a math word problem."],
+ ["Teaching only from foreign textbooks","That ignores local context."],
+ ["Removing local examples","This is the opposite."],
+ ["Teaching without a curriculum guide","The guide is still followed."]]);
+N("d","curr","A school finds that its Grade 6 test covers mostly memory items even though the curriculum stresses problem solving. The main issue is:",[
+ ["Misalignment between the written and assessed curriculum","Assessments should match the intended competencies."],
+ ["Too much hidden curriculum","The issue is alignment, not hidden lessons."],
+ ["A strong spiral design","Spiral design is not the problem."],
+ ["Good content validity","The test lacks content validity."]]);
+N("d","curr","Which curriculum design is organized around real-life problems and needs of society?",[
+ ["Problem-centered design","For example, core curriculum built on life situations."],
+ ["Subject-centered design","Organized by disciplines."],
+ ["Learner-centered design","Organized by learner interests."],
+ ["Discipline design","A form of subject-centered design."]]);
+N("d","curr","Under the MATATAG curriculum, a key change for the early grades is:",[
+ ["Fewer learning areas in Grades 1–3, with focus on literacy, numeracy and socio-emotional skills","The curriculum was decongested."],
+ ["Removing reading instruction","Reading is a central focus."],
+ ["Adding more subjects in Grade 1","The direction is decongestion."],
+ ["Eliminating values education","Values education remains (GMRC/Values Education)."]]);
+N("d","curr","Saylor, Alexander and Lewis view curriculum mainly as:",[
+ ["A plan for providing sets of learning opportunities","Planning for learners to achieve goals."],
+ ["Only the list of subjects","That is too narrow."],
+ ["Only the textbook","That is the supported curriculum."],
+ ["Only the final exam","That is the assessed curriculum."]]);
+N("d","curr","A teacher adds lessons on a local festival to teach fractions, ratios and culture. In curriculum terms she is doing:",[
+ ["Localization and contextualization","Using local resources and culture to deliver competencies."],
+ ["Curriculum elimination","Nothing is removed."],
+ ["Hidden curriculum only","It is planned."],
+ ["Standardization","It is adaptation, not standardization."]]);
+N("d","curr","The most appropriate first step when a curriculum change is introduced in a school is:",[
+ ["Orient and train teachers so they understand the change","Implementation depends on teachers."],
+ ["Change the report cards","This comes later if needed."],
+ ["Buy new furniture","Not the priority."],
+ ["Test the learners immediately","Learners have not been taught yet."]]);
+N("d","curr","Ornstein and Hunkins’ “vertical articulation” refers to:",[
+ ["The sequence and continuity of content across grade levels","For example, Grade 4 fractions prepare for Grade 5."],
+ ["Connections between subjects at the same grade","That is horizontal articulation (integration)."],
+ ["The building’s layout","Not related."],
+ ["The number of teachers per grade","Not related."]]);
+N("d","curr","The Basic Education Learning Continuity Plan (BE-LCP) was issued mainly in response to:",[
+ ["The COVID-19 pandemic","It set out distance and blended learning modalities."],
+ ["The 2013 typhoon only","Not its main purpose."],
+ ["Teacher shortage only","Not its main purpose."],
+ ["Introduction of K to 12","K to 12 began earlier."]]);
+
+// ===== PROFESSIONAL EDUCATION · Foundations, Ethics & Laws =====
+N("e","found","Which law created the Licensure Examination for Teachers?",[
+ ["RA 7836 (Philippine Teachers Professionalization Act of 1994)","It requires a license to teach."],
+ ["RA 4670","Magna Carta for Public School Teachers."],
+ ["RA 10533","Enhanced Basic Education Act."],
+ ["RA 9155","Governance of Basic Education Act."]]);
+N("e","found","The Magna Carta for Public School Teachers is:",[
+ ["RA 4670 (1966)","It provides for teachers’ welfare, rights and benefits."],
+ ["RA 7836","This is the professionalization act."],
+ ["RA 7610","This protects children against abuse."],
+ ["RA 10627","This is the Anti-Bullying Act."]]);
+N("e","found","The philosophy that says reality is what can be experienced and that we learn by doing is:",[
+ ["Pragmatism","John Dewey: experience and problem solving."],
+ ["Idealism","Idealism holds that ideas are the true reality."],
+ ["Realism","Realism holds that the physical world exists independently."],
+ ["Existentialism","Existentialism stresses personal choice and freedom."]]);
+N("e","found","Who is known as the “Father of Progressive Education” and promoted “learning by doing”?",[
+ ["John Dewey","He emphasized experience and democracy in schools."],
+ ["Plato","Plato was an idealist philosopher."],
+ ["Jean-Jacques Rousseau","Rousseau wrote Émile on natural education."],
+ ["Johann Pestalozzi","Pestalozzi emphasized object lessons and the whole child."]]);
+N("e","found","Who wrote the Code of Ethics for Professional Teachers in the Philippines?",[
+ ["The Board for Professional Teachers (PRC), 1997","It took effect under RA 7836."],
+ ["DepEd Secretary alone","It was adopted by the Board."],
+ ["CHED","CHED governs higher education."],
+ ["The Senate","The Senate passes laws, not professional codes."]]);
+N("e","found","Which law protects children from abuse, exploitation and discrimination?",[
+ ["RA 7610","Special Protection of Children Against Abuse, Exploitation and Discrimination Act."],
+ ["RA 4670","Magna Carta for Public School Teachers."],
+ ["RA 7836","Teachers Professionalization Act."],
+ ["RA 10157","Kindergarten Education Act."]]);
+N("e","found","Who is called the “Father of Modern Education” and wrote Orbis Pictus, the first illustrated textbook for children?",[
+ ["John Amos Comenius","He advocated universal education and visual aids."],
+ ["John Locke","Locke proposed the tabula rasa."],
+ ["Friedrich Froebel","Froebel founded the kindergarten."],
+ ["Maria Montessori","Montessori developed the Montessori method."]]);
+N("e","found","Who founded the first kindergarten?",[
+ ["Friedrich Froebel","He called it a “children’s garden.”"],
+ ["Maria Montessori","Montessori developed Casa dei Bambini, later."],
+ ["John Dewey","Dewey founded the Laboratory School."],
+ ["Horace Mann","Mann promoted public schooling in the US."]]);
+N("e","found","The Anti-Bullying Act of 2013 is:",[
+ ["RA 10627","It requires schools to adopt anti-bullying policies."],
+ ["RA 7610","This is the child protection law."],
+ ["RA 10533","This is the K to 12 law."],
+ ["RA 9262","This is the Anti-Violence Against Women and Their Children Act."]]);
+N("e","found","John Locke described the mind of a newborn as:",[
+ ["Tabula rasa (blank slate)","Knowledge comes from experience."],
+ ["Full of innate ideas","That is closer to Plato’s view."],
+ ["Unchangeable","Locke stressed learning from experience."],
+ ["A computer","Not Locke’s metaphor."]]);
+N("a","found","A teacher who believes the school should transmit the basic skills and core knowledge of society follows:",[
+ ["Essentialism","Back to basics; teacher-centered core content."],
+ ["Progressivism","Progressivism is learner-centered and experience-based."],
+ ["Existentialism","Existentialism stresses individual choice."],
+ ["Reconstructionism","Reconstructionism aims to reform society."]]);
+N("a","found","Perennialism holds that schools should teach:",[
+ ["Enduring truths through the great books and classics","Truths are universal and unchanging."],
+ ["Only current events","Not perennialism."],
+ ["Only vocational skills","Not perennialism."],
+ ["Whatever learners like","That is closer to existentialism or progressivism."]]);
+N("a","found","Social reconstructionism views the school as:",[
+ ["An agent of social change that addresses society’s problems","Learners work on issues such as poverty and injustice."],
+ ["A place to preserve tradition only","That is essentialism or perennialism."],
+ ["Irrelevant to society","Reconstructionism sees schools as central."],
+ ["A business","Not this philosophy."]]);
+N("a","found","Under RA 7836 as amended, a teacher’s professional license must be renewed every:",[
+ ["Three years","PRC licenses are renewed every three years."],
+ ["One year","Not the renewal period."],
+ ["Five years","Not the renewal period."],
+ ["Ten years","Not the renewal period."]]);
+N("a","found","According to the Code of Ethics for Professional Teachers, a teacher should NOT:",[
+ ["Accept favors or gifts from learners’ parents in exchange for requested concessions","This is prohibited."],
+ ["Maintain professional relationships with colleagues","This is encouraged."],
+ ["Pursue professional growth","This is encouraged."],
+ ["Respect learners’ dignity","This is required."]]);
+N("a","found","The Philippine Professional Standards for Teachers (PPST) has how many domains?",[
+ ["7","DepEd Order 42, s. 2017: 7 domains, 37 strands, 4 career stages."],
+ ["4","4 is the number of career stages."],
+ ["37","37 is the number of strands."],
+ ["10","Not the number of domains."]]);
+N("a","found","Which law mandates Continuing Professional Development for licensed professionals, including teachers?",[
+ ["RA 10912 (CPD Act of 2016)","Professionals earn CPD units for license renewal."],
+ ["RA 10533","This is the K to 12 law."],
+ ["RA 4670","This is the Magna Carta for Public School Teachers."],
+ ["RA 7610","This is the child protection law."]]);
+N("a","found","Existentialism in education emphasizes:",[
+ ["Freedom of choice and personal responsibility of the learner","Learners define their own meaning."],
+ ["A fixed body of knowledge for everyone","That is essentialism."],
+ ["The great books","That is perennialism."],
+ ["Strict behavior conditioning","That is behaviorism."]]);
+N("a","found","Under the 1987 Constitution, the State shall establish and maintain free public education in the:",[
+ ["Elementary and high school levels","Article XIV, Section 2(2)."],
+ ["Elementary level only","High school is also included."],
+ ["College level only","College is not mandated free by the Constitution."],
+ ["Graduate level","Not mandated."]]);
+N("a","found","The Kindergarten Education Act (RA 10157) made kindergarten:",[
+ ["Compulsory and part of basic education","Learners must complete kindergarten before Grade 1."],
+ ["Optional","It became compulsory."],
+ ["Only for private schools","It applies to public schools too."],
+ ["A college program","It is for five-year-olds."]]);
+N("d","found","A teacher posts a learner’s low score and name on the class Facebook page to motivate others. This violates:",[
+ ["The Code of Ethics and the Data Privacy Act (RA 10173)","Learners’ personal information must be protected."],
+ ["Nothing, because it motivates","Motivation does not justify exposure."],
+ ["Only school dress codes","Not related."],
+ ["The Anti-Bullying Act only","Privacy and ethics are the main issues."]]);
+N("d","found","Under the Magna Carta for Public School Teachers, a teacher’s actual classroom teaching should not exceed:",[
+ ["Six hours a day","RA 4670, Section 13."],
+ ["Eight hours a day","Eight hours is the full working day, not teaching load."],
+ ["Four hours a day","Not the stated limit."],
+ ["Ten hours a day","Not allowed."]]);
+N("d","found","Which law established the Alternative Learning System as a parallel learning system?",[
+ ["RA 11510 (ALS Act of 2020)","It institutionalized ALS for out-of-school children, youth and adults."],
+ ["RA 10533","K to 12 law."],
+ ["RA 10931","Universal Access to Quality Tertiary Education Act."],
+ ["RA 9155","Governance of Basic Education Act."]]);
+N("d","found","RA 9155 (Governance of Basic Education Act of 2001) renamed DECS to:",[
+ ["Department of Education (DepEd)","Sports and culture functions were transferred."],
+ ["CHED","CHED was created in 1994 by RA 7722."],
+ ["TESDA","TESDA was created in 1994 by RA 7796."],
+ ["DOST","Not related."]]);
+N("d","found","A teacher in a progressive classroom would MOST likely:",[
+ ["Let pupils plan a school garden project based on their interests and solve real problems","Learner-centered, experiential and democratic."],
+ ["Require pupils to memorize the classics","That is perennialism."],
+ ["Drill basic skills daily without discussion","That is essentialism or behaviorism."],
+ ["Lecture for the whole period","That is teacher-centered."]]);
+N("d","found","Under RA 7836, which is NOT a ground for revocation of a teacher’s license?",[
+ ["Joining a professional organization","This is encouraged, not punished."],
+ ["Conviction of a crime involving moral turpitude","This is a ground for revocation."],
+ ["Immoral or dishonorable conduct","This is a ground for revocation."],
+ ["Fraud in obtaining the license","This is a ground for revocation."]]);
+N("d","found","Which statement best reflects Rousseau’s educational view in Émile?",[
+ ["Education should follow the child’s natural development","He emphasized nature and readiness."],
+ ["Children are born evil and must be disciplined","Rousseau believed children are born good."],
+ ["Only the classics should be taught","That is perennialism."],
+ ["Schools should prepare workers for factories","Not Rousseau’s view."]]);
+N("d","found","The Child Protection Policy of DepEd is set out in:",[
+ ["DepEd Order 40, s. 2012","It protects learners from abuse, violence, exploitation and bullying in schools."],
+ ["DepEd Order 8, s. 2015","That is classroom assessment."],
+ ["DepEd Order 42, s. 2017","That is the PPST."],
+ ["RA 10931","That is free tertiary education."]]);
+N("d","found","Plato’s idealism suggests the teacher should mainly:",[
+ ["Lead learners to discover universal ideas through dialogue and reflection","Truth lies in ideas, reached by reason."],
+ ["Train learners through rewards","That is behaviorism."],
+ ["Focus on job skills","That is vocationalism."],
+ ["Let learners do whatever they want","Not idealism."]]);
+N("d","found","Which PPST domain covers “Learning Environment”?",[
+ ["Domain 2","Domain 1 is Content Knowledge and Pedagogy; Domain 2 is Learning Environment."],
+ ["Domain 1","Domain 1 is Content Knowledge and Pedagogy."],
+ ["Domain 5","Domain 5 is Assessment and Reporting."],
+ ["Domain 7","Domain 7 is Personal Growth and Professional Development."]]);
+
+// ===== PROFESSIONAL EDUCATION · Educational Technology =====
+N("e","tech","At the base of Edgar Dale’s Cone of Experience are:",[
+ ["Direct, purposeful experiences","The most concrete experiences."],
+ ["Verbal symbols","These are at the top, the most abstract."],
+ ["Visual symbols","These are near the top."],
+ ["Films","These are in the middle."]]);
+N("e","tech","In the ASSURE model, the first step is:",[
+ ["Analyze learners","Then State objectives, Select methods and materials, Utilize, Require participation, Evaluate."],
+ ["State objectives","This is the second step."],
+ ["Evaluate and revise","This is the last step."],
+ ["Utilize media","This is the fourth step."]]);
+N("e","tech","Which is an example of a non-projected visual aid?",[
+ ["A chart or poster","It is viewed without a projector."],
+ ["A PowerPoint slide","It is projected."],
+ ["An overhead transparency","It is projected."],
+ ["A video","It is projected or displayed electronically."]]);
+N("e","tech","Using a word processor to type an essay instead of handwriting it is, in the SAMR model:",[
+ ["Substitution","The technology replaces a tool with no functional change."],
+ ["Redefinition","Redefinition creates previously impossible tasks."],
+ ["Modification","Modification significantly redesigns the task."],
+ ["Augmentation","Augmentation adds functional improvement."]]);
+N("e","tech","A model or replica of the heart used in a science class is a:",[
+ ["Contrived experience","A simplified representation of reality."],
+ ["Direct experience","That would be the real heart."],
+ ["Verbal symbol","Words only."],
+ ["Field trip","A field trip is an outside visit."]]);
+N("e","tech","Which describes a learning management system (LMS)?",[
+ ["An online platform for delivering lessons, assignments and tracking progress","Examples include Google Classroom and Moodle."],
+ ["A printed module only","Printed modules are not an LMS."],
+ ["A blackboard","Not digital."],
+ ["A grading rubric","Not a platform."]]);
+N("a","tech","TPACK refers to a teacher’s integration of:",[
+ ["Technological, pedagogical and content knowledge","Mishra and Koehler’s framework."],
+ ["Teaching, planning, assessing and coaching knowledge","Not the acronym."],
+ ["Text, pictures, audio, computer and keyboard","Not the acronym."],
+ ["Tests, projects and class knowledge","Not the acronym."]]);
+N("a","tech","ADDIE stands for:",[
+ ["Analysis, Design, Development, Implementation, Evaluation","An instructional design model."],
+ ["Ask, Discuss, Do, Inquire, Evaluate","Not ADDIE."],
+ ["Assess, Draft, Deliver, Improve, End","Not ADDIE."],
+ ["Attention, Design, Delivery, Interaction, Exit","Not ADDIE."]]);
+N("a","tech","Learners collaborate on one shared online document to co-write a report in real time. In SAMR this is:",[
+ ["Modification","The task is significantly redesigned through collaboration features."],
+ ["Substitution","Collaboration changes the task, not just the tool."],
+ ["Augmentation","The change is more than a small improvement."],
+ ["Not part of SAMR","It fits SAMR."]]);
+N("a","tech","Before using a video in class, the teacher should FIRST:",[
+ ["Preview it to check content accuracy and appropriateness","Part of selecting and utilizing media."],
+ ["Show it without preparation","Unchecked media may contain errors."],
+ ["Ask learners to find it themselves","The teacher must ensure suitability."],
+ ["Test learners on it","Learners have not seen it yet."]]);
+N("a","tech","Which practice follows copyright and fair use in class?",[
+ ["Using a short excerpt for teaching with proper citation","Limited educational use with credit."],
+ ["Copying an entire textbook to sell","This infringes copyright."],
+ ["Removing the author’s name","This violates moral rights."],
+ ["Uploading a full movie for public download","This infringes copyright."]]);
+N("a","tech","According to Dale’s cone, a demonstration is more concrete than:",[
+ ["Recordings, still pictures and verbal symbols","It sits lower on the cone than these."],
+ ["Direct experiences","Direct experiences are at the base."],
+ ["Contrived experiences","Contrived experiences are lower than demonstrations."],
+ ["Dramatized experiences","Dramatized experiences are lower than demonstrations."]]);
+N("a","tech","A blended learning approach combines:",[
+ ["Face-to-face instruction with online learning","It uses both modes."],
+ ["Only printed modules","That is modular distance learning."],
+ ["Only radio lessons","That is radio-based instruction."],
+ ["Two textbooks","Not blended learning."]]);
+N("d","tech","Learners create a video documentary interviewing community members and share it with a school in another country. In SAMR this is:",[
+ ["Redefinition","Technology enables a task that was previously inconceivable."],
+ ["Substitution","The task is not a simple replacement."],
+ ["Augmentation","This is more than a functional improvement."],
+ ["Modification","Global sharing makes it a new task, beyond redesign."]]);
+N("d","tech","A teacher notices pupils copy-paste answers from websites. The BEST response is to:",[
+ ["Teach digital literacy: evaluating sources, paraphrasing and citing","Prevention through skill building."],
+ ["Ban all computers permanently","This removes learning opportunities."],
+ ["Ignore it","Academic honesty matters."],
+ ["Give zero without explanation","Learners need guidance."]]);
+N("d","tech","Which statement about Dale’s Cone of Experience is accurate?",[
+ ["It classifies experiences from concrete to abstract; it does not rank methods as better or worse","Dale warned that the cone is not a hierarchy of value."],
+ ["It proves learners remember 90% of what they do","These percentages are a later misattribution."],
+ ["Verbal symbols should never be used","Abstract symbols are still essential."],
+ ["Direct experiences are always impractical","They are often the best start."]]);
+N("d","tech","Under the ASSURE model, “Require learner participation” means:",[
+ ["Learners actively practice and respond, with feedback","Engagement with the media and content."],
+ ["Learners only watch","Watching alone is passive."],
+ ["The teacher demonstrates only","Learners must take part."],
+ ["Grades are required","Participation is about practice, not grades."]]);
+N("d","tech","Which is the best example of using technology for formative assessment?",[
+ ["A quick online poll during class to check understanding, then reteaching","Immediate data guides instruction."],
+ ["A printed final exam","That is summative and not technology-based."],
+ ["Posting final grades online","That is reporting."],
+ ["Showing a movie","No assessment."]]);
+N("d","tech","In modular distance learning, the teacher’s most important role is to:",[
+ ["Monitor learners’ progress and provide feedback and support","Modules still need teacher guidance."],
+ ["Distribute modules only","Support and feedback are needed."],
+ ["Let parents do all teaching","Parents support; teachers remain responsible."],
+ ["Grade only the final output","Ongoing monitoring is needed."]]);
+N("d","tech","Universal Design for Learning (UDL) recommends providing:",[
+ ["Multiple means of engagement, representation and action/expression","So all learners can access learning."],
+ ["One method for all learners","UDL rejects one-size-fits-all."],
+ ["Technology only for gifted learners","UDL is for all."],
+ ["Separate classes for learners with disabilities","UDL supports inclusive design."]]);
+// ===== SPECIALIZATION · Elementary Mathematics (content) =====
+N("e","smath","What is the place value of 7 in 4,732?",[
+ ["Hundreds","4 thousands, 7 hundreds, 3 tens, 2 ones."],
+ ["Tens","3 is in the tens place."],
+ ["Thousands","4 is in the thousands place."],
+ ["Ones","2 is in the ones place."]]);
+N("e","smath","Which fraction is equivalent to 2/3?",[
+ ["6/9","Multiply numerator and denominator by 3."],
+ ["4/9","Only the denominator was changed by a factor of 3."],
+ ["3/2","This is the reciprocal."],
+ ["2/6","This equals 1/3."]]);
+N("e","smath","Round 3,476 to the nearest hundred.",[
+ ["3,500","The tens digit 7 is 5 or more, so round up."],
+ ["3,400","This rounds down incorrectly."],
+ ["3,480","This rounds to the nearest ten."],
+ ["3,000","This rounds to the nearest thousand."]]);
+N("e","smath","What is 0.25 written as a fraction in lowest terms?",[
+ ["1/4","25/100 = 1/4."],
+ ["25/10","This would be 2.5."],
+ ["2/5","2/5 = 0.4."],
+ ["1/25","1/25 = 0.04."]]);
+N("e","smath","How many minutes are in 2½ hours?",[
+ ["150","2.5 × 60 = 150."],
+ ["125","This treats an hour as 50 minutes."],
+ ["90","90 minutes is 1½ hours."],
+ ["250","This treats 2½ as 250."]]);
+N("e","smath","What is the perimeter of a square with sides of 9 cm?",[
+ ["36 cm","4 × 9 = 36."],
+ ["81 cm","81 cm² is the area."],
+ ["18 cm","This adds only two sides."],
+ ["27 cm","This adds only three sides."]]);
+N("e","smath","Which is the LCM of 4 and 6?",[
+ ["12","The smallest common multiple: 12."],
+ ["24","24 is a common multiple, but not the least."],
+ ["2","2 is the GCF."],
+ ["10","10 is not a multiple of 4 or 6."]]);
+N("e","smath","How many centimeters are in 3.5 meters?",[
+ ["350 cm","1 m = 100 cm."],
+ ["35 cm","This uses 10 instead of 100."],
+ ["3,500 cm","This uses 1,000."],
+ ["0.35 cm","This divides instead of multiplying."]]);
+N("e","smath","What is 7 × 8?",[
+ ["56","A basic multiplication fact."],
+ ["54","This is 6 × 9."],
+ ["48","This is 6 × 8."],
+ ["63","This is 7 × 9."]]);
+N("e","smath","Which number is divisible by 3?",[
+ ["417","4 + 1 + 7 = 12, which is divisible by 3."],
+ ["416","4 + 1 + 6 = 11."],
+ ["418","4 + 1 + 8 = 13."],
+ ["410","4 + 1 + 0 = 5."]]);
+N("e","smath","What is the Roman numeral for 49?",[
+ ["XLIX","XL = 40 and IX = 9."],
+ ["IL","Subtractive notation cannot place I before L."],
+ ["XXXXIX","Four X’s in a row is not standard."],
+ ["LIX","LIX = 59."]]);
+N("e","smath","A triangle with all sides equal is:",[
+ ["Equilateral","All three sides and angles are equal."],
+ ["Isosceles","Isosceles has at least two equal sides."],
+ ["Scalene","Scalene has no equal sides."],
+ ["Right","A right triangle has a 90° angle."]]);
+N("e","smath","What is 1/2 + 1/4?",[
+ ["3/4","2/4 + 1/4 = 3/4."],
+ ["2/6","Denominators cannot simply be added."],
+ ["1/6","This is wrong in both numerator and denominator."],
+ ["2/4","This forgets to add the 1/4."]]);
+N("e","smath","How many faces does a cube have?",[
+ ["6","Six square faces."],
+ ["8","8 is the number of vertices."],
+ ["12","12 is the number of edges."],
+ ["4","4 is the faces of a triangular pyramid."]]);
+N("e","smath","Which is the largest?",[
+ ["0.6","0.6 = 0.60."],
+ ["0.58","0.58 is less than 0.60."],
+ ["0.509","0.509 is less than 0.6."],
+ ["0.06","0.06 is much smaller."]]);
+N("e","smath","If a ₱20 bill is used to pay for an item costing ₱13.50, the change is:",[
+ ["₱6.50","20 − 13.50 = 6.50."],
+ ["₱7.50","This subtracts 12.50."],
+ ["₱6.00","This ignores the 50 centavos."],
+ ["₱33.50","This adds instead of subtracting."]]);
+N("e","smath","The sum of the angles of a triangle is:",[
+ ["180°","This holds for every triangle on a plane."],
+ ["360°","360° is the sum for quadrilaterals."],
+ ["90°","90° is one right angle."],
+ ["270°","Not the angle sum of any polygon type here."]]);
+N("e","smath","What is the value of 5 in 2.356?",[
+ ["5 hundredths","2 ones, 3 tenths, 5 hundredths, 6 thousandths."],
+ ["5 tenths","3 is in the tenths place."],
+ ["5 thousandths","6 is in the thousandths place."],
+ ["5 tens","There are no tens."]]);
+N("e","smath","Which is an even prime number?",[
+ ["2","2 is the only even prime."],
+ ["4","4 = 2 × 2."],
+ ["6","6 = 2 × 3."],
+ ["0","0 is not prime."]]);
+N("e","smath","How many grams are in 2.5 kilograms?",[
+ ["2,500 g","1 kg = 1,000 g."],
+ ["250 g","This uses 100."],
+ ["25 g","This uses 10."],
+ ["0.0025 g","This divides instead of multiplying."]]);
+N("e","smath","What time is it 45 minutes after 10:30 a.m.?",[
+ ["11:15 a.m.","10:30 + 0:45 = 11:15."],
+ ["10:75 a.m.","Minutes cannot exceed 59."],
+ ["11:45 a.m.","This adds 1 hour 15 minutes."],
+ ["10:15 a.m.","This subtracts."]]);
+N("e","smath","What is 3/5 of 40?",[
+ ["24","40 ÷ 5 × 3 = 24."],
+ ["8","8 is 1/5 of 40."],
+ ["15","This multiplies 3 × 5."],
+ ["66.7","This divides 40 by 3/5."]]);
+N("e","smath","Which shape has exactly one pair of parallel sides?",[
+ ["Trapezoid","One pair of parallel sides."],
+ ["Parallelogram","Two pairs of parallel sides."],
+ ["Rectangle","Two pairs of parallel sides."],
+ ["Rhombus","Two pairs of parallel sides."]]);
+N("a","smath","What is 2 3/4 × 1 1/3?",[
+ ["3 2/3","11/4 × 4/3 = 44/12 = 11/3 = 3 2/3."],
+ ["2 1/4","This multiplies whole numbers and fractions separately."],
+ ["3 1/12","Wrong conversion."],
+ ["4 1/12","This adds instead of multiplying."]]);
+N("a","smath","What is the volume of a rectangular box 5 cm × 4 cm × 3 cm?",[
+ ["60 cm³","V = l × w × h."],
+ ["12 cm³","This adds the dimensions."],
+ ["47 cm³","Not a volume formula."],
+ ["94 cm²","94 cm² is the surface area."]]);
+N("a","smath","Mang Jose bought 3 kg of rice at ₱52.50 per kg. How much did he pay?",[
+ ["₱157.50","3 × 52.50 = 157.50."],
+ ["₱155.50","Arithmetic slip."],
+ ["₱150.50","Arithmetic slip."],
+ ["₱17.50","This divides by 3."]]);
+N("a","smath","Divide: 7.2 ÷ 0.08",[
+ ["90","Multiply both by 100: 720 ÷ 8 = 90."],
+ ["9","Off by a factor of 10."],
+ ["0.9","Off by a factor of 100."],
+ ["900","Off by a factor of 10."]]);
+N("a","smath","The average of five numbers is 18. If four of them are 15, 20, 12 and 25, what is the fifth?",[
+ ["18","Total = 90; 90 − 72 = 18."],
+ ["20","Not consistent with the total of 90."],
+ ["72","72 is the sum of the four given numbers."],
+ ["90","90 is the total."]]);
+N("a","smath","Boys and girls in a class are in the ratio 3:5. What percent of the class are boys?",[
+ ["37.5%","3 ÷ 8 = 0.375."],
+ ["60%","60% compares boys to girls, not to the whole class."],
+ ["30%","30% treats the total as 10."],
+ ["62.5%","62.5% is the share of girls."]]);
+N("a","smath","A rectangular garden is 12 m long and 8 m wide. How many meters of fencing are needed to enclose it?",[
+ ["40 m","Perimeter = 2(12 + 8) = 40."],
+ ["96 m","96 m² is the area."],
+ ["20 m","This adds only one length and one width."],
+ ["48 m","Not the perimeter."]]);
+N("a","smath","What is the prime factorization of 84?",[
+ ["2² × 3 × 7","84 = 4 × 21 = 2 × 2 × 3 × 7."],
+ ["2 × 42","42 is not prime."],
+ ["4 × 21","Neither 4 nor 21 is prime."],
+ ["2³ × 7","2³ × 7 = 56."]]);
+N("a","smath","Subtract: 5 − 2 3/8",[
+ ["2 5/8","5 = 4 8/8; 4 8/8 − 2 3/8 = 2 5/8."],
+ ["3 3/8","Subtracts only the whole numbers."],
+ ["3 5/8","Error in regrouping."],
+ ["2 3/8","Subtracts the whole numbers twice."]]);
+N("a","smath","What is the area of a triangle with base 10 cm and height 6 cm?",[
+ ["30 cm²","A = ½ × b × h."],
+ ["60 cm²","This forgets the ½."],
+ ["16 cm²","This adds base and height."],
+ ["15 cm²","This divides by 4."]]);
+N("a","smath","A recipe needs 2 cups of flour for 12 cookies. How many cups are needed for 30 cookies?",[
+ ["5 cups","2/12 = x/30 → x = 5."],
+ ["4 cups","Not proportional."],
+ ["6 cups","Not proportional."],
+ ["2.5 cups","This scales by 1.25."]]);
+N("a","smath","The integer −8 + 5 equals:",[
+ ["−3","Move 5 units right from −8."],
+ ["3","The sign is wrong."],
+ ["−13","This adds the absolute values."],
+ ["13","Both sign and value are wrong."]]);
+N("a","smath","What is the measure of each interior angle of a regular hexagon?",[
+ ["120°","Sum = (6 − 2) × 180° = 720°; 720 ÷ 6 = 120°."],
+ ["60°","60° is each exterior angle."],
+ ["90°","90° is each angle of a square."],
+ ["108°","108° is each angle of a regular pentagon."]]);
+N("a","smath","A pupil scored 42 out of 50. What is her percentage score?",[
+ ["84%","42 ÷ 50 × 100."],
+ ["42%","Treats the raw score as a percent."],
+ ["92%","Arithmetic slip."],
+ ["8.4%","Decimal misplaced."]]);
+N("a","smath","How many lines of symmetry does a rectangle (not a square) have?",[
+ ["2","One vertical and one horizontal."],
+ ["4","A square has 4."],
+ ["1","An isosceles trapezoid has 1."],
+ ["0","A rectangle has symmetry lines."]]);
+N("a","smath","Arrange from least to greatest: 2/3, 3/5, 5/8",[
+ ["3/5, 5/8, 2/3","0.60 < 0.625 < 0.667."],
+ ["2/3, 3/5, 5/8","This is not in order."],
+ ["5/8, 3/5, 2/3","5/8 is greater than 3/5."],
+ ["3/5, 2/3, 5/8","2/3 is greater than 5/8."]]);
+N("a","smath","A jeepney trip starts at 7:45 a.m. and ends at 9:20 a.m. How long is the trip?",[
+ ["1 hour 35 minutes","7:45 → 8:45 is 1 hour; 8:45 → 9:20 is 35 minutes."],
+ ["1 hour 75 minutes","Minutes must be regrouped."],
+ ["2 hours 25 minutes","This miscounts the hours."],
+ ["1 hour 25 minutes","This miscounts the minutes."]]);
+N("a","smath","In a bar graph of favorite fruits, mango has 12 votes and banana has 8. What percent more votes did mango get than banana?",[
+ ["50%","(12 − 8) ÷ 8 = 0.5."],
+ ["33⅓%","This divides by 12, the mango count."],
+ ["4%","4 is the difference in votes, not a percent."],
+ ["150%","Mango has 150% of banana’s votes, not 150% more."]]);
+N("a","smath","Which is the next term? 1, 4, 9, 16, 25, ___",[
+ ["36","These are square numbers: 6² = 36."],
+ ["30","This adds 5."],
+ ["34","This adds 9."],
+ ["49","49 = 7², skipping 6²."]]);
+N("a","smath","What is the circumference of a circle with diameter 14 cm? (π = 22/7)",[
+ ["44 cm","C = πd = 22/7 × 14."],
+ ["88 cm","This uses 2πd."],
+ ["154 cm","154 cm² is the area."],
+ ["22 cm","This uses the radius only, πr."]]);
+N("a","smath","Which unit is most appropriate for measuring the mass of an egg?",[
+ ["Grams","An egg is about 50–60 g."],
+ ["Kilograms","Too large."],
+ ["Milligrams","Too small."],
+ ["Liters","Liters measure volume."]]);
+N("a","smath","A store marks up a ₱400 item by 25%. What is the selling price?",[
+ ["₱500","400 + 0.25 × 400."],
+ ["₱425","Adds ₱25 instead of 25%."],
+ ["₱300","Subtracts instead of adding."],
+ ["₱100","₱100 is the markup only."]]);
+N("d","smath","A water tank is 2/5 full. After adding 60 liters, it is 7/10 full. What is the tank’s capacity?",[
+ ["200 L","7/10 − 2/5 = 3/10 of the tank = 60 L, so the tank = 200 L."],
+ ["150 L","This uses 2/5 = 60."],
+ ["600 L","This uses 1/10 = 60."],
+ ["86 L","This divides 60 by 7/10."]]);
+N("d","smath","The sum of two numbers is 45 and their difference is 9. What is the larger number?",[
+ ["27","(45 + 9) ÷ 2 = 27."],
+ ["18","18 is the smaller number."],
+ ["36","36 = 45 − 9."],
+ ["22.5","22.5 is half of 45."]]);
+N("d","smath","A pupil reads 15 pages on day 1 and 5 more pages each day than the day before. How many pages has she read in total after 5 days?",[
+ ["125","15 + 20 + 25 + 30 + 35 = 125."],
+ ["35","35 is the pages on day 5 only."],
+ ["100","Arithmetic slip."],
+ ["75","This uses 15 × 5."]]);
+N("d","smath","How many rectangular tiles 20 cm by 30 cm are needed to cover a floor 3 m by 4 m?",[
+ ["200","Floor = 120,000 cm²; tile = 600 cm²; 120,000 ÷ 600 = 200."],
+ ["20","Units were not converted."],
+ ["2,000","Off by a factor of 10."],
+ ["12","12 m² is the floor area."]]);
+N("d","smath","A pupil computes 1/2 + 1/3 = 2/5. What misconception does this show?",[
+ ["Adding numerators and denominators separately","She treats fractions like separate whole numbers."],
+ ["Confusing multiplication with division","No multiplication or division is involved."],
+ ["Correct reasoning","The answer should be 5/6."],
+ ["Rounding error","No rounding is involved."]]);
+N("d","smath","A cylinder has radius 7 cm and height 10 cm. What is its volume? (π = 22/7)",[
+ ["1,540 cm³","V = πr²h = 22/7 × 49 × 10."],
+ ["440 cm³","This uses 2πrh, the lateral area."],
+ ["154 cm³","This forgets the height."],
+ ["3,080 cm³","This doubles the volume."]]);
+N("d","smath","Two numbers have a GCF of 6 and an LCM of 72. One number is 18. What is the other?",[
+ ["24","GCF × LCM = product of the numbers: 6 × 72 = 432; 432 ÷ 18 = 24."],
+ ["36","18 × 36 = 648, not 432."],
+ ["12","GCF(18, 12) = 6, but LCM(18, 12) = 36."],
+ ["72","72 is the LCM."]]);
+N("d","smath","A clock shows 3:00. What is the smaller angle between the hands?",[
+ ["90°","Each hour mark is 30°; 3 × 30° = 90°."],
+ ["180°","180° is at 6:00."],
+ ["45°","Not at 3:00."],
+ ["120°","120° is at 4:00."]]);
+N("d","smath","If 3x + 5 = 26, what is 6x − 4?",[
+ ["38","3x = 21 → x = 7; 6 × 7 − 4 = 38."],
+ ["42","42 is 6x, before subtracting 4."],
+ ["7","7 is x."],
+ ["48","Arithmetic slip."]]);
+N("d","smath","The ratio of the angles of a triangle is 2:3:4. What is the largest angle?",[
+ ["80°","9 parts = 180°, so 1 part = 20°; 4 × 20° = 80°."],
+ ["60°","60° is the middle angle."],
+ ["40°","40° is the smallest angle."],
+ ["90°","Not consistent with the ratio."]]);
+N("d","smath","A number line problem: what is the distance between −7 and 5?",[
+ ["12","|5 − (−7)| = 12."],
+ ["2","This subtracts the absolute values."],
+ ["−2","Distance is never negative."],
+ ["−12","Distance is never negative."]]);
+N("d","smath","A shop gives successive discounts of 20% and then 10% on ₱1,000. What is the final price?",[
+ ["₱720","1,000 × 0.8 = 800; 800 × 0.9 = 720."],
+ ["₱700","Adding discounts to 30% is a common error."],
+ ["₱780","Arithmetic slip."],
+ ["₱800","This applies only the first discount."]]);
+N("d","smath","Which set of side lengths can form a right triangle?",[
+ ["5, 12, 13","5² + 12² = 25 + 144 = 169 = 13²."],
+ ["4, 5, 6","16 + 25 = 41 ≠ 36."],
+ ["6, 8, 9","36 + 64 = 100 ≠ 81."],
+ ["2, 3, 4","4 + 9 = 13 ≠ 16."]]);
+N("d","smath","A pupil says 0.45 > 0.5 “because 45 is bigger than 5.” The best teaching response is to:",[
+ ["Have him compare 0.45 and 0.50 using base-ten blocks or a hundredths grid","Concrete models reveal place-value meaning."],
+ ["Tell him to memorize the rule","Memorizing does not fix the misconception."],
+ ["Mark it wrong without comment","Feedback is needed."],
+ ["Skip decimals","Avoidance does not help learning."]]);
+N("d","smath","The mode of 3, 5, 5, 7, 8, 8, 8, 10 is:",[
+ ["8","8 appears three times."],
+ ["5","5 appears only twice."],
+ ["7.5","7.5 is the median."],
+ ["6.75","6.75 is the mean."]]);
+N("d","smath","A bag has 3 red, 5 blue and 2 green marbles. What is the probability of NOT drawing a blue marble?",[
+ ["1/2","5 of 10 are not blue."],
+ ["1/5","1/5 is the probability of green."],
+ ["3/10","3/10 is the probability of red."],
+ ["1/10","This counts only one marble."]]);
+N("d","smath","What is the smallest number that leaves a remainder of 1 when divided by 2, 3, 4 or 5?",[
+ ["61","LCM(2, 3, 4, 5) = 60; 60 + 1 = 61."],
+ ["31","31 ÷ 4 leaves a remainder of 3."],
+ ["121","121 works but is not the smallest."],
+ ["11","11 ÷ 3 leaves a remainder of 2."]]);
+N("d","smath","A map scale is 1 cm : 5 km. Two towns are 7.5 cm apart on the map. What is the actual distance?",[
+ ["37.5 km","7.5 × 5 = 37.5."],
+ ["1.5 km","This divides by 5."],
+ ["12.5 km","This adds 5."],
+ ["375 km","Off by a factor of 10."]]);
+N("d","smath","Simplify: (2/3 ÷ 4/9) − 1/2",[
+ ["1","2/3 × 9/4 = 3/2; 3/2 − 1/2 = 1."],
+ ["1/6","Division was done as multiplication."],
+ ["5/2","The 1/2 was added."],
+ ["0","Arithmetic slip."]]);
+
+// ===== SPECIALIZATION · Teaching Mathematics (pedagogy) =====
+N("e","sped","The Concrete–Pictorial–Abstract (CPA) approach means teaching a math concept by moving from:",[
+ ["Real objects, to drawings, to numbers and symbols","Associated with Bruner’s modes and Singapore Math."],
+ ["Symbols, to drawings, to objects","This is reversed."],
+ ["Only abstract symbols","It skips the concrete stages."],
+ ["Only manipulatives","It never reaches symbols."]]);
+N("e","sped","Base-ten blocks are best used to teach:",[
+ ["Place value and regrouping","Units, rods and flats show ones, tens and hundreds."],
+ ["Telling time","A clock is used for that."],
+ ["Fractions of a circle only","Fraction circles are used for that."],
+ ["Measuring mass","A balance is used for that."]]);
+N("e","sped","Polya’s four steps in problem solving are:",[
+ ["Understand the problem, devise a plan, carry out the plan, look back","From How to Solve It (1945)."],
+ ["Read, guess, check, submit","Not Polya’s steps."],
+ ["Engage, explore, explain, evaluate","These are from the 5E model."],
+ ["Activity, analysis, abstraction, application","These are the 4As."]]);
+N("e","sped","Which manipulative best shows that 3/6 = 1/2?",[
+ ["Fraction strips","Comparing strip lengths shows equal amounts."],
+ ["An abacus","Used for place value and counting."],
+ ["A ruler only","It measures length, not fraction equivalence directly."],
+ ["Dice","Used for probability."]]);
+N("e","sped","In the 5E model for science, “Explore” means learners:",[
+ ["Investigate with hands-on activities before formal explanation","Experience comes before vocabulary."],
+ ["Take the final test","That is Evaluate."],
+ ["Listen to the teacher’s lecture","That is closer to Explain."],
+ ["Apply learning to a new situation","That is Elaborate."]]);
+N("e","sped","Science process skills that young pupils use first include:",[
+ ["Observing, classifying, measuring and communicating","These are basic process skills."],
+ ["Formulating models and controlling variables","These are integrated, more advanced skills."],
+ ["Writing research papers","Too advanced for early grades."],
+ ["Memorizing formulas","Not a process skill."]]);
+N("e","sped","Asking pupils to estimate the number of seeds in a jar before counting develops:",[
+ ["Number sense","Estimating builds a sense of quantity."],
+ ["Handwriting","Not related."],
+ ["Memorization","Estimation is reasoning, not memorizing."],
+ ["Spelling","Not related."]]);
+N("e","sped","A pupil writes 52 as “502.” This error shows difficulty with:",[
+ ["Place value","He writes “50” then “2” side by side."],
+ ["Addition facts","No addition is involved."],
+ ["Handwriting","The digits are clear; the issue is place value."],
+ ["Measurement","Not related."]]);
+N("a","sped","Which question best promotes mathematical reasoning?",[
+ ["“How do you know your answer is correct? Can you show another way?”","It asks for justification and multiple strategies."],
+ ["“What is 6 × 7?”","This is a recall question."],
+ ["“Copy the answer from the board.”","No reasoning is required."],
+ ["“Who finished first?”","This rewards speed, not reasoning."]]);
+N("a","sped","In teaching the scientific method, a “fair test” means:",[
+ ["Changing only one variable while keeping the others the same","This isolates cause and effect."],
+ ["Changing all variables at once","Then no cause can be identified."],
+ ["Repeating the test only once","Repetition improves reliability."],
+ ["Choosing the result you expect","This is bias."]]);
+N("a","sped","A teacher shows that a heavy and a light ball dropped together land at almost the same time. This is an example of a:",[
+ ["Discrepant event","The result surprises learners and challenges their prior ideas."],
+ ["Drill exercise","No repetition."],
+ ["Summative test","It is a teaching demonstration."],
+ ["Field trip","It happens in class."]]);
+N("a","sped","The bar model (tape diagram) is most helpful for teaching:",[
+ ["Word problems on part-whole and comparison","It visualizes quantities and relationships."],
+ ["Telling time","Clocks are used for that."],
+ ["Spelling","Not related."],
+ ["Identifying shapes","Not its main use."]]);
+N("a","sped","Which is the best way to assess pupils’ understanding of a science investigation?",[
+ ["Have them explain their procedure, data and conclusion in a short report or presentation","This assesses process and reasoning."],
+ ["Ask them to memorize the steps of the scientific method","Recall does not show understanding."],
+ ["Give a spelling test of science words","Spelling is not inquiry."],
+ ["Grade only neatness","Neatness is not understanding."]]);
+N("a","sped","Using a number line to teach addition of integers helps pupils:",[
+ ["See direction and distance when adding positive and negative numbers","A visual model of movement."],
+ ["Memorize rules without meaning","It builds meaning, not rote rules."],
+ ["Avoid negative numbers","It includes them."],
+ ["Learn fractions only","It applies to integers here."]]);
+N("a","sped","During a science activity, pupils predict whether objects will sink or float, then test them. The step of predicting develops:",[
+ ["Hypothesizing","An educated guess that can be tested."],
+ ["Measuring","Measuring uses units."],
+ ["Classifying","Classifying groups objects by properties."],
+ ["Communicating","Communicating shares results."]]);
+N("a","sped","The safest practice for a science activity using heat is to:",[
+ ["Demonstrate safety rules, use goggles, and supervise closely","Prevention protects learners."],
+ ["Let pupils use flames without guidance","Unsafe."],
+ ["Skip safety talk to save time","Safety comes first."],
+ ["Use glass containers that are cracked","Cracked glass can break."]]);
+N("d","sped","A pupil says plants get their food from the soil. The BEST conceptual-change approach is to:",[
+ ["Have pupils grow plants with and without light and discuss the results","Evidence challenges the misconception; plants make food through photosynthesis."],
+ ["Tell the pupil he is wrong","Telling alone rarely changes misconceptions."],
+ ["Ignore it until high school","Misconceptions persist if not addressed."],
+ ["Give a quiz with the correct answer","A quiz does not rebuild the concept."]]);
+N("d","sped","A teacher asks, “Is 1/3 of a big pizza the same amount as 1/3 of a small pizza?” This targets understanding that:",[
+ ["A fraction depends on the size of the whole","1/3 of different wholes are different amounts."],
+ ["Fractions are always equal","The same fraction of different wholes differ."],
+ ["Bigger denominators mean bigger pieces","This is a misconception."],
+ ["Pizzas cannot show fractions","They are a common model."]]);
+N("d","sped","Which is the best first activity to introduce the concept of area to Grade 3?",[
+ ["Covering shapes with square tiles and counting the squares","It builds the meaning of area as square units."],
+ ["Memorizing A = l × w","The formula should come after the concept."],
+ ["Measuring the perimeter with a string","That is perimeter, not area."],
+ ["Weighing shapes","Weight is not area."]]);
+N("d","sped","In the 5E model, at which stage does the teacher formally introduce scientific terms?",[
+ ["Explain","After learners explore, the teacher connects their experience to concepts and vocabulary."],
+ ["Engage","Engage captures interest and surfaces prior ideas."],
+ ["Explore","Learners investigate first."],
+ ["Evaluate","Evaluate checks understanding."]]);
+N("d","sped","A Grade 4 pupil solves 302 − 158 and gets 256. What error did he most likely make?",[
+ ["He subtracted the smaller digit from the larger in each column instead of regrouping","2 − 8 became 8 − 2 = 6, and 0 − 5 became 5 − 0 = 5."],
+ ["He added instead of subtracting","302 + 158 = 460."],
+ ["He made a multiplication error","No multiplication is involved."],
+ ["He solved it correctly","The correct answer is 144."]]);
+N("d","sped","Which assessment item best measures conceptual understanding of multiplication?",[
+ ["Draw an array and write a story problem for 4 × 6","It requires representing meaning, not just recall."],
+ ["Write the answer to 4 × 6","This checks recall only."],
+ ["Recite the 4 times table","This checks memorization."],
+ ["Copy the multiplication table","This is copying."]]);
+// ===== SPECIALIZATION · Elementary Science (content) =====
+N("e","ssci","Which part of the plant makes food?",[
+ ["Leaf","Leaves contain chlorophyll for photosynthesis."],
+ ["Root","Roots absorb water and anchor the plant."],
+ ["Stem","The stem supports and transports."],
+ ["Flower","Flowers are for reproduction."]]);
+N("e","ssci","Which animal is a mammal?",[
+ ["Whale","Whales breathe air, are warm-blooded and nurse their young."],
+ ["Shark","Sharks are fish."],
+ ["Frog","Frogs are amphibians."],
+ ["Penguin","Penguins are birds."]]);
+N("e","ssci","What are the three states of matter commonly studied in elementary school?",[
+ ["Solid, liquid, gas","Matter changes among these states."],
+ ["Hot, warm, cold","These describe temperature."],
+ ["Heavy, light, medium","These describe weight."],
+ ["Rock, water, air","These are examples, not states."]]);
+N("e","ssci","Which body system includes the lungs?",[
+ ["Respiratory system","It takes in oxygen and releases carbon dioxide."],
+ ["Digestive system","It breaks down food."],
+ ["Skeletal system","It supports the body."],
+ ["Nervous system","It controls body activities."]]);
+N("e","ssci","Which material is attracted to a magnet?",[
+ ["Iron nail","Iron is magnetic."],
+ ["Plastic spoon","Plastic is not magnetic."],
+ ["Wooden pencil","Wood is not magnetic."],
+ ["Aluminum can","Aluminum is not attracted to ordinary magnets."]]);
+N("e","ssci","A caterpillar turns into a butterfly through:",[
+ ["Metamorphosis","Egg → larva → pupa → adult."],
+ ["Photosynthesis","That is how plants make food."],
+ ["Evaporation","That is a change of state of water."],
+ ["Germination","That is a seed sprouting."]]);
+N("e","ssci","What do we call animals that eat only plants?",[
+ ["Herbivores","For example, carabao and goats."],
+ ["Carnivores","They eat other animals."],
+ ["Omnivores","They eat both plants and animals."],
+ ["Decomposers","They break down dead matter."]]);
+N("e","ssci","What causes day and night?",[
+ ["Earth’s rotation on its axis","One rotation takes about 24 hours."],
+ ["Earth’s revolution around the Sun","Revolution takes a year and, with tilt, causes seasons."],
+ ["The Moon blocking the Sun","That is a solar eclipse."],
+ ["Clouds covering the Sun","Clouds do not cause night."]]);
+N("e","ssci","Which is a good conductor of electricity?",[
+ ["Copper wire","Metals let electricity flow easily."],
+ ["Rubber","Rubber is an insulator."],
+ ["Dry wood","Dry wood is an insulator."],
+ ["Glass","Glass is an insulator."]]);
+N("e","ssci","Which sense organ helps us detect sound?",[
+ ["Ear","Ears detect sound vibrations."],
+ ["Eye","Eyes detect light."],
+ ["Nose","The nose detects smells."],
+ ["Tongue","The tongue detects tastes."]]);
+N("e","ssci","Which is an example of a mixture?",[
+ ["Halo-halo","Its parts keep their own properties and can be separated."],
+ ["Pure water","Water is a compound."],
+ ["Gold","Gold is an element."],
+ ["Table salt","Salt (NaCl) is a compound."]]);
+N("e","ssci","Seeds need which conditions to germinate?",[
+ ["Water, air and the right temperature","Most seeds do not need light to sprout."],
+ ["Only sunlight","Light is needed later for photosynthesis, not for germination of most seeds."],
+ ["Only fertilizer","Fertilizer is not required to sprout."],
+ ["Only soil","Seeds can sprout on wet cotton."]]);
+N("e","ssci","What is the main source of energy for Earth?",[
+ ["The Sun","It provides light and heat."],
+ ["The Moon","The Moon only reflects sunlight."],
+ ["Volcanoes","They release Earth’s internal heat, but not the main source."],
+ ["Wind","Wind is caused by the Sun’s uneven heating."]]);
+N("e","ssci","Which weather instrument measures temperature?",[
+ ["Thermometer","It measures how hot or cold something is."],
+ ["Barometer","It measures air pressure."],
+ ["Rain gauge","It measures rainfall."],
+ ["Anemometer","It measures wind speed."]]);
+N("e","ssci","Which organ helps digest food by producing bile?",[
+ ["Liver","Bile helps break down fats."],
+ ["Heart","The heart pumps blood."],
+ ["Lungs","The lungs exchange gases."],
+ ["Kidneys","Kidneys filter blood."]]);
+N("e","ssci","Sound is produced by:",[
+ ["Vibrating objects","Vibrations travel through a medium to our ears."],
+ ["Light","Light is a different form of energy."],
+ ["Magnets only","Not the source of sound."],
+ ["Shadows","Shadows are blocked light."]]);
+N("e","ssci","Which animal hatches from an egg?",[
+ ["Chicken","Birds lay eggs."],
+ ["Dog","Dogs give birth to live young."],
+ ["Cow","Cows give birth to live young."],
+ ["Cat","Cats give birth to live young."]]);
+N("e","ssci","Which planet is known as the Red Planet?",[
+ ["Mars","Iron oxide makes its surface reddish."],
+ ["Jupiter","Jupiter is a gas giant."],
+ ["Venus","Venus is the hottest planet."],
+ ["Saturn","Saturn is known for its rings."]]);
+N("e","ssci","Which is a natural satellite of Earth?",[
+ ["The Moon","It orbits Earth naturally."],
+ ["The Sun","The Sun is a star."],
+ ["Mars","Mars is a planet."],
+ ["A weather satellite","That is artificial."]]);
+N("e","ssci","What do plants release during photosynthesis that animals need?",[
+ ["Oxygen","Animals use oxygen for respiration."],
+ ["Carbon dioxide","Plants take in CO₂."],
+ ["Nitrogen","Not the main product."],
+ ["Smoke","Not a product of photosynthesis."]]);
+N("e","ssci","Which is a non-living thing?",[
+ ["Rock","It does not grow, reproduce or respire."],
+ ["Mushroom","Mushrooms are fungi, which are living."],
+ ["Moss","Moss is a living plant."],
+ ["Bacteria","Bacteria are living organisms."]]);
+N("e","ssci","Shadows form because light:",[
+ ["Travels in straight lines and is blocked by opaque objects","Light cannot bend around them."],
+ ["Bends around objects","It would not form a shadow then."],
+ ["Is absorbed by air","Air is transparent."],
+ ["Comes from the shadow itself","Shadows have no light of their own."]]);
+N("e","ssci","Which human body system fights germs?",[
+ ["Immune system","White blood cells defend the body."],
+ ["Muscular system","Muscles move the body."],
+ ["Skeletal system","Bones support the body."],
+ ["Digestive system","It breaks down food."]]);
+N("a","ssci","In a food chain grass → grasshopper → frog → snake, the frog is a:",[
+ ["Secondary consumer","It eats the primary consumer (grasshopper)."],
+ ["Producer","Grass is the producer."],
+ ["Primary consumer","The grasshopper is the primary consumer."],
+ ["Decomposer","Decomposers break down dead matter."]]);
+N("a","ssci","Which method best separates sand from water?",[
+ ["Filtration","Sand stays on the filter paper; water passes through."],
+ ["Evaporation","This would leave sand but lose the water."],
+ ["Magnetism","Sand is not magnetic."],
+ ["Sifting with a sieve","Grains are too fine for an ordinary sieve."]]);
+N("a","ssci","Salt dissolved in water can be recovered by:",[
+ ["Evaporation","The water evaporates and leaves salt crystals."],
+ ["Filtration","Dissolved salt passes through filter paper."],
+ ["Decantation","Dissolved salt does not settle."],
+ ["Using a magnet","Salt is not magnetic."]]);
+N("a","ssci","A simple circuit needs which parts to light a bulb?",[
+ ["A source (battery), conductors (wires), a load (bulb), in a closed path","Current needs a complete loop."],
+ ["Only a bulb","No energy source."],
+ ["Only a battery","No load or path."],
+ ["A battery and plastic strings","Plastic does not conduct."]]);
+N("a","ssci","Why does a metal spoon in hot soup become hot?",[
+ ["Heat moves through the metal by conduction","Metals are good heat conductors."],
+ ["By radiation from the bowl only","The main path is direct contact."],
+ ["By convection in the spoon","Convection happens in fluids."],
+ ["Because of magnetism","Not related."]]);
+N("a","ssci","During the rainy season in the Philippines, which weather system brings heavy rain to the western areas from June to September?",[
+ ["Southwest monsoon (habagat)","Warm, moist air from the southwest."],
+ ["Northeast monsoon (amihan)","Amihan is cool and drier, around November–February."],
+ ["Trade winds only","Not the main rain bringer here."],
+ ["Sea breeze","Too local and daily."]]);
+N("a","ssci","Which pair shows a physical change?",[
+ ["Ice melting and paper being cut","No new substance forms."],
+ ["Wood burning and iron rusting","These are chemical changes."],
+ ["Milk souring and bread baking","These are chemical changes."],
+ ["Fruit rotting and food digesting","These are chemical changes."]]);
+N("a","ssci","A plant placed near a window bends toward the light. This response is:",[
+ ["Phototropism","Growth toward light."],
+ ["Geotropism","Growth in response to gravity."],
+ ["Hydrotropism","Growth toward water."],
+ ["Thigmotropism","Response to touch."]]);
+N("a","ssci","Which planet has the largest size in the solar system?",[
+ ["Jupiter","Jupiter is the largest planet."],
+ ["Saturn","Saturn is second largest."],
+ ["Earth","Earth is much smaller."],
+ ["Neptune","Neptune is smaller than Jupiter and Saturn."]]);
+N("a","ssci","What is the main function of red blood cells?",[
+ ["Carry oxygen","Hemoglobin binds oxygen."],
+ ["Fight infection","That is white blood cells."],
+ ["Help blood clot","That is platelets."],
+ ["Digest food","Not a blood function."]]);
+N("a","ssci","A lever with the fulcrum between the effort and the load, such as a seesaw, is a:",[
+ ["First-class lever","Fulcrum in the middle."],
+ ["Second-class lever","Load in the middle, like a wheelbarrow."],
+ ["Third-class lever","Effort in the middle, like tweezers."],
+ ["Pulley","A pulley uses a wheel and rope."]]);
+N("a","ssci","Which explains why we see a full moon?",[
+ ["Earth is between the Sun and Moon, and we see the Moon’s whole sunlit side","The lit side faces Earth."],
+ ["The Moon produces its own light","The Moon only reflects sunlight."],
+ ["The Sun is between Earth and Moon","Impossible geometry for a full moon."],
+ ["Clouds reflect light onto the Moon","Not the cause."]]);
+N("a","ssci","Which disaster preparedness action is correct during an earthquake?",[
+ ["Duck, cover and hold","Protect your head and stay under sturdy furniture."],
+ ["Run outside immediately during shaking","Falling debris is dangerous."],
+ ["Use the elevator","Elevators may fail."],
+ ["Stand near windows","Glass can shatter."]]);
+N("a","ssci","Which animal group is cold-blooded and has moist skin and lives both in water and on land?",[
+ ["Amphibians","For example, frogs and salamanders."],
+ ["Reptiles","Reptiles have dry, scaly skin."],
+ ["Birds","Birds are warm-blooded with feathers."],
+ ["Mammals","Mammals are warm-blooded."]]);
+N("a","ssci","Light bending as it passes from air into water is called:",[
+ ["Refraction","Light changes speed and direction."],
+ ["Reflection","Reflection is bouncing off a surface."],
+ ["Absorption","Absorption is taking in light."],
+ ["Diffraction","Diffraction is spreading around edges."]]);
+N("a","ssci","Which is the correct order of the water cycle?",[
+ ["Evaporation → condensation → precipitation → collection","Water evaporates, forms clouds, falls, and collects."],
+ ["Precipitation → evaporation → collection → condensation","Not the natural order."],
+ ["Condensation → collection → evaporation → precipitation","Not the natural order."],
+ ["Collection → precipitation → condensation → evaporation","Not the natural order."]]);
+N("a","ssci","A rubber band stretched and released returns to shape because of its:",[
+ ["Elasticity","The ability to return to the original shape."],
+ ["Conductivity","That is about electricity or heat."],
+ ["Transparency","That is about light."],
+ ["Solubility","That is about dissolving."]]);
+N("a","ssci","Which food group is the main source of energy for the body?",[
+ ["Carbohydrates (Go foods)","Rice, bread and root crops give energy."],
+ ["Proteins (Grow foods)","Proteins build and repair tissues."],
+ ["Vitamins and minerals (Glow foods)","These regulate body processes."],
+ ["Water","Water is essential but gives no energy."]]);
+N("a","ssci","Burning fossil fuels mainly adds which gas to the atmosphere that contributes to climate change?",[
+ ["Carbon dioxide","CO₂ is a major greenhouse gas."],
+ ["Oxygen","Burning uses up oxygen."],
+ ["Nitrogen","Not the main greenhouse contribution."],
+ ["Helium","Not produced by burning fuels."]]);
+N("a","ssci","Which part of the flower develops into the fruit?",[
+ ["Ovary","After fertilization the ovary becomes the fruit."],
+ ["Petal","Petals attract pollinators and usually fall off."],
+ ["Anther","The anther produces pollen."],
+ ["Sepal","Sepals protect the bud."]]);
+N("a","ssci","What happens to most liquids when heated?",[
+ ["They expand","Particles move faster and spread apart."],
+ ["They shrink","Most contract when cooled, not heated."],
+ ["They become magnetic","Not related."],
+ ["They turn solid","Heating does not freeze them."]]);
+N("d","ssci","Pupils grow beans in three pots with 10 mL, 20 mL and 30 mL of water daily, keeping everything else the same. The independent variable is:",[
+ ["The amount of water","This is what the experimenter changes."],
+ ["The height of the plants","That is the dependent variable (measured)."],
+ ["The type of soil","This is a controlled variable."],
+ ["The amount of sunlight","This is a controlled variable."]]);
+N("d","ssci","In an ecosystem, if all the snakes were removed, what would most likely happen first?",[
+ ["The number of frogs and rats they eat would increase","Fewer predators let prey populations grow."],
+ ["Plants would immediately disappear","Effects on plants come later."],
+ ["Frogs would also disappear","Frogs are prey of snakes; they would increase."],
+ ["Nothing would change","Food webs are connected."]]);
+N("d","ssci","Why do we feel colder on a windy day even at the same temperature?",[
+ ["Moving air carries heat away from our skin faster (convection and evaporation)","Wind increases heat loss."],
+ ["Wind lowers the air temperature itself","The thermometer reading may stay the same."],
+ ["Wind blocks sunlight","Wind does not block light."],
+ ["Wind is made of cold particles","Not the reason."]]);
+N("d","ssci","Two bulbs connected in parallel to one battery. If one bulb is removed, the other bulb:",[
+ ["Stays lit","Each bulb has its own path to the battery."],
+ ["Goes off","That happens in a series circuit."],
+ ["Explodes","Not expected."],
+ ["Becomes much dimmer","Brightness stays about the same in parallel."]]);
+N("d","ssci","Which best explains why the Philippines has many typhoons?",[
+ ["It lies near warm waters of the western Pacific where tropical cyclones form","Warm ocean water fuels typhoons."],
+ ["It has many volcanoes","Volcanoes do not cause typhoons."],
+ ["It is near the North Pole","It is near the equator."],
+ ["It has many islands","Islands do not create typhoons."]]);
+N("d","ssci","A pupil claims, “Heavier objects always fall faster.” What investigation best tests this?",[
+ ["Drop two balls of the same size but different mass from the same height at the same time","This controls shape and air resistance."],
+ ["Drop a feather and a stone","Air resistance, not mass, causes the difference."],
+ ["Drop one ball many times","Nothing is compared."],
+ ["Ask classmates for their opinion","Opinions are not evidence."]]);
+N("d","ssci","Which shows the correct order of the life cycle of a frog?",[
+ ["Egg → tadpole → froglet → adult frog","This is metamorphosis in amphibians."],
+ ["Egg → larva → pupa → adult","This is complete metamorphosis in insects."],
+ ["Tadpole → egg → froglet → frog","Eggs come first."],
+ ["Egg → adult frog → tadpole","Not the order."]]);
+N("d","ssci","Iron rusts faster near the sea because:",[
+ ["Salt and moisture speed up oxidation","Salt water accelerates corrosion."],
+ ["There is less oxygen near the sea","There is plenty of oxygen."],
+ ["Sand coats the iron","Not the main cause."],
+ ["Sunlight is stronger","Not the main cause."]]);
+N("d","ssci","A pupil observes that a nail on a magnet can pick up a paper clip. This shows that:",[
+ ["The nail became a temporary magnet (induced magnetism)","Magnetic materials can be magnetized by a magnet."],
+ ["Paper clips are made of plastic","They are steel."],
+ ["The magnet lost its power","It magnetized the nail."],
+ ["Electricity flowed through the nail","No circuit is involved."]]);
+N("d","ssci","If the Moon is in its first quarter phase today, about how many days until the full moon?",[
+ ["About 7 days","Each phase step takes about a week in a ~29.5-day cycle."],
+ ["About 1 day","Too short."],
+ ["About 14 days","That is about two phase steps."],
+ ["About 29 days","That is a full cycle."]]);
+N("d","ssci","Which statement about evaporation is TRUE?",[
+ ["It happens at the surface of a liquid at any temperature","Boiling happens throughout the liquid at the boiling point."],
+ ["It happens only at 100 °C","Puddles evaporate at room temperature."],
+ ["It turns gas into liquid","That is condensation."],
+ ["It adds heat to the remaining liquid","Evaporation cools the remaining liquid."]]);
+N("d","ssci","In the human digestive system, most nutrients are absorbed in the:",[
+ ["Small intestine","Its villi absorb nutrients into the blood."],
+ ["Stomach","The stomach mainly breaks down food."],
+ ["Large intestine","It mainly absorbs water."],
+ ["Esophagus","It only carries food to the stomach."]]);
+N("d","ssci","Two identical cups of water, one in the sun and one in the shade. After 3 hours, the sunny cup has less water. The best conclusion is:",[
+ ["Heat from sunlight increases the rate of evaporation","Only the light/heat condition was different."],
+ ["The cup in the shade leaked","No evidence of leaking."],
+ ["Water disappears randomly","Evaporation follows patterns."],
+ ["Shade adds water","Shade does not add water."]]);
+N("d","ssci","A simple machine that lets you lift a heavy load with less effort but over a longer distance is:",[
+ ["An inclined plane (ramp)","It trades force for distance."],
+ ["A single fixed pulley","It changes direction but not force."],
+ ["A third-class lever","It needs more effort than the load."],
+ ["A rubber band","Not a simple machine."]]);
+N("d","ssci","Which human activity most directly reduces biodiversity in Philippine coral reefs?",[
+ ["Dynamite and cyanide fishing","These kill corals and many organisms."],
+ ["Planting mangroves","Mangroves help coastal ecosystems."],
+ ["Recycling plastics","Recycling reduces marine waste."],
+ ["Creating marine protected areas","These protect biodiversity."]]);
+N("d","ssci","The Philippines is part of the Pacific Ring of Fire. A volcano with PHIVOLCS Alert Level 4 means:",[
+ ["A hazardous eruption is imminent","Evacuation of the danger zone is advised."],
+ ["Normal conditions","That is Alert Level 0."],
+ ["Low-level unrest","That is Alert Level 1."],
+ ["A hazardous eruption is in progress","That is Alert Level 5."]]);
+N("d","ssci","A sound gets higher in pitch when:",[
+ ["The vibrations become faster (higher frequency)","Pitch depends on frequency."],
+ ["The vibrations become bigger (higher amplitude)","Amplitude affects loudness."],
+ ["The sound travels farther","Distance does not change pitch."],
+ ["The room gets darker","Not related."]]);
+N("d","ssci","Which explains why wet clothes dry faster on a sunny, windy day?",[
+ ["Heat speeds evaporation and wind carries away the water vapor","Both increase evaporation."],
+ ["Wind adds heat to the clothes","Wind mainly removes vapor."],
+ ["Sunlight pushes water out","Light provides heat, not pressure."],
+ ["Clothes absorb wind","Not a scientific explanation."]]);
+N("d","ssci","In classification, which group has the most kinds of organisms?",[
+ ["Kingdom","Higher levels are broader."],
+ ["Species","A species is the most specific level."],
+ ["Genus","Narrower than kingdom."],
+ ["Family","Narrower than kingdom."]]);
+N("d","ssci","A pupil puts a lighted candle under a glass jar. The flame goes out because:",[
+ ["The oxygen inside is used up","Burning needs oxygen."],
+ ["The jar blocks light","Light does not keep a flame burning."],
+ ["The jar gets too cold","The jar gets warmer."],
+ ["Carbon dioxide feeds the flame","CO₂ does not support burning."]]);
+N("d","ssci","Which best describes a balanced ecosystem?",[
+ ["Populations of producers, consumers and decomposers remain relatively stable","Energy and matter keep cycling."],
+ ["Only one species survives","Diversity is important."],
+ ["Predators are removed completely","Predators help control populations."],
+ ["Producers are fewer than consumers","Producers usually outnumber consumers."]]);
+// ===== Extra items to complete the bank =====
+N("e","eng","Which sentence uses the correct form of the verb? “She ___ to school every day.”",[
+ ["walks","Third-person singular present takes -s for habitual actions."],
+ ["walk","This needs a plural or first/second-person subject."],
+ ["walking","A finite verb is needed."],
+ ["have walked","Wrong form and number."]]);
+N("e","soc","Which is the smallest local government unit in the Philippines?",[
+ ["Barangay","Under the Local Government Code (RA 7160)."],
+ ["Municipality","A municipality is made up of barangays."],
+ ["Province","A province is larger than a municipality."],
+ ["Region","A region groups provinces."]]);
+N("e","smath","How many tens are in 340?",[
+ ["34","340 ÷ 10 = 34."],
+ ["4","4 is the digit in the tens place."],
+ ["3","3 is the digit in the hundreds place."],
+ ["340","340 is the number itself."]]);
+N("e","smath","What fraction of an hour is 15 minutes?",[
+ ["1/4","15 ÷ 60 = 1/4."],
+ ["1/15","15 is the minutes, not the fraction."],
+ ["1/2","1/2 hour is 30 minutes."],
+ ["3/4","3/4 hour is 45 minutes."]]);
+N("e","ssci","Which part of the body protects the brain?",[
+ ["Skull","The skull is part of the skeletal system."],
+ ["Ribs","Ribs protect the heart and lungs."],
+ ["Spine","The spine protects the spinal cord."],
+ ["Pelvis","The pelvis supports the lower body."]]);
+N("e","sped","Which is the best tool for teaching young pupils to tell time?",[
+ ["An analog clock model with movable hands","Pupils can move the hands and see the relationship."],
+ ["A calculator","Not designed for time."],
+ ["A protractor","It measures angles."],
+ ["A thermometer","It measures temperature."]]);
+N("a","gmath","A pupil bought 3 notebooks at ₱25 each and 2 pens at ₱12 each. How much change does she get from ₱150?",[
+ ["₱51","75 + 24 = 99; 150 − 99 = 51."],
+ ["₱99","₱99 is the total cost."],
+ ["₱63","Arithmetic slip."],
+ ["₱75","₱75 is the cost of the notebooks only."]]);
+N("a","gsci","Which organ system breaks down food into nutrients the body can absorb?",[
+ ["Digestive system","Mouth, stomach, intestines and accessory organs."],
+ ["Circulatory system","It transports nutrients but does not digest."],
+ ["Excretory system","It removes wastes."],
+ ["Endocrine system","It produces hormones."]]);
+N("a","eng","Choose the word that best completes the sentence: “The pupils were ___ by the magician’s tricks.”",[
+ ["amazed","Past participle adjective describing how the pupils felt."],
+ ["amazing","“Amazing” describes the tricks, not the pupils’ feeling."],
+ ["amaze","A base verb does not fit after “were.”"],
+ ["amazement","A noun does not fit here."]]);
+N("a","soc","Which economic system is based on private ownership and market competition?",[
+ ["Capitalism (market economy)","Prices are set mainly by supply and demand."],
+ ["Command economy","The government makes the main decisions."],
+ ["Traditional economy","Based on customs and traditions."],
+ ["Feudalism","A medieval land-based system."]]);
+N("a","sped","Pupils measure their classroom with paper clips, then with their footsteps, and get different numbers. The lesson leads them to understand the need for:",[
+ ["Standard units of measurement","Non-standard units vary from person to person."],
+ ["More paper clips","The issue is consistency, not quantity."],
+ ["Guessing","Estimation is useful, but the point is standard units."],
+ ["Larger classrooms","Not related."]]);
+N("a","sped","Which strategy best helps pupils remember the order of planets?",[
+ ["A mnemonic sentence such as “My Very Educated Mother Just Served Us Noodles”","Each first letter cues a planet."],
+ ["Copying the list 20 times","Rote copying is less effective."],
+ ["Skipping the topic","Not a strategy."],
+ ["Memorizing distances only","This does not give the order of names directly."]]);
+N("a","sped","When a pupil gives a wrong answer during a math discussion, the teacher should FIRST:",[
+ ["Ask the pupil to explain the thinking behind the answer","This reveals the misconception and respects the learner."],
+ ["Immediately give the correct answer","This misses the chance to diagnose."],
+ ["Call on another pupil quickly","This may embarrass the learner."],
+ ["Scold the pupil","This discourages participation."]]);
+N("a","sped","Which activity best develops the science process skill of classifying?",[
+ ["Sorting leaves by shape, size and edge type","Grouping by shared properties."],
+ ["Reading the textbook aloud","This is reading."],
+ ["Measuring the length of one leaf","That is measuring."],
+ ["Drawing a single leaf","That is observing or communicating."]]);
+N("a","sped","Ask pupils, “Which is more, 3/4 or 2/3? Show me using drawings.” This mainly develops:",[
+ ["Representation and reasoning with fractions","Pupils compare using models, not just rules."],
+ ["Handwriting","Not the target."],
+ ["Speed in recall","Not the target."],
+ ["Memorizing the cross-multiplication rule only","The aim is understanding."]]);
+N("d","gmath","A train leaves at 8:00 a.m. traveling at 60 km/h. A second train leaves the same station at 9:00 a.m. on the same track at 80 km/h. At what time does the second train catch up?",[
+ ["12:00 noon","Gap of 60 km closes at 20 km/h: 3 hours after 9:00."],
+ ["11:00 a.m.","This assumes a 2-hour catch-up."],
+ ["10:30 a.m.","Arithmetic slip."],
+ ["1:00 p.m.","This assumes a 4-hour catch-up."]]);
+N("d","gsci","A solution has a pH of 3. Compared with a solution of pH 5, it is:",[
+ ["100 times more acidic","Each pH unit is a tenfold change: 10 × 10."],
+ ["2 times more acidic","The pH scale is logarithmic, not linear."],
+ ["20 times more acidic","Not how the scale works."],
+ ["Less acidic","Lower pH means more acidic."]]);
+N("d","eng","Which sentence is in the subjunctive mood?",[
+ ["The teacher insists that every pupil be on time.","After “insist that,” the base form “be” expresses a requirement."],
+ ["The teacher insists that every pupil is on time.","This uses the indicative."],
+ ["Every pupil was on time.","This is indicative past."],
+ ["Be on time!","This is imperative mood."]]);
+N("d","fil","Anong uri ng tula ang may sukat na 12 pantig at apat na taludtod sa bawat saknong, gaya ng “Florante at Laura”?",[
+ ["Awit","Ang awit ay may 12 pantig bawat taludtod."],
+ ["Korido","Ang korido ay may 8 pantig bawat taludtod."],
+ ["Haiku","Ang haiku ay 5-7-5 na pantig."],
+ ["Soneto","Ang soneto ay may 14 na taludtod."]]);
+N("d","soc","Which law is known as the Local Government Code of 1991?",[
+ ["RA 7160","It decentralized powers to local government units."],
+ ["RA 6713","Code of Conduct and Ethical Standards for Public Officials."],
+ ["RA 9155","Governance of Basic Education Act."],
+ ["RA 10533","Enhanced Basic Education Act."]]);
+N("d","smath","A pupil’s average for four quizzes is 85. What score does she need on the fifth quiz to raise her average to 87?",[
+ ["95","Needed total = 87 × 5 = 435; current total = 340; 435 − 340 = 95."],
+ ["87","87 would keep the average below 87."],
+ ["89","Not enough to reach 435."],
+ ["100","More than needed."]]);
+N("d","smath","How many 3-digit numbers can be formed from the digits 1, 2, 3, 4 if no digit is repeated?",[
+ ["24","4 × 3 × 2 = 24."],
+ ["64","64 allows repetition (4³)."],
+ ["12","This uses only two positions."],
+ ["4","Too few."]]);
+N("d","smath","A square and a rectangle have the same perimeter of 36 cm. The rectangle is 12 cm long. How much larger is the square’s area?",[
+ ["9 cm²","Square: 9 × 9 = 81; rectangle: 12 × 6 = 72; 81 − 72 = 9."],
+ ["81 cm²","81 cm² is the square’s area."],
+ ["72 cm²","72 cm² is the rectangle’s area."],
+ ["0 cm²","Same perimeter does not mean same area."]]);
+N("d","ssci","Why do coastal areas have milder temperatures than inland areas?",[
+ ["Water heats up and cools down more slowly than land, moderating nearby air","Water has a high specific heat."],
+ ["The sea produces its own heat","Not the reason."],
+ ["Coastal areas receive less sunlight","Sunlight is not the main difference."],
+ ["Wind never blows near the sea","Sea breezes are common."]]);
+N("d","ssci","Which change increases the strength of an electromagnet made by wrapping wire around a nail?",[
+ ["Adding more coils of wire","More turns increase the magnetic field."],
+ ["Using a plastic core instead of iron","Plastic weakens the electromagnet."],
+ ["Removing the battery","No current means no magnet."],
+ ["Using fewer coils","This weakens it."]]);
+N("d","ssci","Which is the best evidence that plants need light to make food?",[
+ ["A leaf partly covered with foil shows starch only in the uncovered part after an iodine test","The covered part could not photosynthesize."],
+ ["Plants grow taller in the dark","Etiolated plants are weak and pale."],
+ ["Plants need water","This does not test light."],
+ ["Leaves are green","Color alone is not evidence."]]);
+N("d","sped","A teacher wants to know which pupils still struggle with regrouping before moving on. The most efficient tool is:",[
+ ["A short diagnostic exit ticket with 3–4 targeted items","Quick evidence to group pupils for reteaching."],
+ ["A 100-item test","Too long for a quick check."],
+ ["Waiting for the quarterly exam","Too late to adjust."],
+ ["Asking “Do you understand?” to the whole class","Responses are unreliable."]]);
+N("d","sped","In an inquiry lesson, pupils ask, “Does salt make ice melt faster?” What should the teacher do next?",[
+ ["Guide them to design a fair test with a control (ice with and without salt)","Pupils investigate their own question."],
+ ["Tell them the answer immediately","This removes the inquiry."],
+ ["Skip the question","This ignores learner curiosity."],
+ ["Assign a reading only","Reading alone is not inquiry."]]);
+N("d","sped","Which statement best reflects the use of manipulatives in math?",[
+ ["They must be linked explicitly to symbols and explanations to build understanding","Hands-on alone does not guarantee learning."],
+ ["They are only for slow learners","All learners benefit."],
+ ["They should replace written work completely","The goal is to reach abstract symbols."],
+ ["They are games with no learning goal","They serve specific concepts."]]);
+N("d","sped","A pupil says, “The Sun goes around the Earth because I see it move across the sky.” The best teaching move is to:",[
+ ["Use a globe and lamp model to show Earth’s rotation causing the Sun’s apparent motion","A model helps restructure the idea."],
+ ["Tell the pupil to stop asking questions","This discourages inquiry."],
+ ["Agree with the pupil","This reinforces a misconception."],
+ ["Give a low grade","Grades do not correct misconceptions."]]);
+
+(() => {
+const LEVELS = [
+  {id: "e", name: "🟢 Easy", short: "Easy", c: "#28aa5a", sub: "Key terms, laws, theorists and basic facts"},
+  {id: "a", name: "🟡 Average", short: "Average", c: "#e0a000", sub: "Apply concepts to classroom situations and computations"},
+  {id: "d", name: "🔴 Difficult", short: "Difficult", c: "#d24b4b", sub: "Board-exam style analysis and multi-step problems"},
+  {id: "all", name: "🌈 Mock Board", short: "Mock", c: "#6a5acd", sub: "All levels mixed, like the real LET"},
+];
+const TOPICS = {
+  eng: ["📖", "English", 1], fil: ["🇵🇭", "Filipino", 1], gmath: ["🔢", "Mathematics", 1], gsci: ["🔬", "Science", 1], soc: ["🌏", "Social Science & Philippine History", 1],
+  dev: ["👶", "Child & Adolescent Development", 2], learn: ["🧠", "Facilitating Learning", 2], teach: ["🍎", "Principles & Strategies of Teaching", 2],
+  assess: ["📝", "Assessment of Learning", 2], curr: ["🗺️", "Curriculum", 2], found: ["⚖️", "Foundations, Ethics & Laws", 2], tech: ["💻", "Educational Technology", 2],
+  smath: ["➗", "Elementary Mathematics", 3], ssci: ["🌱", "Elementary Science", 3], sped: ["🧪", "Teaching Math & Science", 3],
+};
+const COVERS = [
+  {id: "all", ic: "🎓", name: "Full LET Review", sub: "General Education, Professional Education and Specialization", f: () => true},
+  {id: "gen", ic: "📚", name: "General Education", sub: "English, Filipino, Mathematics, Science, Social Science", f: b => TOPICS[b.t][2] === 1},
+  {id: "prof", ic: "🍎", name: "Professional Education", sub: "Child development, learning theories, teaching, assessment, curriculum, laws and ethics, ed tech", f: b => TOPICS[b.t][2] === 2},
+  {id: "spec", ic: "🧪", name: "Specialization: Elementary Math & Science", sub: "Elementary mathematics and science content, plus how to teach them", f: b => TOPICS[b.t][2] === 3},
+];
+const SIZES = [20, 50, 100, 150];
+const GROUP = q => q.t, GROUP_LABEL = "Topic", GROUP_NAME = k => `${TOPICS[k][0]} ${TOPICS[k][1]}`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const $ = id => document.getElementById(id);
+
+// sound
+let AC = null, muted = false;
+function snd(f, d, type = "sine", v = .15, slide = 0) {
+  if (muted) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f;
+    if (slide) o.frequency.linearRampToValueAtTime(f + slide, AC.currentTime + d);
+    g.gain.setValueAtTime(v, AC.currentTime); g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d);
+    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + d);
+  } catch (e) {}
+}
+const good = () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => snd(f, .3, "sine", .15), i * 80));
+const bad = () => snd(220, .3, "sawtooth", .07, -60);
+$("mute").onclick = e => { muted = !muted; e.target.textContent = muted ? "🔇" : "🔊"; };
+
+// sampling: round-robin across topics so every topic is represented
+function sample(pool, n) {
+  const groups = {};
+  shuffle(pool).forEach(b => (groups[b.t] = groups[b.t] || []).push(b));
+  const keys = shuffle(Object.keys(groups)), out = [];
+  while (out.length < Math.min(n, pool.length)) {
+    for (const k of keys) { if (groups[k].length && out.length < n) out.push(groups[k].pop()); }
+  }
+  return shuffle(out);
+}
+function prepare(b) {                    // shuffle options, keep rationale pairing
+  const order = shuffle([0, 1, 2, 3]);
+  return {t: b.t, lv: b.lv, q: b.q, o: order.map(i => b.o[i]), r: order.map(i => b.r[i]), a: order.indexOf(b.a), src: b};
+}
+
+let cover = COVERS.length === 1 ? COVERS[0] : null, level = null, N = SIZES[0], T = 0, qs = [], idx = 0, pts = 0, streak = 0, best = 0, log = [], timer = null, left = 0, answered = false, retakeMode = false;
+const pool = () => BANK.filter(b => cover && cover.f(b) && (level.id === "all" || b.lv === level.id));
+LEVELS.forEach(L => {
+  const b = document.createElement("button"); b.className = "lv"; b.style.setProperty("--c", L.c);
+  b.innerHTML = `<b></b><small></small>`; b.children[0].textContent = L.name; b.children[1].textContent = L.sub;
+  b.onclick = () => { level = L; $("levels").querySelectorAll(".lv").forEach(x => x.classList.toggle("on", x === b)); refresh(); };
+  $("levels").appendChild(b);
+});
+const covBtns = [];
+COVERS.forEach(c => {
+  const b = document.createElement("button"); b.className = "cov";
+  b.innerHTML = `<span class="ic">${c.ic}</span><b></b><small></small><small class="cnt" style="color:var(--teal);font-weight:700"></small>`;
+  b.children[1].textContent = c.name; b.children[2].textContent = c.sub;
+  b.onclick = () => { cover = c; $("cover").querySelectorAll(".cov").forEach(x => x.classList.toggle("on", x === b)); refresh(); };
+  covBtns.push([b, c]); $("cover").appendChild(b);
+});
+if (COVERS.length === 1) $("coverBox").style.display = "none";
+function refresh() {
+  covBtns.forEach(([b, c]) => { const n = BANK.filter(x => c.f(x) && (!level || level.id === "all" || x.lv === level.id)).length; b.querySelector(".cnt").textContent = `${n} items${level ? " at this level" : " in the bank"}`; });
+  $("go").disabled = !(cover && level); note();
+}
+function note() {
+  if (!cover || !level) { $("poolNote").textContent = !level ? "Pick a level first." : "Now pick what to review."; return; }
+  const n = pool().length;
+  $("poolNote").textContent = n <= N ? `${level.name} · ${cover.name}: ${n} items, so this try will use all ${n}.` : `${level.name} · ${cover.name}: ${N} of ${n} items will be drawn, spread across all topics.`;
+}
+refresh();
+function seg(id, key, set) {
+  $(id).querySelectorAll("button").forEach(b => b.onclick = () => { $(id).querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); set(+b.dataset[key]); note(); });
+}
+seg("nSeg", "n", v => N = v); seg("tSeg", "t", v => T = v);
+function show(id) { ["start", "quiz", "result"].forEach(s => $(s).classList.toggle("hide", s !== id)); window.scrollTo({top: 0, behavior: "smooth"}); }
+
+function begin(items, retake) {
+  retakeMode = retake;
+  qs = items.map(prepare); idx = 0; pts = 0; streak = 0; best = 0; log = [];
+  $("pts").textContent = 0; $("streak").textContent = 0;
+  show("quiz"); render();
+}
+function render() {
+  const q = qs[idx], tp = TOPICS[q.t];
+  answered = false;
+  $("qtag").textContent = `${tp[0]} ${tp[1]}`;
+  const LL = LEVELS.find(x => x.id === q.lv) || level; $("lvtag").textContent = LL.short; $("lvtag").style.background = LL.c;
+  $("qnum").textContent = `Item ${idx + 1} of ${qs.length}` + (retakeMode ? " · retake (not recorded)" : "");
+  $("prog").style.width = (idx / qs.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  const o = $("opts"); o.innerHTML = "";
+  q.o.forEach((t, i) => {
+    const b = document.createElement("button"); b.className = "opt";
+    b.innerHTML = `<span class="l">${"ABCD"[i]}</span><span></span>`; b.lastChild.textContent = t;
+    b.onclick = () => choose(i); o.appendChild(b);
+  });
+  $("rat").className = "rat"; $("next").classList.add("hide");
+  clearInterval(timer); $("timer").textContent = "";
+  if (T) {
+    left = T; $("timer").textContent = `⏱ ${left}s`; $("timer").classList.remove("low");
+    timer = setInterval(() => { left--; $("timer").textContent = `⏱ ${left}s`; $("timer").classList.toggle("low", left <= 10); if (left <= 0) { clearInterval(timer); choose(-1); } }, 1000);
+  }
+}
+function ratList(q, chosen) {
+  const ul = document.createElement("ul");
+  q.o.forEach((t, i) => {
+    const li = document.createElement("li"); li.className = i === q.a ? "c" : (i === chosen ? "w" : "");
+    const b = document.createElement("b"); b.textContent = `${i === q.a ? "✓" : "✗"} ${"ABCD"[i]}. ${t}${i === chosen ? " (your answer)" : ""}`;
+    li.append(b, document.createElement("br"), document.createTextNode(q.r[i].replace(/^Correct\.\s*/, "")));
+    ul.appendChild(li);
+  });
+  return ul;
+}
+function choose(i) {
+  if (answered) return; answered = true; clearInterval(timer);
+  const q = qs[idx], ok = i === q.a, btns = $("opts").querySelectorAll(".opt");
+  btns.forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add("right"); });
+  if (i >= 0 && !ok) btns[i].classList.add("wrong");
+  if (ok) { pts++; streak++; best = Math.max(best, streak); good(); burst(btns[i]); } else { streak = 0; bad(); }
+  $("pts").textContent = pts; $("streak").textContent = streak;
+  const r = $("rat"); r.innerHTML = "";
+  const h = document.createElement("h3");
+  h.textContent = ok ? "✅ Correct!" : i < 0 ? "⏰ Time's up!" : "❌ Not quite.";
+  r.append(h, ratList(q, i)); r.className = "rat show";
+  log.push({q, chosen: i, ok});
+  $("next").textContent = idx === qs.length - 1 ? "See results ▶" : "Next ▶";
+  $("next").classList.remove("hide"); $("next").focus({preventScroll: true});
+}
+$("next").onclick = () => { idx++; if (idx >= qs.length) finish(); else render(); };
+$("quit").onclick = () => { clearInterval(timer); show("start"); };
+
+function finish() {
+  $("prog").style.width = "100%";
+  const total = qs.length, r = pts / total, st = r >= .9 ? 3 : r >= .75 ? 2 : r >= .5 ? 1 : 0;
+  $("rStars").textContent = "★".repeat(st) + "☆".repeat(3 - st);
+  $("rScore").textContent = `${pts} / ${total}`;
+  $("rTitle").textContent = st === 3 ? "Exam-ready! 🎉" : st === 2 ? "Great job! 👏" : st === 1 ? "Getting there! 💪" : "Review and try again! 📚";
+  $("rMsg").textContent = `${retakeMode ? "Retake of mistakes" : level.name + " · " + cover.name} · ${Math.round(r * 100)}% · best streak: ${best}`;
+  $("savedResult").replaceChildren();
+  if (retakeMode) { const p = document.createElement("p"); p.textContent = "Retake of mistakes: this round is for review only and is NOT saved."; $("savedResult").append(p); }
+  else if (typeof recordResult === "function" && typeof players !== "undefined") recordResult($("savedResult"), players[0], pts, total);
+  // breakdown by topic
+  const by = {};
+  log.forEach(l => { const k = GROUP(l.q); by[k] = by[k] || [0, 0]; by[k][1]++; if (l.ok) by[k][0]++; });
+  const tb = $("breakdown"); tb.innerHTML = `<tr><th>${GROUP_LABEL}</th><th>Score</th><th></th></tr>`;
+  Object.entries(by).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).forEach(([k, [c, n]]) => {
+    const tr = document.createElement("tr"), pc = c / n;
+    tr.innerHTML = `<td></td><td>${c} / ${n}</td><td><div class="meter"><i style="width:${pc * 100}%;background:${pc >= .75 ? "var(--green)" : pc >= .5 ? "#e0a800" : "var(--red)"}"></i></div></td>`;
+    tr.firstChild.textContent = GROUP_NAME(k);
+    tb.appendChild(tr);
+  });
+  // review
+  const rv = $("review"); rv.innerHTML = "<h3>Review (tap an item to see the rationale)</h3>";
+  log.forEach((l, i) => {
+    const d = document.createElement("details"); d.className = l.ok ? "ok" : "no"; if (!l.ok) d.open = false;
+    const s = document.createElement("summary");
+    s.textContent = `${i + 1}. ${l.ok ? "✓" : "✗"} ${l.q.q}`;
+    const p = document.createElement("p");
+    p.textContent = `Correct answer: ${l.q.o[l.q.a]}` + (l.ok ? "" : ` · Your answer: ${l.chosen >= 0 ? l.q.o[l.chosen] : "no answer"}`);
+    d.append(s, p, ratList(l.q, l.chosen)); rv.appendChild(d);
+  });
+  const wrong = log.filter(l => !l.ok).map(l => l.q.src);
+  $("retake").style.display = wrong.length ? "" : "none";
+  $("retake").onclick = () => begin(shuffle(wrong), true);
+  show("result"); if (st >= 2) { good(); burst($("rScore")); }
+}
+$("go").onclick = () => begin(sample(pool(), N), false);
+$("again").onclick = () => begin(sample(pool(), N), false);
+$("choose").onclick = () => show("start");
+function burst(el) {
+  if (!el) return; const r = el.getBoundingClientRect();
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement("div"); s.className = "burst"; s.textContent = ["⭐", "✨", "🎉"][i % 3];
+    s.style.left = (r.left + r.width / 2) + "px"; s.style.top = (r.top + r.height / 2) + "px";
+    s.style.setProperty("--dx", (Math.random() * 260 - 130) + "px"); s.style.setProperty("--dy", (Math.random() * -180 - 30) + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
+  }
+}
+window.__sci = {BANK, sample, pool};
+})();
+</script>
+</body>
+</html>
