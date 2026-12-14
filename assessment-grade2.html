@@ -64,6 +64,15 @@
   .tag.ok{background:var(--good-soft);color:var(--good)}
   .tag.no{background:var(--bad-soft);color:var(--bad)}
   .why{color:var(--muted);margin-top:6px}
+  .rq{font-size:1.1rem;font-weight:600;margin:8px 0}
+  .ropts{list-style:none;padding:0;margin:6px 0;display:grid;gap:4px}
+  .ropts li{padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+  .ropts li.right{background:var(--good-soft);border-color:var(--good);font-weight:700}
+  .ropts li.wrong{background:var(--bad-soft);border-color:var(--bad)}
+  .solve{background:var(--blue-soft);border-radius:10px;padding:10px 14px;margin-top:8px}
+  .solve b{color:var(--blue-dark)}
+  .solve ol{margin:6px 0 0;padding-left:22px}
+  .solve li{margin:3px 0}
   .hidden{display:none}
   footer{text-align:center;color:var(--muted);padding:24px;font-size:.9rem}
   @media print{
@@ -103,7 +112,7 @@
     </div>
 
     <div class="row">
-      <span class="hint">Multiple choice · 🔊 tap “Read aloud” to hear a question</span>
+      <span class="hint">Multiple choice · You can skip and go back · 🔊 tap “Read aloud” to hear a question</span>
       <button class="btn" id="startBtn" disabled>Start ▶</button>
     </div>
   </section>
@@ -122,7 +131,7 @@
     <div class="opts" id="opts"></div>
     <div class="row">
       <button class="btn ghost" id="backBtn">◀ Back</button>
-      <button class="btn" id="nextBtn" disabled>Next ▶</button>
+      <button class="btn" id="nextBtn">Next ▶</button>
     </div>
   </section>
 
@@ -135,8 +144,8 @@
       <div class="remark" id="rRemark"></div>
     </div>
 
-    <h3>Score per game</h3>
-    <table>
+    <h3 id="scoreHead">Score per game</h3>
+    <table id="scoreTable">
       <thead><tr><th>Game / Skill</th><th>Score</th></tr></thead>
       <tbody id="rTable"></tbody>
     </table>
@@ -150,7 +159,7 @@
       <button class="btn" id="showAnsBtn">👀 Show the answers</button>
     </div>
     <div id="reviewWrap" class="hidden">
-      <h3 style="margin-top:28px">Check your answers</h3>
+      <h3 style="margin-top:28px">Answer key</h3>
       <div id="review"></div>
     </div>
   </section>
@@ -207,6 +216,45 @@ const BANK = {
   ]
 };
 
+// Step-by-step solutions shown in the answer key (same order as BANK)
+const SOLVE = {
+  2: [
+    ["Name each place in 457: 4 is in the hundreds, 5 is in the tens, 7 is in the ones.", "The 5 is in the tens place.", "5 tens = 5 × 10 = 50"],
+    ["3 hundreds = 300", "0 tens = 0", "8 ones = 8", "300 + 0 + 8 = 308"],
+    ["All the numbers have 3 digits, so compare the hundreds first: 6, 8, 8, 6.", "869 and 896 have the biggest hundreds digit (8).", "Compare their tens: 6 and 9. 9 is bigger.", "So 896 is the greatest."],
+    ["Line up the numbers:  236 + 145", "Ones: 6 + 5 = 11. Write 1, carry 1 to the tens.", "Tens: 3 + 4 + 1 = 8", "Hundreds: 2 + 1 = 3", "236 + 145 = 381"],
+    ["Line up the numbers:  502 − 178", "Ones: 2 is less than 8, and the tens digit is 0, so borrow from the hundreds: 5 hundreds become 4 hundreds and 10 tens.", "Borrow 1 ten for the ones: the tens become 9 and the ones become 12.", "Ones: 12 − 8 = 4", "Tens: 9 − 7 = 2", "Hundreds: 4 − 1 = 3", "502 − 178 = 324. Check: 324 + 178 = 502 ✔"],
+    ["“Gives her more” means ADD.", "125 + 48", "Ones: 5 + 8 = 13. Write 3, carry 1.", "Tens: 2 + 4 + 1 = 7", "Hundreds: 1", "125 + 48 = 173 stickers"],
+    ["4 × 5 means 4 groups of 5.", "5 + 5 + 5 + 5 = 20", "4 × 5 = 20"],
+    ["3 groups of 2 means there are 3 groups and each group has 2.", "So add 2 three times: 2 + 2 + 2", "2 + 2 + 2 = 6, the same as 3 × 2 = 6"],
+    ["10 × 3 means 3 groups of 10.", "10 + 10 + 10 = 30", "10 × 3 = 30"],
+    ["The pizza is cut into 4 equal parts, so the bottom number (denominator) is 4.", "Ben ate 1 part, so the top number (numerator) is 1.", "Ben ate 1/4 of the pizza."],
+    ["Each fraction has 1 on top, so each one is ONE piece.", "The bottom number tells how many equal pieces the whole is cut into: 2, 3, 5, 8.", "Fewer pieces means bigger pieces. 2 pieces is the fewest.", "So 1/2 is the greatest."],
+    ["Three ₱5 coins: ₱5 + ₱5 + ₱5 = ₱15", "Add the ₱20 bill: ₱20 + ₱15 = ₱35", "You have ₱35."],
+    ["The short hand shows the HOUR. It points to 3.", "The long hand shows the MINUTES. On 12, it means 00 minutes.", "The time is 3:00 (3 o’clock)."],
+    ["Count the sides of a triangle: 1, 2, 3.", "“Tri” means three.", "A triangle has 3 sides."],
+    ["Find the rule: 10 − 5 = 5, 15 − 10 = 5, 20 − 15 = 5.", "The rule is ADD 5 (skip counting by 5s).", "20 + 5 = 25"]
+  ],
+  3: [
+    ["Name each place in 4,732: 4 thousands, 7 hundreds, 3 tens, 2 ones.", "The 7 is in the hundreds place.", "7 hundreds = 7 × 100 = 700"],
+    ["We round to the nearest HUNDRED. The hundreds digit of 3,468 is 4.", "Look at the digit to its right (the tens digit): 6.", "6 is 5 or more, so round UP: 4 hundreds becomes 5 hundreds.", "Change the tens and ones to 0: 3,468 → 3,500"],
+    ["Line up the numbers:  3,478 + 2,365", "Ones: 8 + 5 = 13. Write 3, carry 1.", "Tens: 7 + 6 + 1 = 14. Write 4, carry 1.", "Hundreds: 4 + 3 + 1 = 8", "Thousands: 3 + 2 = 5", "3,478 + 2,365 = 5,843"],
+    ["Line up the numbers:  6,005 − 2,348", "Ones: 5 is less than 8, and the tens and hundreds are 0, so borrow from the thousands: 6 thousands become 5.", "Regroup down: hundreds become 9, tens become 9, ones become 15.", "Ones: 15 − 8 = 7", "Tens: 9 − 4 = 5", "Hundreds: 9 − 3 = 6", "Thousands: 5 − 2 = 3", "6,005 − 2,348 = 3,657. Check: 3,657 + 2,348 = 6,005 ✔"],
+    ["“Gives away” means SUBTRACT: 1,250 − 475", "Ones: 0 is less than 5. Borrow from the tens: tens 5 → 4, ones 10. 10 − 5 = 5", "Tens: 4 is less than 7. Borrow from the hundreds: hundreds 2 → 1, tens 14. 14 − 7 = 7", "Hundreds: 1 is less than 4. Borrow from the thousands: thousands 1 → 0, hundreds 11. 11 − 4 = 7", "1,250 − 475 = 775 books. Check: 775 + 475 = 1,250 ✔"],
+    ["7 × 8 means 7 groups of 8.", "Use a fact you know: 7 × 4 = 28.", "8 is double 4, so 7 × 8 is double 28: 28 + 28 = 56", "7 × 8 = 56"],
+    ["Break 23 into 20 + 3.", "3 × 3 = 9", "3 × 20 = 60", "60 + 9 = 69", "23 × 3 = 69"],
+    ["36 ÷ 4 asks: 4 times what number equals 36?", "Count by 4s: 4, 8, 12, 16, 20, 24, 28, 32, 36. That is 9 counts.", "4 × 9 = 36, so 36 ÷ 4 = 9"],
+    ["There are 6 boxes (equal groups) with 8 crayons in each.", "Equal groups means MULTIPLY: 6 × 8", "6 × 8 = 48 crayons"],
+    ["1/2 means 1 out of 2 equal parts, which is HALF.", "2/4: half of 4 is 2, so 2 out of 4 parts is also half.", "Check: multiply the top and bottom of 1/2 by 2: (1 × 2)/(2 × 2) = 2/4", "So 1/2 = 2/4 (equivalent fractions)."],
+    ["All the fractions have the same bottom number, 8 (similar fractions).", "When the bottom numbers are the same, compare the top numbers: 3, 5, 6, 7.", "3 is the smallest, so 3/8 is the smallest."],
+    ["A meter stick is divided into 100 centimeters.", "1 meter = 100 centimeters"],
+    ["Add the prices: ₱12 + ₱25 = ₱37", "Change = money paid − total cost", "₱50 − ₱37 = ₱13", "Mia’s change is ₱13."],
+    ["4 sides and 4 square corners: it is a square or a rectangle.", "A square has ALL 4 sides equal.", "Only the opposite sides are equal, so it is a rectangle."],
+    ["Find the rule: 7 − 3 = 4, 11 − 7 = 4, 15 − 11 = 4.", "The rule is ADD 4.", "15 + 4 = 19"]
+  ]
+};
+[2,3].forEach(g => BANK[g].forEach((it,i) => it.s = SOLVE[g][i]));
+
 const LETTERS = ["A","B","C","D"];
 let grade = "2", items = [], answers = [], idx = 0;
 const $ = id => document.getElementById(id);
@@ -250,12 +298,10 @@ function renderQ(){
     `<button class="opt ${answers[idx]===i?'sel':''}" data-i="${i}"><span class="let">${LETTERS[i]}</span><span>${t}</span></button>`).join("");
   $("opts").querySelectorAll(".opt").forEach(b => b.onclick = () => { answers[idx] = +b.dataset.i; renderQ(); });
   $("backBtn").style.visibility = idx === 0 ? "hidden" : "visible";
-  $("nextBtn").disabled = answers[idx] === null;
   $("nextBtn").textContent = idx === items.length-1 ? "Finish ✔" : "Next ▶";
 }
 $("backBtn").onclick = () => { if (idx > 0){ idx--; renderQ(); } };
 $("nextBtn").onclick = () => {
-  if (answers[idx] === null) return;
   if (idx < items.length-1){ idx++; renderQ(); } else finish();
 };
 
@@ -286,6 +332,9 @@ function finish(){
   $("rTitle").textContent = pct >= 75 ? `Great job, ${name}!` : `Nice try, ${name}!`;
   $("rWho").textContent = `Grade ${grade} · ${items.length} items · ${new Date().toLocaleDateString()}`;
   $("rScore").textContent = `${score} / ${items.length}  (${pct}%)`;
+  const none = answers.every(a => a === null);
+  ["rScore","rRemark","scoreHead","scoreTable"].forEach(id => $(id).classList.toggle("hidden", none));
+  if (none) $("rTitle").textContent = "📖 Answer key";
   $("rRemark").textContent = rm; $("rRemark").style.color = col;
 
   const per = {};
@@ -295,10 +344,17 @@ function finish(){
 
   $("review").innerHTML = items.map((it,i) => {
     const ok = answers[i] === it.a;
-    return `<div class="review-item ${ok?'ok':'no'}">
-      <div><span class="tag ${ok?'ok':'no'}">${ok?'✔ Correct':'✘ Wrong'}</span> <strong>${i+1}. ${it.q}</strong></div>
-      <div style="margin-top:6px">Your answer: <strong>${LETTERS[answers[i]]}. ${it.o[answers[i]]}</strong>${ok?'':` · Correct answer: <strong>${LETTERS[it.a]}. ${it.o[it.a]}</strong>`}</div>
-      <div class="why">💡 ${it.w}</div></div>`;
+    const opts = it.o.map((t,k) => {
+      const cls = k === it.a ? "right" : (k === answers[i] ? "wrong" : "");
+      const mark = k === it.a ? " ✔ correct answer" : (k === answers[i] ? " ✘ your answer" : "");
+      return `<li class="${cls}">${LETTERS[k]}. ${t}${ok && k === it.a ? " ✔ your answer" : mark}</li>`;
+    }).join("");
+    return `<div class="review-item ${answers[i]===null?'':(ok?'ok':'no')}">
+      ${answers[i]===null ? '' : `<span class="tag ${ok?'ok':'no'}">${ok?'✔ Correct':'✘ Wrong'}</span>`}
+      <div class="rq">${i+1}. ${it.q}</div>
+      <ul class="ropts">${opts}</ul>
+      <div class="solve"><b>🧮 How to solve:</b><ol>${it.s.map(x => `<li>${x}</li>`).join("")}</ol>
+      <div style="margin-top:6px"><b>Answer: ${LETTERS[it.a]}. ${it.o[it.a]}</b></div></div></div>`;
   }).join("");
 
   try {
@@ -310,6 +366,7 @@ function finish(){
   $("reviewWrap").classList.add("hidden");
   $("showAnsBtn").parentElement.classList.remove("hidden");
   show("result"); window.scrollTo(0,0);
+  if (none) $("showAnsBtn").click();
 }
 
 $("showAnsBtn").onclick = () => {
