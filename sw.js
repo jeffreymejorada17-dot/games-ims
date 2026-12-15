@@ -1,6 +1,6 @@
 // Games IMs offline support.
 // When you change any file on the site, raise VERSION by 1 so phones download the new copy.
-const VERSION = "games-ims-v7";
+const VERSION = "games-ims-v8";
 const FILES = [
   "./",
   "Great-Scientists-Reviewer.pdf",
@@ -19,7 +19,7 @@ const FILES = [
   "language-worker.js",
   "language.css",
   "language.js",
-  "let-challenge.html", "let-extra.js", "let-game.js", "music.js",
+  "let-challenge.html", "let-extra.js", "let-game.js", "music.js", "brand.js", "teacher.html", "class-quiz.html", "assessment-save.js",
   "manifest.json",
   "math-games-collection.html",
   "math.html",
