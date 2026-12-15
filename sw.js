@@ -1,6 +1,6 @@
 // Games IMs offline support.
 // When you change any file on the site, raise VERSION by 1 so phones download the new copy.
-const VERSION = "games-ims-v6";
+const VERSION = "games-ims-v7";
 const FILES = [
   "./",
   "Great-Scientists-Reviewer.pdf",
