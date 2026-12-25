@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7c3aed">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Setup: Apps Script Code | Games IMs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1f2340;--muted:#5b6080}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff8ef;background-image:radial-gradient(circle at 8% 15%,#ffe3f0 0 130px,transparent 131px),radial-gradient(circle at 92% 50%,#dff6ff 0 160px,transparent 161px);background-attachment:fixed;min-height:100vh}
+h1,h2,h3{font-family:"Fredoka","Nunito",sans-serif}
+button,input{font:inherit}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 4%;color:#fff;background:linear-gradient(110deg,#7c3aed,#ec4899 60%,#f59e0b)}
+header a{color:#fff;text-decoration:none;font-weight:800;background:rgba(255,255,255,.2);padding:8px 14px;border-radius:999px;white-space:nowrap}
+header h1{font-size:clamp(20px,3.6vw,30px);flex:1}
+main{max-width:920px;margin:0 auto;padding:20px 4% 80px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--ink);padding:20px;margin-bottom:20px}
+.intro{background:linear-gradient(135deg,#a855f7,#3b82f6);color:#fff}
+.intro p{font-weight:600;line-height:1.55;margin-top:6px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:12px;margin-top:10px}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;border:2px solid #e5e7f2;border-radius:16px;line-height:1.55;background:#fafaff}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:10px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#f59e0b);color:#fff;font:700 18px "Fredoka",sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink)}
+code,kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:1px 6px;font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.filehead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.filehead h2{font-size:24px}
+.btn{font:700 17px "Fredoka",sans-serif;border:3px solid var(--ink);border-radius:999px;padding:10px 20px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#22c55e,#14b8c6);box-shadow:0 4px 0 var(--ink);text-decoration:none;display:inline-block}
+.btn.sec{background:#fff;color:var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+pre{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:14px;max-height:320px;overflow:auto;font-size:12.5px;line-height:1.5;white-space:pre;border:3px solid var(--ink)}
+.muted{color:var(--muted)}
+.note{background:#fef9c3;border:2px solid #ca8a04;border-radius:14px;padding:12px 14px;margin-top:12px;line-height:1.5;font-weight:600}
+label{display:block;font-weight:800;margin:10px 0 6px}
+input[type=url]{width:100%;padding:12px;border:3px solid #d6d9ee;border-radius:14px}
+.ok{color:#16a34a;font-weight:800}
+.bad{color:#dc2626;font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style>
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<header><a href="index.html">← Games IMs</a><h1>👩‍🏫 Teacher Setup: Apps Script Code</h1><a href="teacher.html">Teacher Dashboard</a></header>
+<main>
+<section class="card intro">
+  <h2>📋 Copy, paste, deploy. Tapos na!</h2>
+  <p>The Google Sheet needs two code files so the games can save scores and so you can make your own quizzes: <b>Code.gs</b> (scores, poems, dashboard, Class Quiz questions) and <b>quiz-backend.gs</b> (your quizzes and quiz results). Press a Copy button, paste it in Apps Script, and follow the steps below.</p>
+</section>
+
+<section class="card">
+  <h2>🪜 Steps</h2>
+  <ol class="steps">
+    <li>Open your Google Sheet. Click <b>Extensions → Apps Script</b>.</li>
+    <li>Click the file <b>Code.gs</b> on the left. Select everything inside it (<kbd>Ctrl</kbd> + <kbd>A</kbd>) and delete it. Press <b>Copy Code.gs</b> below, then paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</li>
+    <li>Click the <b>+</b> beside <b>Files</b> → <b>Script</b>. Name it <code>quiz-backend</code>. Delete what is inside, press <b>Copy quiz-backend.gs</b> below, then paste.</li>
+    <li>Click 💾 <b>Save</b> (or <kbd>Ctrl</kbd> + <kbd>S</kbd>).</li>
+    <li>Click ⚙️ <b>Project Settings</b> → <b>Script properties</b> → <b>Add script property</b>. Property: <code>TEACHER_PASSWORD</code>. Value: a password only you know. This is the password for the Teacher Dashboard and for making quizzes. Save.</li>
+    <li>Click <b>Deploy → Manage deployments → ✏️ Edit</b>. Under Version choose <b>New version</b>, then <b>Deploy</b>. (First time? Use <b>Deploy → New deployment → Web app</b>, Execute as <b>Me</b>, Who has access <b>Anyone</b>.) Allow the permissions Google asks for.</li>
+    <li>Open the <a href="teacher.html">Teacher Dashboard</a> and log in with your password. Go to <b>Question Creator</b> to make questions for the Class Quiz, or <b>Quizzes</b> to make a full quiz.</li>
+  </ol>
+  <div class="note">💡 Every time you replace the code, do step 6 again (<b>New version</b>). If you skip it, the website keeps using the old code.</div>
+</section>
+
+<section class="card">
+  <h2>🗂️ Optional: use your own Google Sheet</h2>
+  <p class="muted">Leave this empty to keep saving to the school's IMs Datasheet. If you made your own copy of the sheet, paste its link here before copying Code.gs. The code will be updated with your sheet's ID.</p>
+  <label for="sheetUrl">Google Sheet link</label>
+  <input type="url" id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/...">
+  <p id="sheetNote" class="muted" style="margin-top:6px"></p>
+</section>
+
+<section class="card">
+  <div class="filehead"><h2>1️⃣ Code.gs</h2><div class="row" style="margin:0"><button class="btn" data-copy="code">📋 Copy Code.gs</button><a class="btn sec" id="dlCode" download="Code.gs">⬇️ Download</a></div></div>
+  <p class="muted" id="codeInfo">Loading…</p>
+  <pre id="codeBox"></pre>
+</section>
+
+<section class="card">
+  <div class="filehead"><h2>2️⃣ quiz-backend.gs</h2><div class="row" style="margin:0"><button class="btn" data-copy="quiz">📋 Copy quiz-backend.gs</button><a class="btn sec" id="dlQuiz" download="quiz-backend.gs">⬇️ Download</a></div></div>
+  <p class="muted" id="quizInfo">Loading…</p>
+  <pre id="quizBox"></pre>
+</section>
+</main>
+<script>
+(function () {
+  const files = {code: {url: "Code.gs", box: "codeBox", info: "codeInfo", dl: "dlCode", text: ""}, quiz: {url: "quiz-backend.gs", box: "quizBox", info: "quizInfo", dl: "dlQuiz", text: ""}};
+  let sheetId = "";
+  const finalText = k => {
+    let t = files[k].text;
+    if (k === "code" && sheetId) t = t.replace(/const SHEET_ID = "[^"]*";/, 'const SHEET_ID = "' + sheetId + '";');
+    return t;
+  };
+  const paint = k => {
+    const f = files[k], t = finalText(k);
+    document.getElementById(f.box).textContent = t;
+    const a = document.getElementById(f.dl);
+    a.href = URL.createObjectURL(new Blob([t], {type: "text/plain"}));
+  };
+  Object.keys(files).forEach(async k => {
+    const f = files[k], info = document.getElementById(f.info);
+    try {
+      const res = await fetch(f.url + "?v=" + Date.now(), {cache: "no-store"});
+      if (!res.ok) throw Error("HTTP " + res.status);
+      f.text = await res.text();
+      info.textContent = f.text.split("\n").length + " lines · the newest version from this website";
+      paint(k);
+    } catch (e) {
+      info.innerHTML = '<span class="bad">Could not load the file (' + e.message + '). Check your internet and reload the page.</span>';
+    }
+  });
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+    const k = b.dataset.copy, t = finalText(k), label = b.textContent;
+    if (!t) return;
+    try { await navigator.clipboard.writeText(t); }
+    catch (e) {
+      const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e2) {}
+      ta.remove();
+    }
+    b.textContent = "✅ Copied! Paste it in Apps Script";
+    setTimeout(() => { b.textContent = label; }, 2500);
+  });
+  document.getElementById("sheetUrl").addEventListener("input", e => {
+    const v = e.target.value.trim(), m = v.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]{20,})/);
+    const note = document.getElementById("sheetNote");
+    sheetId = m ? m[1] : "";
+    note.innerHTML = !v ? "" : m ? '<span class="ok">✅ Sheet ID found. Code.gs below now uses your sheet.</span>' : '<span class="bad">That does not look like a Google Sheet link.</span>';
+    if (files.code.text) paint("code");
+  });
+})();
+</script>
+<script src="offline.js"></script>
+</body>
+</html>
