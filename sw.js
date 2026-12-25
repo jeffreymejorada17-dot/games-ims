@@ -1,6 +1,6 @@
 // Games IMs offline support.
 // When you change any file on the site, raise VERSION by 1 so phones download the new copy.
-const VERSION = "games-ims-v10";
+const VERSION = "games-ims-v11";
 const FILES = [
   "./",
   "Great-Scientists-Reviewer.pdf",
@@ -19,7 +19,7 @@ const FILES = [
   "language-worker.js",
   "language.css",
   "language.js",
-  "let-challenge.html", "let-extra.js", "let-game.js", "music.js", "brand.js", "teacher.html", "class-quiz.html", "assessment-save.js", "tula.html", "let-majors.js", "grade-assessment.html", "assessment-math.js", "assessment-bank.js", "assessment-bank2.js",
+  "let-challenge.html", "let-extra.js", "let-game.js", "music.js", "brand.js", "teacher.html", "class-quiz.html", "assessment-save.js", "tula.html", "let-majors.js", "grade-assessment.html", "assessment-math.js", "assessment-bank.js", "assessment-bank2.js", "science-games-collection.html", "setup.html",
   "manifest.json",
   "math-games-collection.html",
   "math.html",
@@ -81,7 +81,7 @@ self.addEventListener("fetch", event => {
   const req = event.request;
   const url = new URL(req.url);
   // Only this site's own files. Google Sheets saving, Analytics and the AI model go straight to the internet.
-  if (req.method !== "GET" || url.origin !== location.origin) return;
+  if (req.method !== "GET" || url.origin !== location.origin || url.pathname.endsWith(".gs")) return;
   const fresh = fetch(req).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
     return res;
