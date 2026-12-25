@@ -1,36 +1,88 @@
-<!doctype html>
-<html lang="en"><head><link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#2563eb">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7c3aed">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Classroom practice | Games IMs</title><link rel="stylesheet" href="classroom.css?v=20261212"><link rel="stylesheet" href="language.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classroom Practice | Games IMs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="language.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1f2340;--muted:#5b6080}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff8ef;background-image:radial-gradient(circle at 8% 18%,#ffe3f0 0 130px,transparent 131px),radial-gradient(circle at 92% 50%,#dff6ff 0 170px,transparent 171px),radial-gradient(circle at 14% 88%,#e9ffe8 0 150px,transparent 151px);background-attachment:fixed;min-height:100vh}
+h1,h2,h3{font-family:"Fredoka","Nunito",sans-serif}
+header.pr-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 4%;color:#fff;background:linear-gradient(110deg,#ff4f9a,#ff9f1c 35%,#8b5cf6 70%,#3a86ff)}
+header.pr-header a{color:#fff;text-decoration:none;font-weight:800;background:rgba(255,255,255,.22);padding:8px 14px;border-radius:999px;white-space:nowrap}
+header.pr-header h1{font-size:clamp(20px,3.6vw,30px);flex:1}
+main{max-width:1040px;margin:0 auto;padding:22px 4% 90px}
+.hero{text-align:center;padding:28px 18px;border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);background:#fff;margin-bottom:24px}
+.hero .em{font-size:56px}
+.hero h2{font-size:clamp(28px,5vw,42px);margin:4px 0 8px}
+.hero h2 b{background:linear-gradient(90deg,#ff4f9a,#8b5cf6,#3a86ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-weight:700;font-size:17px;max-width:640px;margin:0 auto}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{background:#f5f3ff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.pc{display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink);overflow:hidden;transition:transform .15s}
+.pc:hover{transform:translateY(-5px) rotate(-.5deg)}
+.pc .top{display:flex;align-items:center;gap:12px;padding:16px 18px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.pc .top .ic{font-size:40px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:#fff;border:3px solid var(--ink);border-radius:50%;box-shadow:0 4px 0 var(--ink);flex:0 0 auto}
+.pc .top h2{font-size:22px;line-height:1.15;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.pc ol{list-style:none;counter-reset:s;padding:16px 18px 6px;display:grid;gap:10px;flex:1;align-content:start}
+.pc li{counter-increment:s;position:relative;padding-left:40px;line-height:1.5;font-size:15.5px}
+.pc li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font:700 15px "Fredoka",sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink)}
+.pc .go{margin:10px 18px 18px;align-self:flex-start;font:700 17px "Fredoka",sans-serif;color:#fff;text-decoration:none;padding:11px 22px;border:3px solid var(--ink);border-radius:999px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 4px 0 var(--ink)}
+.pc .go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.tip{margin-top:26px;border:3px dashed #a78bfa;border-radius:20px;padding:16px 18px;background:#faf5ff;font-weight:700;line-height:1.55}
+</style>
 <link rel="stylesheet" href="mobile.css">
 <script defer src="tagalog.js"></script>
 <script defer src="language.js"></script>
 </head>
-<body class="practice-body"><main class="practice-wrap">
-<a href="index.html">← Games IMs</a>
-<h1>Classroom practice</h1><p>Choose a game to demonstrate on screen. Everyone can try without entering a name or sending scores to the class sheet.</p>
-<section class="lesson-card"><h2>🎯 Pinball Challenge</h2><ol>
-<li>Choose Grade 2 and press <strong>Release the ball</strong>.</li>
-<li>Read the multiplication fact aloud. Use <strong>Counting tray → Show me</strong> to count equal groups together.</li>
-<li>Type the product and press <strong>Check</strong>. Try another turn or choose <strong>Finish game</strong> to see the score.</li>
-</ol><a class="lesson-action" href="pinball.html?practice=1">Practice pinball</a></section>
-<section class="lesson-card"><h2>🔢 Math Challenge</h2><ol>
-<li>Pick a subject and press <strong>Start</strong> for a three-question demo.</li>
-<li>Read each question together. Choose an answer and read the explanation.</li>
-<li>Press <strong>See results</strong> after the last question to review all three answers.</li>
-</ol><a class="lesson-action" href="math.html?practice=1">Practice math</a></section>
-<section class="lesson-card"><h2>🔬 Science Challenge</h2><ol>
-<li>Choose a level (Easy, Average or Difficult) and a coverage (All Lessons, Chapter 4 or Chapter 5), then press <strong>Start</strong> for a five-item demo.</li>
-<li>Answer each item, then read the rationale: why the right choice is right and why each wrong choice is wrong.</li>
-<li>After the last item, check the topic breakdown and use <strong>Retake my mistakes</strong> to review.</li>
-</ol><a class="lesson-action" href="science.html?practice=1">Practice science</a></section>
-<section class="lesson-card"><h2>🧑‍🔬 Inventors Challenge</h2><ol>
-<li>Choose a level (Easy, Average, Difficult or Mixed) and press <strong>Start</strong> for a five-item demo.</li>
-<li>Answer each item, then read who really made each invention in the rationale.</li>
-<li>Review the results and use <strong>Retake my mistakes</strong>.</li>
-</ol><a class="lesson-action" href="inventors.html?practice=1">Practice inventors</a></section>
-</main><script src="offline.js"></script>
-</body></html>
+<body class="practice-body">
+<header class="pr-header"><a href="index.html">← Games IMs</a><h1>🧑‍🏫 Classroom Practice</h1><a href="setup.html">📋 Teacher setup</a></header>
+<main>
+<section class="hero"><div class="em">🎮✨</div><h2>Try it together, <b>no pressure!</b></h2>
+<p>Show a game on the TV or projector. Everyone can try it without typing a name, and no score is sent to the class sheet.</p>
+<div class="chips"><span>📺 Great for demos</span><span>🚫 Scores not saved</span><span>📶 Works offline</span></div></section>
+<div class="grid">
+<section class="pc" style="--c1:#ff4f9a;--c2:#ff9f1c"><div class="top"><div class="ic">🎯</div><h2>Pinball Challenge</h2></div><ol>
+<li>Choose Grade 2 and press <b>Release the ball</b>.</li>
+<li>Read the multiplication fact aloud. Use <b>Counting tray → Show me</b> to count equal groups together.</li>
+<li>Type the product and press <b>Check</b>. Choose <b>Finish game</b> to see the score.</li>
+</ol><a class="go" href="pinball.html?practice=1">Practice Pinball ▶</a></section>
+<section class="pc" style="--c1:#8b5cf6;--c2:#ec4899"><div class="top"><div class="ic">🧮</div><h2>Math Games Collection</h2></div><ol>
+<li>Pick a grade, then choose one of the 10 math games.</li>
+<li>Watch the short tutorial pictures together before playing.</li>
+<li>Let learners take turns answering on the board.</li>
+</ol><a class="go" href="math-games-collection.html?practice=1">Practice Math Games ▶</a></section>
+<section class="pc" style="--c1:#14b8a6;--c2:#3b82f6"><div class="top"><div class="ic">🔬</div><h2>Science Games Collection</h2></div><ol>
+<li>Choose a lab: Circuit Fixer, Matter Morph, Sink or Float, Food Chain, Planet Weight or pH Color Lab.</li>
+<li>Ask the class to predict first, then press an answer and watch the simulation.</li>
+<li>Read the 🔬 science fact aloud after every round.</li>
+</ol><a class="go" href="science-games-collection.html?practice=1">Practice Science Labs ▶</a></section>
+<section class="pc" style="--c1:#22c55e;--c2:#14b8c6"><div class="top"><div class="ic">📝</div><h2>Grade 1–10 Assessment</h2></div><ol>
+<li>Pick a grade, a subject and 5 or 10 items.</li>
+<li>Answer together. You can go back to change an answer.</li>
+<li>After <b>Finish</b>, review each answer and its explanation.</li>
+</ol><a class="go" href="grade-assessment.html?practice=1">Practice Assessment ▶</a></section>
+<section class="pc" style="--c1:#3a86ff;--c2:#ec4899"><div class="top"><div class="ic">📚</div><h2>Quizzes &amp; Class Quiz</h2></div><ol>
+<li><b>Grade quizzes:</b> open a ready-made quiz for Grades 1–10.</li>
+<li><b>Class Quiz Arcade:</b> play the questions you made in the Teacher Dashboard.</li>
+<li>Answer fast for bonus points and build a combo.</li>
+</ol><a class="go" href="quiz.html">Open Quizzes ▶</a> <a class="go" style="margin-top:0" href="class-quiz.html?practice=1">Practice Class Quiz ▶</a></section>
+<section class="pc" style="--c1:#6366f1;--c2:#a855f7"><div class="top"><div class="ic">🎓</div><h2>LET Arcade</h2></div><ol>
+<li>Choose Board Exam Rush, Road to LPT, Boss Battle or Memory Match.</li>
+<li>Pick a coverage, like Professional Education or English Major.</li>
+<li>Read each rationale together after answering.</li>
+</ol><a class="go" href="let-challenge.html?practice=1">Practice LET Arcade ▶</a></section>
+</div>
+<div class="tip">💡 Teacher tip: To save real scores, learners open the game from the <a href="index.html">Home page</a> and type their name and section. To make your own quiz questions, open the <a href="teacher.html">Teacher Dashboard</a>. First time? See <a href="setup.html">Teacher setup</a> for the Apps Script code.</div>
+</main>
+<script src="offline.js"></script>
+</body>
+</html>
